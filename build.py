@@ -108,15 +108,15 @@ KO = dict(split=3, lang="ko", name="조이진", role="서비스 개발자 · 기
     "웨이브테이블·polyBLEP 오실레이터와 SVF 필터로 드럼을 포함한 모든 소리를 직접 합성",
     "과속을 보상하지 않는 편성, 주행 중 숫자·버튼 없는 정지 화면 등 운전 안전 중심 UX 설계",
     "출발·도착 지점을 반경 300m로 묶어 같은 코스의 주행을 한 앨범의 Vol.로 누적",
-    "오프라인 렌더 테스트(급제동 1초 내 −66dB 등)와 단위 테스트 55개로 반응 검증"]),
+    "오프라인 렌더 테스트(급제동 1초 내 −66dB 등)와 단위 테스트 62개로 반응 검증"]),
   ("TRIPICK — GPS 기반 여행 코스 검증 플랫폼", "팀 · 기획·프론트엔드", "2026",
    "React Native(Expo), React, NestJS, PostgreSQL, TourAPI 4.0", [
     "완주율·만족도·수행자 수 기반 TRIPICK Score 설계, 저완주 리뷰 가중치 1/3 적용",
     "지점 50m 이내 자동 체크인과 이동 속도 기반 위치 조작 탐지",
-    "웹과 앱의 TourAPI 호출 차이(CORS, 키 형식)를 캐싱 프록시로 통일",
-    "서비스 기획, 화면 설계, React Native 앱과 웹 프론트엔드 구현, 웹·베타 API 배포"]),
+    "웹과 앱의 TourAPI 호출 차이(CORS, 키 형식)를 백엔드 프록시로 통일",
+    "서비스 기획, 화면 설계, React Native 앱과 웹 프론트엔드 구현, 웹·베타 API 배포, Android 앱 출시"]),
   ("J:ON — 전북 청년 취업 내비게이션", "팀 · 기획·개발 전체", "2026",
-   "JavaScript, Python, scikit-learn, 국민연금·교육부 공공데이터", [
+   "JavaScript, Python, KMeans 직접 구현, 국민연금·교육부 공공데이터", [
     "지원 불가 조건을 역산해 단독·조합 차단 요인을 구분하고, 조건 하나로 열리는 공고 수 계산",
     "채용공고를 국민연금 가입 데이터와 교차 검증해 실제 직원 수와 고용 증감 표시",
     "민간 크롤링 없이 공공데이터만 사용, 논리 정합성 11개 항목 자동 검증",
@@ -140,7 +140,7 @@ KO = dict(split=3, lang="ko", name="조이진", role="서비스 개발자 · 기
  skills=[("언어", "TypeScript, JavaScript, Python, Kotlin"),
          ("프론트엔드", "Next.js, React, Tailwind CSS"),
          ("모바일", "React Native(Expo), Kotlin, Jetpack Compose, Android Automotive OS"),
-         ("백엔드·배포", "FastAPI, Supabase, PostgreSQL, Vercel, Railway"),
+         ("백엔드·배포", "FastAPI, PostgreSQL, Vercel"),
          ("AI", "OpenAI·Claude API, LangGraph, 멀티 에이전트, 규칙 엔진, MediaPipe")])
 
 EN = dict(split=2, lang="en", name="Ijin Jo", role="Service Developer & Product Planner", loc="Jeonju, South Korea", cont="CV · 2 / 2",
@@ -167,15 +167,15 @@ EN = dict(split=2, lang="en", name="Ijin Jo", role="Service Developer & Product 
     "Synthesized every sound, drums included, with wavetable and polyBLEP oscillators and SVF filters.",
     "Designed safety-first UX: speeding is never rewarded, and the driving screen shows a static graphic with no numbers or buttons.",
     "Grouped trips by start and end points within 300 m so repeat drives stack as volumes of one album.",
-    "Verified responses with offline render tests (e.g. -66 dB within 1 s of hard braking) and 55 unit tests."]),
+    "Verified responses with offline render tests (e.g. -66 dB within 1 s of hard braking) and 62 unit tests."]),
   ("TRIPICK — GPS-Verified Travel Course Platform", "Team · Planning, Frontend", "2026",
    "React Native (Expo), React, NestJS, PostgreSQL, TourAPI 4.0", [
     "Designed TRIPICK Score from completion rate, satisfaction and participant count; down-weighted low-completion reviews.",
     "Built automatic check-in within 50 m of each stop and speed-based location spoofing detection.",
-    "Unified web and app TourAPI calls (CORS, key format) behind a caching proxy.",
-    "Led service planning and UI design; built the React Native app and web client."]),
+    "Unified web and app TourAPI calls (CORS, key format) behind a backend proxy.",
+    "Led service planning and UI design; built the React Native app and web client; shipped the web, a beta API and the Android app."]),
   ("J:ON — Youth Job Navigation for Jeonbuk", "Team · Planning, Development", "2026",
-   "JavaScript, Python, scikit-learn, National Pension and education public data", [
+   "JavaScript, Python, KMeans implemented from scratch, National Pension and education public data", [
     "Back-calculated blocking conditions to show how many postings one more qualification would unlock.",
     "Cross-checked postings with National Pension enrollment data to show real headcount and hiring trends.",
     "Used public data only, with 11 consistency checks run automatically.",
@@ -199,7 +199,7 @@ EN = dict(split=2, lang="en", name="Ijin Jo", role="Service Developer & Product 
  skills=[("LANGUAGES", "TypeScript, JavaScript, Python, Kotlin"),
          ("FRONTEND", "Next.js, React, Tailwind CSS"),
          ("MOBILE", "React Native (Expo), Kotlin, Jetpack Compose, Android Automotive OS"),
-         ("BACKEND", "FastAPI, Supabase, PostgreSQL, Vercel, Railway"),
+         ("BACKEND", "FastAPI, PostgreSQL, Vercel"),
          ("AI", "OpenAI and Claude APIs, LangGraph, multi-agent systems, rule engines, MediaPipe")])
 
 with sync_playwright() as p:
