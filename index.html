@@ -915,6 +915,23 @@ main.view{max-width:960px;margin-inline:auto}
  #v-home .wc-meta .wc-chip ~ span:not(.wc-chip) ~ span{display:none}
  #v-home .wc p{grid-column:2;grid-row:4;margin-top:6px;font-size:13px;line-height:1.5;-webkit-line-clamp:2}
  #v-home .wc-foot{display:none}
+ #v-home .wc .cover:has(.screen){padding:8px 7px 16%;align-items:center}
+ #v-home .wc .cover .screen{width:100%;height:auto;padding:4px;border-radius:8px}
+ #v-home .wc .cover .screen img{width:100%;height:auto;border-radius:4px}
+ #v-home .wc .cover .screen::after{inset:4px;border-radius:4px}
+}
+
+/* home desktop: horizontal cards, 16:10 thumbnail */
+@media (min-width:681px){
+ #v-home .wc{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:28px;padding:18px}
+ #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:16/10;padding:7% 7% 0}
+ #v-home .wc .cover:has(.screen){padding:5% 7% 11%}
+ #v-home .wc .cover .phones{gap:4%}#v-home .wc .cover .phones img{width:38%}
+ #v-home .wc>h3{grid-column:2;grid-row:2;margin:0 0 6px}
+ #v-home .wc>.wc-meta{grid-column:2;grid-row:3}
+ #v-home .wc>p{grid-column:2;grid-row:4}
+ #v-home .wc>.wc-foot{grid-column:2;grid-row:5;margin-top:10px}
+ #v-home .wc h3 small{display:block;margin:2px 0 0}
 }
 </style>
 
@@ -1293,7 +1310,7 @@ function coverHTML(p){
 }
 function cardHTML(k,i){const p=P[k];const m=Object.fromEntries(p.meta||[]);const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return `<a class="wc" href="#${k}" data-cats="${cats}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:''}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
-const HOME_WORK=['eaai','chaeum','tripick'];
+const HOME_WORK=['eaai','syne','tripick'];
 document.getElementById('featured').innerHTML=HOME_WORK.map(k=>{const p=P[k];const m=Object.fromEntries(p.meta||[]);return `<a class="wc" href="#${k}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span><span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p><div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 const REC=[['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
