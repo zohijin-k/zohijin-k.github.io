@@ -835,7 +835,8 @@ main.view{max-width:960px;margin-inline:auto}
 /* profile */
 .pf-card{border-radius:12px;padding:20px 24px 20px;box-shadow:var(--card-sh);gap:24px 40px}
 .pf-row{gap:24px;margin-top:24px}
-#v-about .pf-row{grid-template-columns:minmax(0,1fr)}
+#v-about .pf-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:900px){#v-about .pf-row{grid-template-columns:minmax(0,1fr)}}
 .pf-card a{color:var(--fg);transition:color .2s}.pf-card a:hover{color:var(--blue)}
 /* detail */
 .d-head{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 24px}
@@ -890,12 +891,13 @@ main.view{max-width:960px;margin-inline:auto}
 .pf-card:not(.pf-card2) .pf-r dt{padding-top:3px}
 /* detail: back to list */
 .d-end{display:flex;justify-content:flex-start;margin:40px 0 8px}
-.d-end-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 22px 11px 18px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 91%,#8C8270);border-color:color-mix(in srgb,var(--bg) 78%,#8C8270);color:var(--fg);font-size:14.5px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.d-end-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 22px 11px 18px;border:1px solid color-mix(in srgb,var(--blue) 24%,var(--bg));border-radius:999px;background:color-mix(in srgb,var(--blue) 9%,var(--bg));color:var(--blue);font-size:14.5px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s,background .2s;-webkit-tap-highlight-color:transparent}
 .d-end-btn .arrow{width:11px;height:11px;transform:rotate(-135deg);transition:transform .25s cubic-bezier(.3,.7,.4,1)}
-.d-end-btn:hover{border-color:var(--blue);color:var(--blue)}
-.d-end-btn:hover .arrow{transform:rotate(-135deg) translate(-2px,-2px)}
-.d-end-btn:active,.d-end-btn:focus-visible{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.d-end-btn:hover{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.d-end-btn:hover .arrow{transform:translateX(-3px) rotate(-135deg)}
+.d-end-btn:active,.d-end-btn:focus-visible{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
 @media (prefers-reduced-motion:reduce){.d-end-btn,.d-end-btn .arrow{transition:none}}
+.pf-r .nw{white-space:nowrap}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -971,8 +973,8 @@ main.view{max-width:960px;margin-inline:auto}
     </div>
     <dl class="pf-r">
       <div><dt>Name</dt><dd>조이진 · Ijin Jo</dd></div>
-      <div><dt>School</dt><dd>전북대학교 컴퓨터인공지능학부<br>2024 입학</dd></div>
-      <div><dt>Focus</dt><dd>서비스 개발, AI 서비스 설계,<br>문제 정의</dd></div>
+      <div><dt>School</dt><dd>전북대학교 컴퓨터인공지능학부 · <span class="nw">2024 입학</span></dd></div>
+      <div><dt>Focus</dt><dd><span class="nw">서비스 개발,</span> <span class="nw">AI 서비스 설계,</span> <span class="nw">문제 정의</span></dd></div>
     </dl>
   </section>
   <div class="pf-row">
