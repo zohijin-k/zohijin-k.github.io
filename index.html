@@ -871,6 +871,16 @@ main.view{max-width:960px;margin-inline:auto}
 .d-sec li{border-top-color:color-mix(in srgb,var(--bg) 70%,#8C8270)}
 .d-sec.is-card ul,.d-sec.is-card p{max-width:none}
 .d-sec.is-card p{font-size:16px;line-height:1.8}
+
+/* cards: no "more" label, green on press */
+.wc-foot{justify-content:flex-start}
+.wc-tags{text-align:left}
+.wc,.awards a.p,.pf-aw a.p,.htab a.p,.d-meta a,.pf-card a,.back{-webkit-tap-highlight-color:transparent}
+.wc:active,.wc:focus-visible{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--surface))}
+.wc:active h3,.wc:focus-visible h3{color:var(--blue)}
+.wc:active{transform:translateY(0);box-shadow:var(--card-sh)}
+.awards a.p:active,.pf-aw a.p:active,.htab a.p:active,.d-meta a:active,.pf-card a:active,.back:active,.pop a:active{color:var(--blue)}
+@media (max-width:680px){.wc-tags{display:block}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1249,10 +1259,10 @@ function coverHTML(p){
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>`<img src="${s}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
-function cardHTML(k,i){const p=P[k];const m=Object.fromEntries(p.meta||[]);const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return `<a class="wc" href="#${k}" data-cats="${cats}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:''}<div class="wc-foot"><b>자세히 보기</b><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}
+function cardHTML(k,i){const p=P[k];const m=Object.fromEntries(p.meta||[]);const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return `<a class="wc" href="#${k}" data-cats="${cats}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:''}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
 const HOME_WORK=['eaai','chaeum','tripick'];
-document.getElementById('featured').innerHTML=HOME_WORK.map(k=>{const p=P[k];const m=Object.fromEntries(p.meta||[]);return `<a class="wc" href="#${k}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span><span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p><div class="wc-foot"><b>자세히 보기</b><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}).join('');
+document.getElementById('featured').innerHTML=HOME_WORK.map(k=>{const p=P[k];const m=Object.fromEntries(p.meta||[]);return `<a class="wc" href="#${k}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span><span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p><div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 const REC=[['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
 document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${HIDDEN.includes(k)?'':` href="#${k}"`}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k].title)}</span></a></li>`).join('');
