@@ -899,6 +899,23 @@ main.view{max-width:960px;margin-inline:auto}
 @media (prefers-reduced-motion:reduce){.d-end-btn,.d-end-btn .arrow{transition:none}}
 .pf-r .nw{white-space:nowrap}
 
+
+/* home mobile: compact horizontal cards */
+@media (max-width:680px){
+ #v-home .hw{gap:12px}
+ #v-home .wc{display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;padding:12px}
+ #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:1/1;padding:10px 8px 0;border-radius:8px}
+ #v-home .wc .cover:has(.browser){padding:8px;align-items:center}
+ #v-home .wc .cover .browser{border-radius:6px}
+ #v-home .wc .cover .phones{gap:5px}#v-home .wc .cover .phones img{width:44%;border-radius:7px}
+ #v-home .wc h3{grid-column:2;grid-row:2;margin:0;font-size:17px}
+ #v-home .wc h3 small{font-size:12.5px;margin:1px 0 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #v-home .wc-meta{grid-column:2;grid-row:3;margin-top:6px;font-size:12.5px;line-height:1.6}
+ #v-home .wc-meta .wc-chip{font-size:12px;padding:0 7px}
+ #v-home .wc-meta .wc-chip ~ span:not(.wc-chip) ~ span{display:none}
+ #v-home .wc p{grid-column:2;grid-row:4;margin-top:6px;font-size:13px;line-height:1.5;-webkit-line-clamp:2}
+ #v-home .wc-foot{display:none}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
