@@ -782,41 +782,95 @@ nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-l
 #v-home .hsec{margin-top:96px}
 #v-home .hsec-h{padding-top:28px;border-top:1px solid var(--fg);margin-bottom:8px}
 #v-home .hw{display:block}
-.mw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center;padding:44px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.mw:last-child{border-bottom:0}
-.mw .cover{border-radius:18px;aspect-ratio:16/10;padding:36px 36px 0;transition:transform .5s cubic-bezier(.3,.7,.4,1)}
-.mw:hover .cover{transform:scale(1.012)}
-.mw-b{display:grid;gap:0;align-content:center}
-.mw-n{font-size:13px;color:var(--blue);letter-spacing:.04em;margin-bottom:18px}
-.mw-b b{font-size:clamp(28px,2.6vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
-.mw-b .sub{font-size:14px;color:var(--muted);margin-top:6px}
-.mw-b p{margin:18px 0 0;font-size:15.5px;line-height:1.7;max-width:28em}
-.mw-b dl{margin:24px 0 0;display:grid;gap:0;font-size:13.5px}
-.mw-b dl div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
-.mw-b dt{color:var(--muted)}.mw-b dd{margin:0}
-.mw-go{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--blue)}
-.mw-go .arrow{width:11px;height:11px;transition:transform .25s cubic-bezier(.3,.7,.4,1)}
-.mw:hover .mw-go .arrow{transform:translate(3px,-3px)}
 #v-home .htab{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
 #v-home .htab>div,#v-home .htab li{border-top:1px solid var(--line)}
 #v-home .htab>div:first-child,#v-home .htab li:first-child{border-top:0}
 #v-home .hpair{gap:64px}
 #v-home .hrec .trail{display:none}
 @media (max-width:1000px){#v-home .hpair{gap:0}}
-@media (max-width:900px){.mw{grid-template-columns:minmax(0,1fr);gap:22px;padding:32px 0}.mw .cover{padding:24px 24px 0}}
 @media (max-width:640px){
  #v-home .hsec{margin-top:64px}#v-home .hsec-h{padding-top:20px}
- .mw{grid-template-columns:38% minmax(0,1fr);gap:16px;padding:20px 0;align-items:center}
- .mw .cover{aspect-ratio:1/1;padding:12px 10px 0;border-radius:12px}
- .mw .cover:has(.browser){padding:10px;align-items:center}
- .mw .cover .browser{border-radius:7px;box-shadow:0 6px 16px rgba(30,36,34,.10)}
- .mw .cover .phones{gap:6px}.mw .cover .phones img{width:46%;border-radius:8px}
- .mw .cover .browser .bar{padding:5px 7px;font-size:0}.mw .cover .browser .bar i{width:4px;height:4px}
- .mw-n{margin-bottom:6px;font-size:12px}.mw-b b{font-size:20px}.mw-b .sub{font-size:12.5px;margin-top:2px}
- .mw-b p{font-size:13px;margin-top:8px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .mw-b dl{display:none}.mw-go{margin-top:10px;font-size:13px}
 }
 
+
+/* home: work cards (spec: vertical card, 10:3 image) */
+#v-home .hw{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
+.wc{display:block;padding:20px 24px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(30,36,34,.06);color:inherit;text-decoration:none;transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+.wc:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(30,36,34,.10);transform:translateY(-2px)}
+.wc .cover{aspect-ratio:10/3;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:4% 12% 0;transition:transform .4s ease}
+.wc:hover .cover{transform:scale(1.01)}
+.wc .cover .phones{gap:3%;justify-content:center}.wc .cover .phones img{width:20%}
+.wc h3{margin:12px 0 6px;font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.02em;color:var(--fg)}
+.wc h3 small{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px;letter-spacing:0}
+.wc-meta{font-size:14px;line-height:1.7;color:var(--muted)}.wc-meta>span+span::before{content:'·';margin:0 7px;opacity:.7}.wc-meta .wc-chip+span::before{content:none}.wc-meta>.wc-chip+.wc-chip{margin-left:-2px}.wc-chip{margin-right:8px}
+.wc-chip{display:inline-block;padding:0 8px;border-radius:999px;line-height:1.6;font-size:13px;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.wc p{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wc-foot{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.wc-foot b{font-weight:600;color:var(--fg);transition:color .2s}
+.wc:hover .wc-foot b{color:var(--blue)}
+.wc-tags{color:var(--muted);text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+@media (max-width:680px){.wc{padding:16px 16px 13px}.wc .cover{padding:14px 6% 0}.wc .cover .phones{gap:8px}.wc .cover .phones img{width:24%}.wc .cover .browser .bar{padding:5px 8px;font-size:0}.wc .cover .browser .bar i{width:4px;height:4px}.wc h3{font-size:18px}.wc h3 small{display:block;margin:2px 0 0}.wc p{font-size:15px}.wc-tags{display:none}}
+@media (prefers-reduced-motion:reduce){.wc,.wc .cover{transition:none}.wc:hover,.wc:hover .cover{transform:none}}
+
+
+/* home: centered column */
+main.view{max-width:960px;margin-inline:auto}
+@media (min-width:1000px){.sh .in{max-width:992px}}
+
+/* ===== spec: all pages ===== */
+:root{--card-sh:0 1px 3px rgba(30,36,34,.06);--card-sh-h:0 6px 18px rgba(30,36,34,.10)}
+.wc-chip.aw{color:var(--fg);background:transparent;border:1px solid var(--line);line-height:1.5}
+.wc-aw{-webkit-line-clamp:1!important;font-size:14px!important;color:var(--fg)!important;margin-top:4px!important}
+#list-projects{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+#list-projects .wc[hidden]{display:none}
+.wc:hover h3{color:var(--blue)}.wc h3{transition:color .2s}
+.wc:hover .wc-chip{filter:brightness(.95)}
+/* page heads */
+.page-head{padding-block:40px 24px}
+/* projects: awards list as card */
+#awards-list{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px;margin:0 0 24px!important}
+#awards-list div:last-child{border-bottom:0}
+.awards a.p,.pf-aw a.p,.htab a.p{color:var(--muted);text-decoration:none;transition:color .2s}
+.awards a.p:hover,.pf-aw a.p:hover,.htab a.p:hover{color:var(--blue)}
+/* profile */
+.pf-card{border-radius:12px;padding:20px 24px 20px;box-shadow:var(--card-sh);gap:24px 40px}
+.pf-row{gap:24px;margin-top:24px}
+#v-about .pf-row{grid-template-columns:minmax(0,1fr)}
+.pf-card a{color:var(--fg);transition:color .2s}.pf-card a:hover{color:var(--blue)}
+/* detail */
+.d-head{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 24px}
+.d-meta{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px}
+.d-meta a{color:var(--fg);font-weight:600}.d-meta a:hover{color:var(--blue);text-decoration:none}
+.d-cover{border-radius:12px;border:1px solid var(--line);box-shadow:var(--card-sh);aspect-ratio:16/9;padding:40px 48px 0}
+.d-sec.is-card{padding-block:0;margin-top:24px}
+.d-sec.is-card>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:20px 24px 20px}
+.d-sec.is-card h2{font-size:20px;line-height:1.4;margin:0 0 12px}
+.d-end{display:inline-flex;margin-top:32px}
+.back{color:var(--muted);transition:color .2s}.back:hover{color:var(--blue)}
+/* contact */
+#v-contact .c-rows{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px;margin-top:8px}
+#v-contact .c-rows div{border-bottom:1px solid var(--line)}
+#v-contact .c-rows div:last-child{border-bottom:0}
+.c-rows a{color:var(--fg);font-weight:600;transition:color .2s}.c-rows a:hover{color:var(--blue)}
+@media (max-width:680px){
+ .pf-card,.d-sec.is-card>div{padding:16px 16px 14px}
+ .d-meta,#v-contact .c-rows,#awards-list{padding:2px 16px}
+ .d-cover{padding:20px 16px 0;aspect-ratio:4/3}
+}
+
+
+.d-body{margin-top:0!important}
+.d-pc ul:last-child{margin-bottom:0}
+.d-head .lede{max-width:none}
+
+/* detail: muted cards, full-width text */
+.d-sec.is-card>div,.d-meta{background:color-mix(in srgb,var(--bg) 91%,#8C8270);border-color:color-mix(in srgb,var(--bg) 78%,#8C8270);box-shadow:none}
+.d-sec.is-card .stat,.d-meta .chips span{background:var(--bg)}
+.d-head .lede{color:color-mix(in srgb,var(--fg) 78%,var(--bg))}
+.d-meta dt{color:color-mix(in srgb,var(--fg) 62%,var(--bg))}
+.d-sec li{border-top-color:color-mix(in srgb,var(--bg) 70%,#8C8270)}
+.d-sec.is-card ul,.d-sec.is-card p{max-width:none}
+.d-sec.is-card p{font-size:16px;line-height:1.8}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -859,7 +913,7 @@ nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-l
       </div>
     </div>
   </section>
-  <section class="hsec" aria-labelledby="h-work">
+  <section class="hsec hsec-work" aria-labelledby="h-work">
     <div class="hsec-h"><h2 class="label" id="h-work">Selected Work</h2><a class="more" href="#projects">전체 프로젝트 <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a></div>
     <div class="hw" id="featured"></div>
   </section>
@@ -953,19 +1007,6 @@ nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-l
 </main>
 
 <!-- ============ CONTACT ============ -->
-<main id="v-contact" class="wrap view" hidden>
-  <header class="page-head" style="border:0;margin-bottom:0;padding-bottom:16px">
-    <svg class="ph-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-    <h1>Contact</h1>
-    <span class="label">Get in touch</span>
-  </header>
-  <dl class="c-rows">
-    <div><dt><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email</dt><dd class="mail">se1106@jbnu.ac.kr</dd><span class="c-act"><button type="button" class="copy" data-copy="se1106@jbnu.ac.kr">Copy</button><a href="mailto:se1106@jbnu.ac.kr">Send ↗</a></span></div>
-    <div><dt><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</dt><dd>github.com/zohijin-k</dd><a href="https://github.com/zohijin-k" target="_blank" rel="noopener">Open ↗</a></div>
-    <div><dt><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>CV</dt><dd>국문 · English CV</dd><span><a href="files/cv-ko.pdf" target="_blank" rel="noopener">국문 ↗</a>&nbsp;&nbsp;<a href="files/cv-en.pdf" target="_blank" rel="noopener">English ↗</a></span></div>
-    <div><dt><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Location</dt><dd>전주 · 전북대학교 컴퓨터인공지능학부</dd><span></span></div>
-  </dl>
-</main>
 
 <!-- ============ DETAIL ============ -->
 <main id="v-detail" class="wrap view" hidden></main>
@@ -1196,7 +1237,7 @@ const HIDDEN=['gsb','vine','haenggan','tosstalk','spark','prism'];
 for(const L in LISTS) LISTS[L]=LISTS[L].filter(k=>!HIDDEN.includes(k));
 const NAMES={personal:'Personal',team:'Team',awards:'Awards'};
 const ALL=['eaai','tripick','jon','syne','gsb','bokji','chaeum','speakup','tosstalk','haenggan','vine','prism','spark'].filter(k=>!HIDDEN.includes(k));
-const VIEWS=['home','about','projects','contact'];
+const VIEWS=['home','about','projects'];
 const FILTERS=['projects','personal','team','awards'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const pad=n=>String(n).padStart(2,'0');
@@ -1208,19 +1249,10 @@ function coverHTML(p){
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>`<img src="${s}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
-function cardHTML(k,i){const p=P[k];const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return `
-<a class="card" href="#${k}" data-cats="${cats}">
-  <div class="cover" style="${pcs(k)}">${coverHTML(p)}</div>
-  <div class="card-meta"><span><span class="no">${pad(i+1)}</span> / ${esc(p.kind.toUpperCase())}</span><span>${esc(p.year)} · ${esc(p.scope)}</span></div>
-  <div class="card-title"><h3>${esc(p.title)}</h3><span class="circle">${AR}</span></div>
-  <p class="card-desc">${esc(p.desc)}</p>
-  ${p.award?`<p class="card-award"><span>Award</span>${esc(p.award)}</p>`:''}
-  <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-  <div class="impl"><b>주요 구현</b><span>${esc(p.impl)}</span></div>
-</a>`}
+function cardHTML(k,i){const p=P[k];const m=Object.fromEntries(p.meta||[]);const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return `<a class="wc" href="#${k}" data-cats="${cats}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:''}<div class="wc-foot"><b>자세히 보기</b><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
 const HOME_WORK=['eaai','chaeum','tripick'];
-document.getElementById('featured').innerHTML=HOME_WORK.map((k,i)=>{const p=P[k];const m=Object.fromEntries(p.meta||[]);const rows=[['역할',m['역할']],['스택',p.tags.join(', ')],m['수상']?['수상',m['수상']]:['배포',m['배포']]].filter(r=>r[1]);return `<a class="mw" href="#${k}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><div class="mw-b"><span class="mw-n">0${i+1} · ${esc(p.scope)} · ${esc(p.year)}</span><b>${esc(p.title)}</b><span class="sub">${esc(p.sub)}</span><p>${esc(p.desc)}</p><dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><span class="mw-go">자세히 보기 <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></span></div></a>`}).join('');
+document.getElementById('featured').innerHTML=HOME_WORK.map(k=>{const p=P[k];const m=Object.fromEntries(p.meta||[]);return `<a class="wc" href="#${k}"><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3>${esc(p.title)}<small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span><span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p><div class="wc-foot"><b>자세히 보기</b><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span></div></a>`}).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 const REC=[['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
 document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${HIDDEN.includes(k)?'':` href="#${k}"`}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k].title)}</span></a></li>`).join('');
@@ -1232,7 +1264,7 @@ function applyFilter(f){
   curFilter=f;
   fbtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===f)));
   let n=0;
-  document.querySelectorAll('#list-projects .card').forEach(c=>{const on=f==='all'||c.dataset.cats.split(' ').includes(f);c.hidden=!on;if(on)c.querySelector('.no').textContent=pad(++n)});
+  document.querySelectorAll('#list-projects .wc').forEach(c=>{const on=f==='all'||c.dataset.cats.split(' ').includes(f);c.hidden=!on;if(on)n++});
   document.getElementById('awards-list').hidden=f!=='awards';
   const cur=document.querySelector('#v-projects header .ph-ic');
   cur.replaceWith((f==='all'?ICON_ALL:document.querySelector('#ph-icons [data-f="'+f+'"]')).cloneNode(true));
@@ -1247,7 +1279,7 @@ document.getElementById('navlinks').innerHTML=`
   <a href="#home" data-v="home">Home</a>
   <a href="#about" data-v="about">Profile</a>
   <a href="#projects" data-v="projects">Projects</a>
-  <a href="#contact" data-v="contact">Contact</a>`;
+  <a href="#contact" data-contact>Contact</a>`;
 document.getElementById('sheet').innerHTML=`
   <a class="item" href="#home" data-v="home">Home</a>
   <a class="item" href="#about" data-v="about">Profile</a>
@@ -1266,7 +1298,7 @@ mb.addEventListener('click',e=>{e.stopPropagation();setPop(false);setSheet(!shee
 fab.addEventListener('click',e=>{e.stopPropagation();setSheet(false);setPop(pop.hidden)});
 scrim.addEventListener('click',()=>{setSheet(false);setPop(false)});
 pop.addEventListener('click',e=>e.stopPropagation());
-document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setSheet(false);setPop(true)}));
+document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setSheet(false);setPop(true)}));
 
 /* detail */
 function detailHTML(k){
@@ -1274,15 +1306,14 @@ function detailHTML(k){
   const order=[...p.secs];
   const gi=order.findIndex(s=>s.gallery);
   if(gi>=0) order.push(order.splice(gi,1)[0]);
-  const secs=order.map(s=>{
-    let h=`<div><h2>${esc(s.h)}</h2>`;
+  const inner=s=>{let h='';
     (s.p||[]).forEach(t=>h+=`<p>${esc(t)}</p>`);
     if(s.stats) h+=`<div class="stats">${s.stats.map(([b,t])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
     if(s.formula) h+=`<div class="formula">${esc(s.formula)}</div>`;
     if(s.list) h+=`<ul>${s.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
     if(s.gallery) h+=`<div class="gallery ${s.gallery.type}">${s.gallery.items.map(([src,cap])=>`<figure><button type="button" class="zoom" data-src="${src}" data-cap="${esc(cap)}" aria-label="${esc(cap)} 크게 보기"><img src="${src}" alt="${esc(cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
-    return `<section class="d-sec is-card">${h}</div></section>`;
-  }).join('');
+    return h};
+  const secs=order.map(s=>`<section class="d-sec is-card"><div><h2>${esc(s.h)}</h2>${inner(s)}</div></section>`).join('');
   return `
   <a class="back" href="${fHash(curFilter)}">${AR} Projects</a>
   <header class="d-head">
@@ -1327,13 +1358,14 @@ function route(){
     document.title='Projects · ZohIjin';
     const y=lastView==='detail'?projScroll:0; requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}));
   }else if(VIEWS.includes(h)&&h!=='home'){
-    show('v-'+h); current=h; view=h; document.title=({about:'Profile',contact:'Contact'})[h]+' · ZohIjin'; window.scrollTo({top:0,behavior:'instant'});
+    show('v-'+h); current=h; view=h; document.title=({about:'Profile'})[h]+' · ZohIjin'; window.scrollTo({top:0,behavior:'instant'});
   }else{
     show('v-home'); document.title='ZohIjin Portfolio'; view='home';
     const el=h&&h!=='home'&&document.getElementById(h);
     if(el) requestAnimationFrame(()=>el.scrollIntoView({block:'start'})); else window.scrollTo({top:0,behavior:'instant'});
   }
   lastView=view;
+  if(h==='contact'){history.replaceState(null,'','#home');setTimeout(()=>setPop(true),200)}
   document.body.classList.toggle('at-home',!document.getElementById('v-home').hidden);
   document.querySelectorAll('#navlinks [data-v], #sheet [data-v]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v.split(' ').includes(current)));
   document.querySelectorAll('#navlinks [aria-current], #sheet [aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
