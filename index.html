@@ -845,7 +845,6 @@ main.view{max-width:960px;margin-inline:auto}
 .d-sec.is-card{padding-block:0;margin-top:24px}
 .d-sec.is-card>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:20px 24px 20px}
 .d-sec.is-card h2{font-size:20px;line-height:1.4;margin:0 0 12px}
-.d-end{display:inline-flex;margin-top:32px}
 .back{color:var(--muted);transition:color .2s}.back:hover{color:var(--blue)}
 /* contact */
 #v-contact .c-rows{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px;margin-top:8px}
@@ -882,6 +881,21 @@ main.view{max-width:960px;margin-inline:auto}
 .awards a.p:active,.pf-aw a.p:active,.htab a.p:active,.d-meta a:active,.pf-card a:active,.back:active,.pop a:active{color:var(--blue)}
 @media (max-width:680px){.wc-tags{display:block}}
 .pf-card:not(.pf-card2) .pf-r div{padding-bottom:0}
+
+/* profile: info rows on top at every width */
+.pf-card:not(.pf-card2){grid-template-columns:minmax(0,1fr)}
+.pf-card:not(.pf-card2) .pf-r{order:-1;display:grid;grid-template-columns:minmax(0,1fr);border-top:0;padding-top:0;border-bottom:1px solid var(--line);padding-bottom:14px}
+.pf-card:not(.pf-card2) .pf-r div{grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.pf-card:not(.pf-card2) .pf-r div:first-child{border-top:0;padding-top:0}
+.pf-card:not(.pf-card2) .pf-r dt{padding-top:3px}
+/* detail: back to list */
+.d-end{display:flex;justify-content:flex-start;margin:40px 0 8px}
+.d-end-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 22px 11px 18px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 91%,#8C8270);border-color:color-mix(in srgb,var(--bg) 78%,#8C8270);color:var(--fg);font-size:14.5px;font-weight:500;text-decoration:none;transition:border-color .2s,color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.d-end-btn .arrow{width:11px;height:11px;transform:rotate(-135deg);transition:transform .25s cubic-bezier(.3,.7,.4,1)}
+.d-end-btn:hover{border-color:var(--blue);color:var(--blue)}
+.d-end-btn:hover .arrow{transform:rotate(-135deg) translate(-2px,-2px)}
+.d-end-btn:active,.d-end-btn:focus-visible{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+@media (prefers-reduced-motion:reduce){.d-end-btn,.d-end-btn .arrow{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1338,7 +1352,7 @@ function detailHTML(k){
   </header>
   <div class="d-cover" style="${pcs(k)}">${coverHTML(p)}</div>
   <div class="d-body">${secs}</div>
-  <a class="back d-end" href="${fHash(curFilter)}">${AR} 전체 프로젝트</a>
+  <div class="d-end"><a class="d-end-btn" href="${fHash(curFilter)}">${AR}<span>프로젝트 목록</span></a></div>
 `;
 }
 
