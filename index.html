@@ -1266,7 +1266,8 @@ main.view h1[tabindex]:focus-visible{outline:none}
     <div class="pf-aww">
       <h3 class="pf-t">Awards</h3>
       <div class="pf-aw">
-    <div><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
+    <div><span class="y">2026</span><span>전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발)</span><a class="p" href="#docai">OCR·Document AI</a></div>
+     <div><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
     <div><span class="y">2026</span><span>제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문) 우수상 (한국무역보험공사 사장상)</span><a class="p" href="#eaai">EAAI</a></div>
     <div><span class="y">2026</span><span>2026 JBNU AI·SW 경진대회 (SW부문) 동상</span><a class="p" href="#speakup">SpeakUp</a></div>
     <div><span class="y">2026</span><span>제3회 호남권 SW창업 아이디어 경진대회 장려상</span><span class="p">J:ON</span></div>
@@ -1291,7 +1292,8 @@ main.view h1[tabindex]:focus-visible{outline:none}
     <button type="button" data-f="awards" aria-pressed="false">Awards <small></small></button>
   </div>
   <div class="awards" id="awards-list" style="margin:0 0 72px" hidden>
-    <div><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
+    <div><span class="y">2026</span><span>전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발)</span><a class="p" href="#docai">OCR·Document AI</a></div>
+     <div><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
     <div><span class="y">2026</span><span>제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문) 우수상 (한국무역보험공사 사장상)</span><a class="p" href="#eaai">EAAI</a></div>
     <div><span class="y">2026</span><span>2026 JBNU AI·SW 경진대회 (SW부문) 동상</span><a class="p" href="#speakup">SpeakUp</a></div>
     <div><span class="y">2026</span><span>제3회 호남권 SW창업 아이디어 경진대회 장려상</span><span class="p">J:ON</span></div>
@@ -1334,11 +1336,12 @@ main.view h1[tabindex]:focus-visible{outline:none}
 const AR='<svg class="arrow" aria-hidden="true"><use href="#ar"/></svg>';
 const P={
 docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI',year:'2026',scope:'Team',title:'전북 청년정책 OCR·Document AI',sub:'신청 · 심사 지원 시스템',
+ award:'전북특별자치도지사 표창',
  desc:'OCR · Document AI 엔진을 중심으로 DB 안정화와 범용 AI 공고 분석을 설계하고, 서류 제출부터 담당자의 근거 확인까지 연결한 팀 프로젝트',
  tags:['PP-OCRv5 ONNX','PyMuPDF','FastAPI','SQLite','React'],impl:'판독 엔진 · DB 정합성 · AI 공고 분석',
  cover:{type:'browser',url:'담당자 검토 화면 · 합성 데이터',img:'img/docai-01-overview-crop.webp',full:'img/docai-01-overview.webp',alt:'합성 주민등록초본 원본과 담당자 판정 근거를 나란히 비교하는 화면'},
  lede:'청년정책 신청 서류를 읽고 사업별 요건의 근거로 연결하는 OCR · Document AI 엔진을 개발했습니다. 이어 심사 기록과 원본 파일이 어긋나지 않게 하는 DB 안정화와, 담당자가 새 사업을 등록하는 범용 AI 공고 분석의 방향을 설계 · 검토하고, 이 기술을 신청 · 검토 흐름에 연결했습니다. 합성 서류로 엔진을 평가한 뒤 실제 기관 서류로 2차 검증했으며, 공개한 화면과 정량 수치는 합성 데이터 기준입니다. 기관 운영 화면이 아닙니다.',
- meta:[['역할','OCR · Document AI 엔진 개발, DB 안정화 · AI 공고 분석 설계 · 검토, 초기 시스템 구조 · 신청자 · 담당자 UX 설계 · 개발'],['구분','전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['기간','2026년 2학기'],['데이터','합성 서류 · 실제 기관 서류 (공개 화면 · 정량 수치는 합성 데이터 기준)'],['검증','합성: 고정 회귀 140문맥 · 개발에 쓰지 않은 문서 24건 · 합성 재현 / 2차: 실제 기관 서류 육안 대조 · 채점 (개발자 직접, 결과 비공개)'],['스택','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite']],
+ meta:[['역할','OCR · Document AI 엔진 개발, DB 안정화 · AI 공고 분석 설계 · 검토, 초기 시스템 구조 · 신청자 · 담당자 UX 설계 · 개발'],['구분','전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['수상','전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발)'],['데이터','합성 서류 · 실제 기관 서류 (공개 화면 · 정량 수치는 합성 데이터 기준)'],['검증','합성: 고정 회귀 140문맥 · 개발에 쓰지 않은 문서 24건 · 합성 재현 / 2차: 실제 기관 서류 육안 대조 · 채점 (개발자 직접, 결과 비공개)'],['스택','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite']],
  links:[['GitHub','https://github.com/zohijin-k/26-2-capstone']],
  summary:[
   ['OCR · Document AI 엔진','공개 PP-OCRv5 ONNX 모델 위에 PDF 판독 경로, 전후처리, 필드 추출, 신뢰 근거와 사업별 규칙 연결을 직접 개발했습니다.'],
@@ -1611,7 +1614,7 @@ const PC={docai:['#D8EAE8','#1A2B2A'],eaai:['#E2E7EE','#1E2632'],tripick:['#DCEF
   vine:['#D9ECE8','#1D2E2B'],prism:['#E2E5F5','#222638'],spark:['#F6E0D6','#36261F'],syne:['#E1E6EC','#1C2229'],bokji:['#DCEEE2','#1B2C22']};
 const pcs=k=>`--cl:${PC[k][0]};--cd:${PC[k][1]}`;
 const FEATURED=['eaai','tripick','jon','gsb'];
-const LISTS={personal:['eaai','syne','gsb','bokji','haenggan','vine','prism','spark'],team:['docai','tripick','jon','chaeum','speakup','tosstalk'],awards:['eaai','chaeum','speakup','jon','tosstalk']};
+const LISTS={personal:['eaai','syne','gsb','bokji','haenggan','vine','prism','spark'],team:['docai','tripick','jon','chaeum','speakup','tosstalk'],awards:['docai','eaai','chaeum','speakup','jon','tosstalk']};
 // 목록에서 숨긴 프로젝트 (데이터는 유지, 다시 올리려면 여기서 빼면 됨)
 const HIDDEN=['gsb','vine','haenggan','tosstalk','spark','prism','jon','bokji'];
 for(const L in LISTS) LISTS[L]=LISTS[L].filter(k=>!HIDDEN.includes(k));
@@ -1637,7 +1640,7 @@ const HOME_WORK=['docai','eaai','syne'];
 document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k)).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 
-const REC=[['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
+const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
 document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${HIDDEN.includes(k)?'':` href="#${k}"`}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k].title)}</span></a></li>`).join('');
 document.getElementById('c-projects').textContent='Portfolio';
 const fbtns=[...document.querySelectorAll('#filters button')];
