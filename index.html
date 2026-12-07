@@ -30,6 +30,21 @@
  .d-head:has(>.cs-sum){padding-bottom:0}
  .d-head:has(>.cs-sum)+.d-cover{border-top-left-radius:0;border-top-right-radius:0;border-top:0;margin-top:0}
 }
+
+/* GitHub icon links */
+.gh-ico{display:block;width:18px;height:18px}
+.wc-gh{padding:0;width:36px;height:36px;justify-content:center}
+.wc-gh .gh-ico{flex:none;width:18px!important;height:18px!important}
+.lk-gh{display:inline-flex;align-items:center;vertical-align:middle}.lk-gh .gh-ico{width:20px;height:20px}
+.foot-gh{display:inline-flex;align-items:center}.foot-gh .gh-ico{width:18px;height:18px}
+/* project list: same line count for every card */
+#list-projects{grid-auto-rows:1fr}
+#list-projects .wc{display:flex;flex-direction:column}
+#list-projects .wc-foot{margin-top:auto;padding-top:8px}
+#list-projects .wc-meta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#list-projects .wc>p:not(.wc-impl):not(.wc-aw){-webkit-line-clamp:2}
+#list-projects .wc-impl{-webkit-line-clamp:1!important}
+@media (max-width:680px){#list-projects .wc h3 .wc-link{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-1%20-15%2066%2066%22%3E%3Cstyle%3Epath%7Bfill:%2300462A%7D%40media%20%28prefers-color-scheme:dark%29%7Bpath%7Bfill:%237DC4A0%7D%7D%3C/style%3E%3Cg%20transform=%22matrix%28-1%200%200%201%2036%200%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3Cg%20transform=%22matrix%28-.72%200%200%20.72%2064%2010.08%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3C/svg%3E">
 <title>ZohIjin Portfolio</title>
@@ -1175,7 +1190,7 @@ main.view h1[tabindex]:focus-visible{outline:none}
       <path transform="rotate(-24 47 30)" d="M38.8 25.5 L39.8 16.5 L45.6 21 Q47.6 20.4 49.6 21 L55.4 16.5 L56.4 25.5 Q57.8 28.5 56.6 31.5 Q54.6 35.6 47.6 35.6 Q40.6 35.6 38.6 31.5 Q37.4 28.5 38.8 25.5 Z"/>
     </g>
   </symbol>
-  <symbol id="ar" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="ar" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol><symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <nav><div class="wrap">
@@ -1323,7 +1338,7 @@ main.view h1[tabindex]:focus-visible{outline:none}
     <div class="foot-links">
       <a href="#about">Profile</a>
       <a href="#projects">Projects</a>
-      <a href="https://github.com/zohijin-k" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="foot-gh" href="https://github.com/zohijin-k" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>
       <a href="mailto:se1106@jbnu.ac.kr">Email ↗</a>
       <a href="files/cv-ko.pdf" target="_blank" rel="noopener">CV ↗</a>
     </div>
@@ -1654,8 +1669,8 @@ function coverHTML(p,hero){
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>`<img src="${s}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
-function wcHTML(k,extra=''){const p=P[k];const m=Object.fromEntries(p.meta||[]);const gh=(p.links||[]).find(l=>l[0]==='GitHub');
-  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.impl?`<p class="wc-impl"><b>핵심 구현</b>${esc(p.impl)}</p>`:''}${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:''}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener">GitHub <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a>`:''}</div></article>`}
+function wcHTML(k,extra='',pad=false){const p=P[k];const m=Object.fromEntries(p.meta||[]);const gh=(p.links||[]).find(l=>l[0]==='GitHub');
+  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.impl?`<p class="wc-impl"><b>핵심 구현</b>${esc(p.impl)}</p>`:''}${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'')}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
 function cardHTML(k,i){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
 const HOME_WORK=['docai','eaai','syne'];
@@ -1777,7 +1792,7 @@ function detailHTML(k){
     ${sum}
     <dl class="d-meta">
       ${p.meta.map(([a,b])=>a==='스택'?`<div><dt>${esc(a)}</dt><dd class="chips">${b.split(/,\s*/).map(t=>`<span>${esc(t)}</span>`).join('')}</dd></div>`:`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}
-      <div><dt>링크</dt><dd>${p.links.map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</dd></div>
+      <div><dt>링크</dt><dd>${p.links.map(([a,u])=>a==='GitHub'?`<a class="lk-gh" href="${u}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:`<a href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</dd></div>
     </dl>
   </header>
   <div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(p.cover.alt)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기"><span class="d-cover-hint">전체 화면 보기</span></button>`:""}</div>
