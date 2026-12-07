@@ -1489,22 +1489,24 @@ syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope
 aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Personal',title:'Aquadex',sub:'Pixel Aquarium Catalog',
  desc:'표본 사진을 움직이는 도트 개체로 바꾸고, 관찰 기록을 수조와 도감에서 찾아볼 수 있는 웹서비스',
  tags:['JavaScript','ONNX Runtime Web','Supabase'],impl:'브라우저 배경 분리 · 도트 변환 · 서식 환경별 수조 · 표본 검색 · 읽기 전용 공유',
- cover:{type:'browser',url:'aquadex · 담수 수조',img:'img/aquadex-crop.jpg',hero:'img/aquadex-hero.jpg',full:'img/aquadex.jpg',alt:'담수 예시 수조에서 움직이는 도트 개체'},
+ cover:{type:'browser',url:'aquadex · 해수 수조',img:'img/aquadex-crop.jpg',hero:'img/aquadex-hero.jpg',full:'img/aquadex.jpg',alt:'해수 예시 수조에서 움직이는 도트 게와 일러스트 새우'},
  lede:'표본 사진을 브라우저에서 도트 개체로 바꾸고, 사진 · 국명 · 학명 · 동정 포인트를 표본 카드에 모읍니다. 개체는 담수 · 기수 · 해수 수조에서 움직이고, 도감에서 이름이나 학명으로 다시 찾을 수 있습니다.',
- meta:[['역할','1인 기획 · 디자인 · 개발'],['운영','편집자 계정이 기록을 관리하고, 관람자는 공유 링크로 읽기 전용 관람'],['검증','API 테스트 4개 · Chromium 테스트 3개'],['스택','HTML, CSS, JavaScript, Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel']],
- links:[['Aquadex (viewer)','https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06'],['GitHub','https://github.com/zohijin-k/Aquadex']],
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['운영','편집자 계정이 기록을 관리하고, 관람자는 공유 링크로 읽기 전용 관람'],['검증','API 테스트 5개 · Chromium 테스트 5개'],['스택','HTML, CSS, JavaScript, Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel']],
+ links:[['Aquadex (viewer)','https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06'],['Aquadex (sample)','https://aquadex-three.vercel.app/?preview=aquarium'],['GitHub','https://github.com/zohijin-k/Aquadex']],
  secs:[
   {l:'Problem',h:'문제와 사용자',p:['표본 사진이 쌓이면 사진에서 어떤 특징을 보고 종을 구분했는지 다시 찾기 어렵습니다. Aquadex는 사진, 국명 · 학명, 동정 포인트를 하나의 표본 카드에 모읍니다. 기록한 개체는 담수 · 기수 · 해수 수조에 배치하고, 도감에서 이름이나 학명으로 다시 찾을 수 있습니다.'],
-   gallery:{type:'wide',items:[['img/aquadex-motion.gif','서식 환경을 바꾸면 배경과 개체가 함께 바뀝니다']]}},
-  {l:'Flow',h:'사진에서 기록까지',p:['브라우저에서 사진 배경을 분리하고 도트 해상도와 윤곽을 조절합니다. 생성한 도트의 방향과 크기를 미리 본 뒤 사진과 기록을 저장합니다. 수조에서는 개체가 움직이고, 도감에서는 서식 환경별로 표본을 검색할 수 있습니다.'],
-   gallery:{type:'wide',items:[['img/aquadex-convert.jpg','원본 표본 사진에서 윤곽을 분리하고 도트 해상도를 조절합니다'],['img/aquadex-catalog.jpg','담수 · 기수 · 해수를 유지하면서 국명과 학명으로 검색합니다']]}},
+   gallery:{type:'wide',items:[['img/aquadex-motion.gif','서식 환경을 바꾸면 배경과 개체가 함께 바뀝니다 · 예시 개체 사진 출처는 GitHub README에 정리']]}},
+  {l:'Flow',h:'사진에서 기록까지',p:['브라우저에서 사진 배경을 분리하고, 수조에 넣을 이미지의 형태를 고릅니다. 도트(96 · 128 · 160 px), 윤곽만 도트로 바꾼 사진, 색 면과 선으로 정리한 일러스트, 배경만 지운 사진 중에서 선택합니다. 방향과 크기를 미리 본 뒤 사진과 기록을 저장합니다. 수조에서는 개체가 움직이고, 도감에서는 서식 환경별로 표본을 검색할 수 있습니다.'],
+   gallery:{type:'wide',items:[['img/aquadex-convert.jpg','원본 표본 사진에서 배경을 지우고 도트로 바꿉니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'],['img/aquadex-illustration.jpg','같은 사진을 색 면과 선으로 정리한 일러스트로 바꿉니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'],['img/aquadex-catalog.jpg','담수 · 기수 · 해수를 유지하면서 국명과 학명으로 검색합니다 · 예시 개체 사진 출처는 GitHub README에 정리']]}},
   {l:'Access',h:'편집과 관람의 범위',p:['편집자는 허용된 계정으로 로그인해 기록을 관리합니다. 관람자는 공유 링크로 수조와 도감을 열고, 읽기 전용 상세 페이지에서 공개된 이름과 사진을 봅니다. 서버는 요청마다 편집자 세션이나 공유 권한을 확인합니다.'],
-   gallery:{type:'wide',items:[['img/aquadex-detail.jpg','관람자는 공유된 표본 정보와 사진을 읽기 전용으로 봅니다']]}},
-  {l:'Tech',h:'기술 선택과 검증',list:['브라우저 이미지 처리 · ONNX Runtime Web과 Web Worker로 배경 분리를 실행하고, Canvas에서 도트를 생성합니다. U²-Net-P로 주인공 영역을 찾고 SlimSAM으로 윤곽을 다듬으며, 분리가 실패하면 원래 배경을 포함한 변환으로 등록을 이어갈 수 있습니다.','저장과 공유 · Node.js API에서 편집자 계정과 읽기 전용 공유를 구분합니다. PostgreSQL은 표본과 수조 설정을, 비공개 Supabase Storage는 사진 파일을 보관합니다.','검증 · API 테스트 4개와 Chromium 테스트 3개로 계정별 분리, 공유 범위와 철회, 로그인 없는 예시 수조, 갤러리 레이아웃을 확인합니다.']},
+   gallery:{type:'wide',items:[['img/aquadex-mypage.jpg','편집자는 마이페이지에서 수조 이름, 연구자 카드, 공유 링크를 관리합니다'],['img/aquadex-popup.jpg','관람자는 수조에서 개체를 눌러 사진을 보고, 도감 아이콘으로 읽기 전용 상세에 들어갑니다 · 줄새우 사진: Wu 외 (2019), 그림 3 (CC BY)']]}},
+  {l:'Tech',h:'기술 선택과 검증',list:['브라우저 이미지 처리 · 사진은 서버로 보내지 않고 브라우저에서 변환합니다. 바탕이 고른 표본 사진은 모델 없이 바탕색을 기준으로 분리하고, 그렇지 않은 사진은 Web Worker에서 U²-Net-P로 주인공 영역을 찾은 뒤 SlimSAM으로 윤곽을 다듬습니다. 분리가 실패하면 원래 배경을 포함한 변환으로 등록을 이어갈 수 있습니다.','저장과 공유 · Node.js API에서 편집자 계정과 읽기 전용 공유를 구분합니다. PostgreSQL은 표본과 수조 설정을, 비공개 Supabase Storage는 사진 파일을 보관합니다.','검증 · API 테스트 5개와 Chromium 테스트 5개로 계정별 분리, 공유 범위와 철회, 배경 제거와 변환 방식(테두리만 · 일러스트), 수조 로딩 화면, 로그인 없는 예시 수조, 사진 팝업 레이아웃을 확인합니다.']},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
+   {t:'검은 배경 표본 사진에서 다리가 덩어리로 붙던 누끼',prob:'검은 천 위에서 찍은 새우는 다리 주변에 번진 빛과 다리 사이의 틈이 표본으로 남아, 다리가 하나로 뭉쳐 보였습니다.',cause:'배경보다 조금이라도 밝은 픽셀을 모두 표본으로 판단하고 있었습니다.',fix:'바로 옆의 다리보다 훨씬 어두운 픽셀은 번진 빛으로 보고 지우되, 양옆보다 밝은 가는 선은 더듬이로 보고 남겼습니다. 다리 사이에 갇힌 틈은 실제 배경색이 섞여 있을 때만 지워서, 몸 안의 어두운 무늬는 보존했습니다.',verifyL:'확인',verify:'기존 예시 사진의 변환 결과를 전후로 비교했고, 어두운 테두리는 지워지고 어두운 무늬는 남는지를 브라우저 테스트로 고정했습니다.'},
+   {t:'가는 새우가 뭉개지던 일러스트 변환',prob:'게는 잘 나오는데, 더듬이가 긴 새우는 마디와 눈이 뭉개졌습니다.',cause:'그림 크기를 사진 틀에 맞추다 보니, 틀을 더듬이가 차지하는 새우는 몸통이 수십 픽셀밖에 되지 않았습니다.',fix:'틀 대신 몸통 굵기를 기준으로 그림 크기와 선 굵기를 정했습니다. 가는 개체는 최대 960 px까지 크게 그리고 테두리는 절반으로 줄였습니다.',verifyL:'확인',verify:'게의 변환 결과를 수정 전후로 비교해, 그림 크기와 윤곽이 픽셀 단위로 같아 잘 나오던 결과를 건드리지 않았음을 확인했습니다.'},
    {t:'작은 화면에서 넘친 표본 사진 팝업',prob:'가로로 큰 표본 사진이 작은 화면의 팝업을 넘쳤습니다.',fix:'사진의 최대 폭과 높이를 정하고, 여러 장이면 사진 영역만 스크롤하게 수정했습니다. 가로 · 세로 사진과 데스크톱 · 모바일 화면을 조합한 브라우저 테스트로 확인했습니다.'}
   ]},
-  {l:'Role',h:'역할',p:['기획부터 화면, 서버, 테스트까지 혼자 개발했고, 구현에는 AI 코딩 도구를 활용했습니다. 편집자와 관람자의 화면을 구분하고, 공개 데이터 범위와 모바일에서 사진이 잘리지 않는 조건을 테스트로 확인했습니다.']}
+  {l:'Role',h:'역할',p:['기획부터 화면, 서버, 테스트까지 혼자 진행했고, 구현에는 AI 코딩 도구를 활용했습니다. 무엇을 만들지와 어디까지 공개할지를 정하고, 결과물을 실제 표본 사진으로 확인하며 방향을 고쳤습니다. 예를 들어 일러스트 변환은 예시 새우 여섯 종에 모두 적용해 본 뒤, 바위 위에서 찍혀 윤곽이 거칠게 나온 징거미새우는 도트로 남겼습니다. 편집자와 관람자의 화면을 구분하고, 공개 데이터 범위와 모바일에서 사진이 잘리지 않는 조건을 테스트로 확인했습니다.']}
  ]},
 gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',scope:'Personal',title:'GSBP',sub:'Good Standing Bridge',
  desc:'국내 체류 외국인 대상 명의대여 사기 메시지를 판별하고 근거를 설명하는 서비스',
@@ -1714,7 +1716,7 @@ document.querySelectorAll('[data-contact]').forEach(b=>b.addEventListener('click
 
 /* detail */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=document.getElementById(b.dataset.jump);if(!t)return;const y=t.getBoundingClientRect().top+scrollY-84;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const hd=t.querySelector('h2');if(hd)hd.focus({preventScroll:true})});
-const TS=list=>list.map(t=>`<div class="ts"><h3>${esc(t.t)}</h3><dl><div><dt>문제</dt><dd>${esc(t.prob)}</dd></div>${t.tries?`<div><dt>시도</dt><dd><ol>${t.tries.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></dd></div>`:''}<div><dt>${esc(t.fixL||'해결')}</dt><dd>${esc(t.fix)}</dd></div>${t.why?`<div><dt>의미</dt><dd>${esc(t.why)}</dd></div>`:''}${t.verify?`<div><dt>검증</dt><dd>${esc(t.verify)}</dd></div>`:''}</dl></div>`).join('');
+const TS=list=>list.map(t=>`<div class="ts"><h3>${esc(t.t)}</h3><dl><div><dt>문제</dt><dd>${esc(t.prob)}</dd></div>${t.cause?`<div><dt>원인</dt><dd>${esc(t.cause)}</dd></div>`:''}${t.tries?`<div><dt>시도</dt><dd><ol>${t.tries.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></dd></div>`:''}<div><dt>${esc(t.fixL||'해결')}</dt><dd>${esc(t.fix)}</dd></div>${t.why?`<div><dt>의미</dt><dd>${esc(t.why)}</dd></div>`:''}${t.verify?`<div><dt>${esc(t.verifyL||'검증')}</dt><dd>${esc(t.verify)}</dd></div>`:''}</dl></div>`).join('');
 const ARCH_HTML=`<div class="arch arch3" role="img" aria-label="아키텍처: 두배적금 백엔드와 youth 백엔드가 분리되어 있고, youth 백엔드 안에서 취업지원패키지와 범용 청년사업 정책이 독립적으로 동작하며, 범용 사업의 공고문 AI 분석은 신청 서류 판독과 분리됨">
  <div class="arch-col"><b class="arch-h">전북청년 함께 두배적금</b>
   <div class="arch-box"><small>프런트엔드</small>신청자 React · 담당자 React</div>
