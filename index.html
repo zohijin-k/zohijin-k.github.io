@@ -391,7 +391,8 @@ footer.wrap{margin-top:120px}
 .gallery{display:grid;gap:20px;margin-top:8px}
 .gallery.wide{grid-template-columns:minmax(0,1fr)}
 .gallery.wide2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:640px){.gallery.wide2{grid-template-columns:minmax(0,1fr)}}
+.gallery.wide3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.gallery.wide2,.gallery.wide3{grid-template-columns:minmax(0,1fr)}}
 .gallery.phone{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .gallery figure{margin:0}
 .gallery img{width:100%;border-radius:12px;border:1px solid var(--line)}
@@ -1512,9 +1513,9 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
   {l:'Problem',h:'문제와 사용자',p:['표본 사진이 쌓이면 사진에서 어떤 특징을 보고 종을 구분했는지 다시 찾기 어렵습니다. Aquadex는 사진, 국명 · 학명, 동정 포인트를 하나의 표본 카드에 모읍니다. 기록한 개체는 담수 · 기수 · 해수 수조에 배치하고, 도감에서 이름이나 학명으로 다시 찾을 수 있습니다.'],
    srcNote:{t:'예시 표본 이미지는 국립해양생물자원관(MBRIS, 공공누리 제1유형), Wikimedia Commons(CC BY-SA 2.5, CC0), MNHN(CC BY 4.0), Wu 외 2019(CC BY)의 공개 사진을 변환한 것입니다. 자세한 출처는 저장소 README를 참고하세요.',link:'저장소 README',url:'https://github.com/zohijin-k/Aquadex#%EC%98%88%EC%8B%9C-%ED%91%9C%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80'}},
   {l:'Flow',h:'사진에서 기록까지',p:['브라우저에서 사진 배경을 분리하고, 수조에 넣을 이미지의 형태를 고릅니다. 도트(96 · 128 · 160 px), 윤곽만 도트로 바꾼 사진, 색 면과 선으로 정리한 일러스트, 배경만 지운 사진 중에서 선택합니다. 방향과 크기를 미리 본 뒤 사진과 기록을 저장합니다. 수조에서는 개체가 움직이고, 도감에서는 서식 환경별로 표본을 검색할 수 있습니다. 개체는 서로 덜 겹치는 쪽으로 움직이고, 겹치면 쉬는 중에도 천천히 떨어집니다. 꾹 누르거나 끌어서 옮길 수 있고(저장되지 않음), 수조는 페이지 가득 보기나 전체화면으로 크게 볼 수 있습니다. 먹이 주기 버튼을 누르면 사료 다섯 알이 흩뿌려지고, 새우와 게가 한 알씩 공평하게 나눠 먹습니다. 새우가 다 먹어 버리지 않도록 게의 몫은 바닥까지 남겨 둡니다.'],
-   gallery:{type:'wide',items:[['img/aquadex-convert.jpg','원본 표본 사진에서 배경을 지우고, 도트 해상도 메뉴에서 형태를 고릅니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'],['img/aquadex-registration.jpg','변환한 도트를 확인하고 국명 · 학명 · 동정 포인트를 적어 수조에 넣습니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)']]}},
+   gallery:{type:'wide2',items:[['img/aquadex-convert.jpg','원본 표본 사진에서 배경을 지우고, 도트 해상도 메뉴에서 형태를 고릅니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'],['img/aquadex-registration.jpg','변환한 도트를 확인하고 국명 · 학명 · 동정 포인트를 적어 수조에 넣습니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)']]}},
   {l:'Access',h:'편집과 관람의 범위',p:['편집자는 허용된 계정으로 로그인해 기록을 관리합니다. 관람자는 공유 링크로 수조와 도감을 열고, 읽기 전용 상세 페이지에서 공개된 이름과 사진을 봅니다. 서버는 요청마다 편집자 세션이나 공유 권한을 확인합니다.'],
-   gallery:{type:'wide',items:[['img/aquadex-catalog.jpg','담수 · 기수 · 해수를 유지하면서 국명과 학명으로 검색합니다 · 예시 개체 사진 출처는 GitHub README에 정리'],['img/aquadex-popup.jpg','관람자는 수조에서 개체를 눌러 사진을 보고, 도감 아이콘으로 읽기 전용 상세에 들어갑니다 · 풀게 사진: 국립해양생물자원관 MABIK CR00247539 (공공누리 제1유형)'],['img/aquadex-mypage.jpg','편집자는 마이페이지에서 수조 이름, 연구자 카드, 공유 링크를 관리합니다']]},srcNote:{t:'예시 표본 이미지는 국립해양생물자원관(MBRIS, 공공누리 제1유형), Wikimedia Commons(CC BY-SA 2.5, CC0), MNHN(CC BY 4.0), Wu 외 2019(CC BY)의 공개 사진을 변환한 것입니다. 자세한 출처는 저장소 README를 참고하세요.',link:'저장소 README',url:'https://github.com/zohijin-k/Aquadex#%EC%98%88%EC%8B%9C-%ED%91%9C%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80'}},
+   gallery:{type:'wide3',items:[['img/aquadex-freshwater.jpg','담수 수조','담수 예시 수조 화면'],['img/aquadex-brackish.jpg','기수 수조','기수 예시 수조 화면'],['img/aquadex-marine.jpg','해수 수조','해수 예시 수조 화면']]},gallery2:{type:'wide2',items:[['img/aquadex-catalog.jpg','담수 · 기수 · 해수를 유지하면서 국명과 학명으로 검색합니다 · 예시 개체 사진 출처는 GitHub README에 정리'],['img/aquadex-popup.jpg','관람자는 수조에서 개체를 눌러 사진을 보고, 도감 아이콘으로 읽기 전용 상세에 들어갑니다 · 풀게 사진: 국립해양생물자원관 MABIK CR00247539 (공공누리 제1유형)']]},srcNote:{t:'예시 표본 이미지는 국립해양생물자원관(MBRIS, 공공누리 제1유형), Wikimedia Commons(CC BY-SA 2.5, CC0), MNHN(CC BY 4.0), Wu 외 2019(CC BY)의 공개 사진을 변환한 것입니다. 자세한 출처는 저장소 README를 참고하세요.',link:'저장소 README',url:'https://github.com/zohijin-k/Aquadex#%EC%98%88%EC%8B%9C-%ED%91%9C%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80'}},
   {l:'Tech',h:'기술 선택과 검증',list:['브라우저 안에서 도는 배경 제거 · ONNX Runtime(WASM)으로 IS-Net 분할 모델을 사용자 브라우저의 Web Worker에서 실행합니다. 변환을 위해 사진을 서버로 보내지 않고, 눈금자 같은 다른 물체는 빼고 표본만 남깁니다. 모델(47 MB)을 불러오지 못하면 바탕이 고른 사진에 한해 바탕색으로 분리합니다.','수조 애니메이션 · 개체마다 목적지를 정해 움직이고, 서로 덜 겹치는 쪽을 고르며 겹치면 천천히 떨어지게 했습니다. 먹이 주기에서는 모든 개체가 한 알씩 먹기 전에는 누구도 두 번째 알을 먹지 않게 사료를 나눕니다.','공유와 권한 · 편집자 계정과 읽기 전용 공유 링크를 나눕니다. 데이터베이스 테이블은 브라우저 쪽 권한을 모두 막아 Node.js API를 거쳐서만 읽고 쓰고, 사진은 비공개 Supabase Storage에 둡니다.','검증 · 테스트 23개(API 5개 · 브라우저와 수조 13개 · 누끼 엔진 5개)로 계정별 분리, 공유 범위와 철회, 배경 제거와 변환, 예시 수조, 개체 옮기기, 먹이 주기 같은 주요 흐름을 확인합니다. 브라우저 테스트는 Playwright로 Chromium에서 실행합니다.']},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
    {t:'사진마다 다른 곳이 사라지던 검은 배경 누끼',prob:'검은 천 위에서 찍은 표본은 사진마다 다른 부위가 사라졌습니다. 게는 한쪽 다리와 집게가 잘렸고, 가재 껍데기와 새우의 검은 눈, 꼬리 지느러미에는 구멍이 났습니다.',cause:'몸 안의 구멍을 어두운 정도만 보고 판단했습니다. 얼마나 검은지, 얼마나 넓은지에 대한 규칙으로는 몸의 어두운 부분과 다리 사이에 낀 바탕을 구분할 수 없었습니다.',tries:['게 다리, 가재 껍데기처럼 문제가 생길 때마다 규칙을 하나씩 더했지만, 새 사진을 넣으면 또 다른 부위가 사라졌습니다.'],fix:'판단 기준을 모델의 확신으로 바꿨습니다. 예시 사진에서 모델은 실제 틈에 0.5~0.8, 몸의 어두운 부분에 0.95 이상을 줬습니다. 그래서 모델이 확신하는 곳은 색이 바탕과 같아도 남기고, 색은 모델이 애매하게 본 곳만 판단하게 했습니다.',verifyL:'확인',verify:'검은 배경 예시 새우의 눈이 구멍으로 남지 않는지를 실제 사진으로 확인하는 테스트를 추가했습니다.'},
@@ -1522,7 +1523,7 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
    {t:'가는 새우가 뭉개지던 일러스트 변환',prob:'게는 잘 나오는데, 더듬이가 긴 새우는 마디와 눈이 뭉개졌습니다.',cause:'그림 크기를 사진 틀에 맞추다 보니, 틀을 더듬이가 차지하는 새우는 몸통이 수십 픽셀밖에 되지 않았습니다.',fix:'틀 대신 몸통 굵기를 기준으로 그림 크기와 선 굵기를 정했습니다. 가는 개체는 최대 960 px까지 크게 그리고 테두리는 절반으로 줄였습니다.',verifyL:'확인',verify:'게의 변환 결과를 수정 전후로 비교해, 그림 크기와 윤곽이 픽셀 단위로 같아 잘 나오던 결과를 건드리지 않았음을 확인했습니다.'},
    {t:'작은 화면에서 넘친 표본 사진 팝업',prob:'가로로 큰 표본 사진이 작은 화면의 팝업을 넘쳤습니다.',fix:'사진의 최대 폭과 높이를 정하고, 여러 장이면 사진 영역만 스크롤하게 수정했습니다. 가로 · 세로 사진과 데스크톱 · 모바일 화면을 조합한 브라우저 테스트로 확인했습니다.'}
   ]},
-  {l:'Role',h:'역할',p:['기획부터 화면, 서버, 테스트까지 혼자 진행했고, 기획과 구현에 AI 코딩 도구를 활용했습니다. 무엇을 만들지와 어디까지 공개할지를 정하고, 결과물을 실제 표본 사진으로 확인하며 방향을 고쳤습니다. 예를 들어 예시 표본은 게 6종과 새우 4종을 일러스트로, 줄새우와 붉은줄참새우는 160 px 도트로 바꿔 한 수조 안에서 두 방식을 함께 볼 수 있게 했습니다. 편집자와 관람자의 화면을 구분하고, 공개 데이터 범위와 모바일에서 사진이 잘리지 않는 조건을 테스트로 확인했습니다.']}
+  {l:'Role',h:'역할',p:['기획, 디자인, 화면, 서버, 테스트까지 혼자 맡았고, 기획과 구현에 AI 코딩 도구를 활용했습니다. 무엇을 만들지, 편집자와 관람자가 각각 무엇을 볼 수 있는지, 어디까지 공개할지를 정했습니다. 결과물은 실제 표본 사진으로 확인하며 고쳤습니다. 검은 배경 누끼, 가는 새우 일러스트처럼 사진에서 드러난 문제는 판단 기준을 바꿔 고치고, 테스트와 수정 전후 비교로 다시 확인했습니다. 예시 수조의 12종은 공개 사진을 앱으로 변환해 만들고, 사진마다 출처와 라이선스를 README에 정리했습니다.']}
  ]},
 gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',scope:'Personal',title:'GSBP',sub:'Good Standing Bridge',
  desc:'국내 체류 외국인 대상 명의대여 사기 메시지를 판별하고 근거를 설명하는 서비스',
@@ -1776,7 +1777,9 @@ function detailHTML(k){
     if(s.quote) h+=`<blockquote class="cs-quote">${esc(s.quote)}</blockquote>`;
     const more=s.more?`<details class="cs-more"><summary>${esc(s.more.sum)}</summary>${s.more.p?`<p>${esc(s.more.p)}</p>`:''}${s.more.trouble?TS(s.more.trouble):''}</details>`:'';
     if(s.trouble) h+=s.troubleH?blk(s.troubleH,TS(s.trouble)+more):TS(s.trouble)+more; else h+=more;
-    if(s.gallery) h+=`<div class="gallery ${s.gallery.type}">${s.gallery.items.map(([src,cap,alt])=>`<figure><button type="button" class="zoom" data-src="${src}" data-cap="${esc(cap)}" aria-label="${esc(cap)} 크게 보기"><img src="${src}" alt="${esc(alt||cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
+    const GAL=g=>`<div class="gallery ${g.type}">${g.items.map(([src,cap,alt])=>`<figure><button type="button" class="zoom" data-src="${src}" data-cap="${esc(cap)}" aria-label="${esc(cap)} 크게 보기"><img src="${src}" alt="${esc(alt||cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
+    if(s.gallery) h+=GAL(s.gallery);
+    if(s.gallery2) h+=blk('',GAL(s.gallery2));
     if(s.srcNote){const n=s.srcNote;h+=`<p class="cs-note">${esc(n.t).replace(esc(n.link),`<a href="${n.url}" target="_blank" rel="noopener noreferrer">${esc(n.link)}</a>`)}</p>`;}
     return h};
   const sid=(i)=>`sec-${k}-${i}`;
