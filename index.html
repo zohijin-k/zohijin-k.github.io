@@ -45,6 +45,28 @@
 #list-projects .wc>p:not(.wc-impl):not(.wc-aw){-webkit-line-clamp:2}
 #list-projects .wc-impl{-webkit-line-clamp:1!important}
 @media (max-width:680px){#list-projects .wc h3 .wc-link{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* StepNav: product-flow illustration, not an application screenshot */
+.wc .cover:has(.route-cover),#v-home .wc .cover:has(.route-cover),.d-cover:has(.route-cover){
+ align-items:center;padding:clamp(8px,2.7vw,30px);background:var(--cl);
+ background:radial-gradient(circle at center,color-mix(in srgb,var(--surface) 26%,transparent) 0,transparent 70%),var(--cl)
+}
+:root[data-theme="dark"] .cover:has(.route-cover),:root[data-theme="dark"] .d-cover:has(.route-cover){background:var(--cd)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover:has(.route-cover),:root:not([data-theme="light"]) .d-cover:has(.route-cover){background:var(--cd)}}
+.d-cover:has(.route-cover){aspect-ratio:auto;min-height:clamp(155px,22vw,265px)}
+.route-cover{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:680px;margin:0;padding:0;color:var(--blue)}
+.route-cover li{position:relative;display:grid;gap:9px;justify-items:center;grid-template-rows:17px auto;text-align:center;min-width:0}
+.route-cover li:not(:last-child)::after{content:"";position:absolute;top:8px;left:50%;width:100%;border-top:2px solid currentColor;opacity:.55}
+.route-cover li span{z-index:1;align-self:center;box-sizing:border-box;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;background:var(--surface)}
+.route-cover li:first-child span,.route-cover li:last-child span{background:currentColor}
+.route-cover li b{font-size:clamp(10px,1.5vw,14px);line-height:1.35;font-weight:700}
+.d-cover .route-cover li b{font-size:clamp(12px,1.8vw,17px)}
+@media(max-width:680px){
+ #v-home .route-cover{grid-template-columns:1fr;gap:0;width:max-content;max-width:100%}
+ #v-home .route-cover li{display:grid;grid-template-columns:9px auto;grid-template-rows:auto;gap:5px;align-items:center;justify-items:start;text-align:left;min-height:16px}
+ #v-home .route-cover li span{width:8px;height:8px;border-width:1px}
+ #v-home .route-cover li b{font-size:10px;word-break:normal}
+ #v-home .route-cover li:not(:last-child)::after{top:50%;left:3px;width:0;height:100%;border-top:0;border-left:1px solid currentColor}
+}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-1%20-15%2066%2066%22%3E%3Cstyle%3Epath%7Bfill:%2300462A%7D%40media%20%28prefers-color-scheme:dark%29%7Bpath%7Bfill:%237DC4A0%7D%7D%3C/style%3E%3Cg%20transform=%22matrix%28-1%200%200%201%2036%200%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3Cg%20transform=%22matrix%28-.72%200%200%20.72%2064%2010.08%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3C/svg%3E">
 <title>ZohIjin Portfolio</title>
@@ -1350,6 +1372,7 @@ main.view h1[tabindex]:focus-visible{outline:none}
 
 <script>
 const AR='<svg class="arrow" aria-hidden="true"><use href="#ar"/></svg>';
+const STEPNAV_CODE='https://github.com/zohijin-k/StepNav/tree/develop';
 const P={
 docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI',year:'2026',scope:'Team',title:'전북 청년정책 OCR·Document AI',sub:'신청 · 심사 지원 시스템',
  award:'전북특별자치도지사 표창',
@@ -1610,6 +1633,25 @@ tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2
   {l:'Features',h:'주요 기능',list:['AI 챗봇 대화','이용 전후 감정 상태 비교 시각화','감정을 적은 종이를 구겨 버리는 드래그 인터랙션','정원 가꾸기, 계란 깨기 미니게임']},
   {l:'Role',h:'담당',p:['서비스 기획부터 UI/UX 설계, 프론트엔드 개발, AI 챗봇 연동, 인터랙션 구현, 최종 발표까지 총괄했습니다.']}
  ]},
+stepnav:{cat:'personal',color:'c-mint',kind:'Product Design · Data Engineering',year:'2026',scope:'Personal',title:'StepNav',sub:'청년 지원제도 길찾기',
+ desc:'지금 내 상황과 원하는 목표를 고르면, 지원제도를 비교하고 신청 이후에도 다음 행동을 이어 볼 수 있습니다.',
+ tags:['JavaScript','Node.js','Playwright'],impl:'조건별 경로 비교 · 진행 상태 복원 · 수집 데이터 검토',
+ cover:{type:'route',stops:['내 상황','경로 비교','신청처','진행 기록']},
+ lede:'길찾기처럼 내 상황을 출발점으로, 필요한 지원을 목적지로 잡습니다. 같은 목표에 여러 제도가 있으면 먼저 확인할 경로와 기다려야 할 경로를 비교하고, 신청처에서 돌아온 뒤에도 다음 할 일을 이어갈 수 있습니다.',
+ meta:[['역할','서비스 기획 · UX 설계 · 개발과 검증에 AI 도구 활용'],['스택','JavaScript, Node.js, Playwright']],
+ links:[['GitHub',STEPNAV_CODE],['대회 데모(가상 데이터)','https://step-nav.vercel.app/']],
+ secs:[
+  {l:'Product',h:'제도를 찾은 다음에도 길이 필요하다',defs:[
+   ['같은 목적지, 다른 경로','받고 싶은 지원은 같아도 요건과 신청 시점이 다릅니다. 거주·재학·취업 상태 등을 바탕으로 지금 확인할지, 기다릴지, 추가로 확인할지 비교합니다. 신청 자격을 확정하지는 않습니다.'],
+   ['신청처에서 돌아온 뒤','자격·서류 확인, 공식 신청처 이동, 결과 확인을 순서대로 안내합니다. 외부 사이트에 다녀오거나 페이지를 새로 열어도 직접 체크한 단계가 브라우저에 남습니다.'],
+   ['안내가 바뀌었을 때','정책 검토일이 바뀌면 기존 기록을 지우지 않고, 변경 내용을 확인한 뒤 이어갈 수 있게 했습니다.']
+  ]},
+  {l:'Data',h:'수집한 자료를 바로 노출하지 않는다',p:['온통청년 API 보관본 4,000행을 정규화하고, 별도로 검토·승인된 4건으로 로컬 길찾기를 검증했습니다. 이 4건의 출처는 API이며, HTML 크롤링은 별도의 수집 경로로 구현했습니다.'],
+   formula:'API 수집 · HTML 목록/상세 수집 → 정규화 → 검토·승인 → 안내',
+   srcNote:{t:'공개 저장소에서 HTML 파서와 수집 코드를 확인할 수 있습니다.',link:'HTML 파서와 수집 코드',url:STEPNAV_CODE+'/pipeline'}},
+  {l:'Validation',h:'검증 범위',p:['승인된 실제 정책 4건을 사용한 로컬 데스크톱·모바일 테스트에서 경로 선택, 신청처 이동, 복귀 후 기록 복원을 확인했습니다. 기관의 접수 여부와 신청·선발 결과를 조회하지 않습니다.'],
+   note:'공개 링크는 가상 데이터를 사용하는 대회 제출판입니다. 실제 정책을 쓰는 시연판은 로컬 검증용이며 이 페이지에 공개하지 않았습니다.'}
+ ]},
 bokji:{cat:'personal',color:'c-mint',kind:'Public Data · Rule + LLM',year:'2026',scope:'Personal',title:'복지대로',sub:'Bokji-Daero · 복지 내비게이션',
  desc:'사회보장 데이터로 받을 수 있는 복지와 다음 행동을 경로처럼 안내하는 복지 내비게이션',
  tags:['Next.js','TypeScript','OpenAI API'],impl:'규칙 기반 자격 판정 · SVG 복지지도 · AI 근거 설명',
@@ -1681,15 +1723,15 @@ spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Pe
 };
 const PC={docai:['#D8EAE8','#1A2B2A'],eaai:['#E2E7EE','#1E2632'],tripick:['#DCEFE4','#1C2E25'],jon:['#E0EAF5','#1D2734'],gsb:['#F3E3E6','#33242A'],
   chaeum:['#F4E6D6','#33291F'],speakup:['#E6E2F3','#28243A'],tosstalk:['#F5ECCB','#332E1C'],haenggan:['#E3E9DA','#262E22'],
-  vine:['#D9ECE8','#1D2E2B'],prism:['#E2E5F5','#222638'],spark:['#F6E0D6','#36261F'],syne:['#E1E6EC','#1C2229'],aquadex:['#DCEBF2','#1B2A33'],simbly:['#E9E6DC','#29261E'],bokji:['#DCEEE2','#1B2C22']};
+  vine:['#D9ECE8','#1D2E2B'],prism:['#E2E5F5','#222638'],spark:['#F6E0D6','#36261F'],syne:['#E1E6EC','#1C2229'],aquadex:['#DCEBF2','#1B2A33'],simbly:['#E9E6DC','#29261E'],stepnav:['#DCEEE2','#1B2C22'],bokji:['#DCEEE2','#1B2C22']};
 const pcs=k=>`--cl:${PC[k][0]};--cd:${PC[k][1]}`;
 const FEATURED=['eaai','tripick','jon','gsb'];
-const LISTS={personal:['eaai','syne','simbly','aquadex','gsb','bokji','haenggan','vine','prism','spark'],team:['docai','tripick','jon','chaeum','speakup','tosstalk'],awards:['docai','eaai','chaeum','speakup','jon','tosstalk']};
+const LISTS={personal:['eaai','stepnav','syne','simbly','aquadex','gsb','bokji','haenggan','vine','prism','spark'],team:['docai','tripick','jon','chaeum','speakup','tosstalk'],awards:['docai','eaai','chaeum','speakup','jon','tosstalk']};
 // 목록에서 숨긴 프로젝트 (데이터는 유지, 다시 올리려면 여기서 빼면 됨)
 const HIDDEN=['gsb','vine','haenggan','tosstalk','spark','prism','jon','bokji'];
 for(const L in LISTS) LISTS[L]=LISTS[L].filter(k=>!HIDDEN.includes(k));
 const NAMES={personal:'Personal',team:'Team',awards:'Awards'};
-const ALL=['docai','eaai','syne','simbly','aquadex','tripick','jon','gsb','bokji','chaeum','speakup','tosstalk','haenggan','vine','prism','spark'].filter(k=>!HIDDEN.includes(k));
+const ALL=['docai','eaai','stepnav','syne','simbly','aquadex','tripick','jon','gsb','bokji','chaeum','speakup','tosstalk','haenggan','vine','prism','spark'].filter(k=>!HIDDEN.includes(k));
 const VIEWS=['home','about','projects'];
 const FILTERS=['projects','personal','team','awards'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1697,6 +1739,7 @@ const pad=n=>String(n).padStart(2,'0');
 
 function coverHTML(p,hero){
   const c=p.cover;
+  if(c.type==='route') return `<ol class="route-cover" aria-label="StepNav 이용 흐름">${c.stops.map(s=>`<li><span aria-hidden="true"></span><b>${esc(s)}</b></li>`).join('')}</ol>`;
   if(c.type==='browser') return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div><img src="${(hero&&c.hero)||c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
   if(c.type==='screen') return `<div class="screen"><img src="${c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>`<img src="${s}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
@@ -1706,7 +1749,7 @@ function wcHTML(k,extra='',pad=false){const p=P[k];const m=Object.fromEntries(p.
   return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.impl?`<p class="wc-impl"><b>핵심 구현</b>${esc(p.impl)}</p>`:''}${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'')}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
 function cardHTML(k,i){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
-const HOME_WORK=['docai','eaai','syne'];
+const HOME_WORK=['docai','eaai','stepnav'];
 document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k)).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 
