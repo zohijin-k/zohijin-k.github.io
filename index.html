@@ -45,28 +45,6 @@
 #list-projects .wc>p:not(.wc-impl):not(.wc-aw){-webkit-line-clamp:2}
 #list-projects .wc-impl{-webkit-line-clamp:1!important}
 @media (max-width:680px){#list-projects .wc h3 .wc-link{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-/* StepNav: product-flow illustration, not an application screenshot */
-.wc .cover:has(.route-cover),#v-home .wc .cover:has(.route-cover),.d-cover:has(.route-cover){
- align-items:center;padding:clamp(8px,2.7vw,30px);background:var(--cl);
- background:radial-gradient(circle at center,color-mix(in srgb,var(--surface) 26%,transparent) 0,transparent 70%),var(--cl)
-}
-:root[data-theme="dark"] .cover:has(.route-cover),:root[data-theme="dark"] .d-cover:has(.route-cover){background:var(--cd)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover:has(.route-cover),:root:not([data-theme="light"]) .d-cover:has(.route-cover){background:var(--cd)}}
-.d-cover:has(.route-cover){aspect-ratio:auto;min-height:clamp(155px,22vw,265px)}
-.route-cover{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:680px;margin:0;padding:0;color:var(--blue)}
-.route-cover li{position:relative;display:grid;gap:9px;justify-items:center;grid-template-rows:17px auto;text-align:center;min-width:0}
-.route-cover li:not(:last-child)::after{content:"";position:absolute;top:8px;left:50%;width:100%;border-top:2px solid currentColor;opacity:.55}
-.route-cover li span{z-index:1;align-self:center;box-sizing:border-box;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;background:var(--surface)}
-.route-cover li:first-child span,.route-cover li:last-child span{background:currentColor}
-.route-cover li b{font-size:clamp(10px,1.5vw,14px);line-height:1.35;font-weight:700}
-.d-cover .route-cover li b{font-size:clamp(12px,1.8vw,17px)}
-@media(max-width:680px){
- #v-home .route-cover{grid-template-columns:1fr;gap:0;width:max-content;max-width:100%}
- #v-home .route-cover li{display:grid;grid-template-columns:9px auto;grid-template-rows:auto;gap:5px;align-items:center;justify-items:start;text-align:left;min-height:16px}
- #v-home .route-cover li span{width:8px;height:8px;border-width:1px}
- #v-home .route-cover li b{font-size:10px;word-break:normal}
- #v-home .route-cover li:not(:last-child)::after{top:50%;left:3px;width:0;height:100%;border-top:0;border-left:1px solid currentColor}
-}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-1%20-15%2066%2066%22%3E%3Cstyle%3Epath%7Bfill:%2300462A%7D%40media%20%28prefers-color-scheme:dark%29%7Bpath%7Bfill:%237DC4A0%7D%7D%3C/style%3E%3Cg%20transform=%22matrix%28-1%200%200%201%2036%200%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3Cg%20transform=%22matrix%28-.72%200%200%20.72%2064%2010.08%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3C/svg%3E">
 <title>ZohIjin Portfolio</title>
@@ -282,7 +260,7 @@ nav:has(.sheet.open) .cats .kc{stroke:var(--tint)}
 .cover:has(.screen),.d-cover:has(.screen){position:relative;isolation:isolate}
 .cover:has(.screen)::after,.d-cover:has(.screen)::after{content:"";position:absolute;z-index:0;left:-12%;right:-12%;bottom:-2px;height:27%;border-radius:50% 50% 0 0/46% 46% 0 0;background:linear-gradient(180deg,#CBC3B6 0%,#BCB3A5 50%,#A99F90 100%);border-top:2px solid #E6D9C0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 3px 0 rgba(120,100,70,.18),0 -1px 0 rgba(60,50,35,.12)}
 .cover:has(.screen)::before,.d-cover:has(.screen)::before{content:"";position:absolute;z-index:0;left:-10%;right:-10%;bottom:-2px;height:calc(27% - 12px);border-radius:50% 50% 0 0/46% 46% 0 0;border-top:1px dashed rgba(255,250,240,.55);pointer-events:none}
-.cover:has(.screen),.d-cover:has(.screen){background:radial-gradient(ellipse 70% 60% at 50% 28%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%),linear-gradient(180deg,#EEEBE6 0%,#E2DDD5 100%)}
+.cover:has(.screen),.d-cover:has(.screen){background:radial-gradient(ellipse 70% 60% at 50% 28%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%),linear-gradient(180deg,var(--cl) 0%,color-mix(in srgb,var(--cl) 88%,#5A5040) 100%)}
 .cover:has(.screen) .screen,.d-cover:has(.screen) .screen{z-index:1}
 .cover:has(.screen){padding:24px 30px 13%;align-items:center}
 .d-cover:has(.screen){aspect-ratio:auto;height:min(52vw,640px);padding:44px 72px 12%;align-items:center}
@@ -339,7 +317,7 @@ nav:has(.sheet.open) .cats .kc{stroke:var(--tint)}
 .sk .mono{font-size:12px;color:var(--blue)}
 .sk h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:10px 0 14px}
 .sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.sk li{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 11px;color:var(--muted)}
+.sk li{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 11px;color:var(--muted)}
 .sk p{font-size:14px;color:var(--muted);margin-top:14px}
 
 /* contact */
@@ -386,7 +364,7 @@ footer.wrap{margin-top:120px}
 .d-meta a{color:var(--blue);text-decoration:none;margin-right:14px;white-space:nowrap}
 .d-meta a:hover{text-decoration:underline}
 .d-meta .chips{display:flex;flex-wrap:wrap;gap:6px}
-.d-meta .chips span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--surface);line-height:1.7}
+.d-meta .chips span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:1px 10px;background:var(--surface);line-height:1.7}
 .d-cover{aspect-ratio:16/8;border-radius:20px;box-shadow:0 1px 2px rgba(30,36,34,.04),0 6px 18px rgba(30,36,34,.06);padding:56px 72px 0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;max-width:100%}
 .d-cover .phones img{width:22%}
 .d-cover .browser{max-width:980px}
@@ -643,7 +621,7 @@ body{overflow-x:clip}
 .sk2>div:first-child{border-top:0}
 .sk2 span{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .sk2 ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.sk2 li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--bg)}
+.sk2 li{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 12px;background:var(--bg)}
 @media (max-width:640px){.sk2{padding:4px 18px;border-radius:18px}.sk2>div{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:14px}.sub-h{margin-top:56px}}
 /* cat name tags */
 .sh .in{pointer-events:none}
@@ -1633,24 +1611,29 @@ tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2
   {l:'Features',h:'주요 기능',list:['AI 챗봇 대화','이용 전후 감정 상태 비교 시각화','감정을 적은 종이를 구겨 버리는 드래그 인터랙션','정원 가꾸기, 계란 깨기 미니게임']},
   {l:'Role',h:'담당',p:['서비스 기획부터 UI/UX 설계, 프론트엔드 개발, AI 챗봇 연동, 인터랙션 구현, 최종 발표까지 총괄했습니다.']}
  ]},
-stepnav:{cat:'personal',color:'c-mint',kind:'Product Design · Data Engineering',year:'2026',scope:'Personal',title:'StepNav',sub:'청년 지원제도 길찾기',
- desc:'지금 내 상황과 원하는 목표를 고르면, 지원제도를 비교하고 신청 이후에도 다음 행동을 이어 볼 수 있습니다.',
- tags:['JavaScript','Node.js','Playwright'],impl:'조건별 경로 비교 · 진행 상태 복원 · 수집 데이터 검토',
- cover:{type:'route',stops:['내 상황','경로 비교','신청처','진행 기록']},
- lede:'길찾기처럼 내 상황을 출발점으로, 필요한 지원을 목적지로 잡습니다. 같은 목표에 여러 제도가 있으면 먼저 확인할 경로와 기다려야 할 경로를 비교하고, 신청처에서 돌아온 뒤에도 다음 할 일을 이어갈 수 있습니다.',
- meta:[['역할','서비스 기획 · UX 설계 · 개발과 검증에 AI 도구 활용'],['스택','JavaScript, Node.js, Playwright']],
- links:[['GitHub',STEPNAV_CODE],['대회 데모(가상 데이터)','https://step-nav.vercel.app/']],
+stepnav:{cat:'personal',color:'c-mint',kind:'Web App · Data Pipeline',year:'2026',scope:'Personal',title:'StepNav',sub:'전국 대학생 지원제도 길찾기',
+ desc:'내 상황에 맞는 전국 대학생 지원제도를 찾고 신청 순서를 지도처럼 안내하는 웹 서비스와, 공개 자료 수집 · 발행 파이프라인',
+ tags:['JavaScript','Python','Playwright'],impl:'조건 판정 · 복합 경로 비교 · 선행 관계 순서 계산 · 단계 안내 · 공개 자료 수집 · 권리 확인 · 승인 발행',
+ cover:{type:'browser',url:'stepnav-public-sources.vercel.app',img:'img/stepnav-crop.jpg',full:'img/stepnav-desktop.jpg',alt:'국가근로장학금의 신청 순서를 지도 위 경로와 단계 목록으로 보여 주는 화면'},
+ lede:'장학금 · 상담 · 학습 · 진로 지원은 학교, 지자체, 재단, 공공기관에 흩어져 있고, 찾은 뒤에도 내가 대상인지, 무엇을 먼저 신청해야 하는지를 공고마다 확인해야 합니다. StepNav는 내 상황을 출발지, 받고 싶은 지원을 목적지로 두고 맞는 제도와 신청 순서를 길찾기처럼 보여 줍니다. 데모는 이용 조건이 확인된 공공데이터를 수집해, 직접 검토 · 승인한 제도만 보여 줍니다.',
+ meta:[['역할','1인 기획 · UX 설계 · 개발'],['검증','파이프라인 · 크롤러 · 경로 알고리즘 회귀 테스트, 데스크톱 · 모바일 브라우저 테스트, 백엔드 API 테스트'],['스택','HTML, CSS, JavaScript, SVG, Node.js, jsdom, Python, FastAPI, SQLite, Playwright, Docker']],
+ links:[['StepNav','https://stepnav-public-sources.vercel.app'],['GitHub',STEPNAV_CODE]],
  secs:[
-  {l:'Product',h:'제도를 찾은 다음에도 길이 필요하다',defs:[
-   ['같은 목적지, 다른 경로','받고 싶은 지원은 같아도 요건과 신청 시점이 다릅니다. 거주·재학·취업 상태 등을 바탕으로 지금 확인할지, 기다릴지, 추가로 확인할지 비교합니다. 신청 자격을 확정하지는 않습니다.'],
-   ['신청처에서 돌아온 뒤','자격·서류 확인, 공식 신청처 이동, 결과 확인을 순서대로 안내합니다. 외부 사이트에 다녀오거나 페이지를 새로 열어도 직접 체크한 단계가 브라우저에 남습니다.'],
-   ['안내가 바뀌었을 때','정책 검토일이 바뀌면 기존 기록을 지우지 않고, 변경 내용을 확인한 뒤 이어갈 수 있게 했습니다.']
+  {l:'Problem',h:'문제',p:['지원제도 정보는 여러 곳에 흩어져 있습니다. 처음 이 서비스를 만든 전북대만 해도 2026년 12월 조사에서 공식 사이트 목록에 사이트가 150개 있었고, 청년정책은 지자체, 청년센터, 전국 포털에 따로 올라옵니다.','찾은 다음이 더 어렵습니다. 학적 · 학년 · 전공 · 거주지 · 소득 같은 조건을 공고마다 대조해야 하고, 국가장학금을 먼저 신청해야 교내 장학금을 신청할 수 있는 것처럼 순서가 결과를 바꾸기도 합니다. 함께 받을 수 없는 제도와 처리 기간도 직접 따져야 합니다.']},
+  {l:'Service',h:'학생 화면: 찾기에서 신청 순서까지',p:['내 상황과 목적(예: 장학금, 주거)을 입력하면 맞는 제도를 찾고, 여러 제도를 묶은 경로를 비교한 뒤, 고른 경로를 단계별로 안내합니다. 제도는 장소, 신청 단계는 경유지, 내 상황은 출발지로 지도에 그립니다.','입력한 상황은 기기 안(localStorage)에서만 처리하고 이름 · 학번 입력 칸은 없습니다. ‘경로 완료’는 StepNav 안에서 단계를 확인했다는 뜻일 뿐이라, 실제 접수 · 선발은 항상 ‘미확인’으로 표시합니다.'],
+   defsH:'설계',defs:[['조건 판정','입력과 공고 조건을 대조해 ‘조건 일치 · 추가 확인 필요 · 조건 불일치’와 그 근거를 함께 보여 줍니다. 대학 구분 · 학기 · 계열은 장학재단 자료의 구분과 대조해 자동으로 판정하고, 성적 · 소득 · 지역 거주처럼 글로 적힌 조건은 판정하지 않고 원문과 함께 ‘추가 확인’으로 보여 줍니다.'],['복합 경로 비교','목적 하나에 여러 제도를 묶은 경로를 균형 추천 · 마감 우선 · 간편 경로 · 확실성 우선 네 가지로 만들고, 장점 · 확인할 점 · 남은 단계 · 가장 이른 마감을 나란히 보여 줍니다. 학생마다 빨리, 간단히, 확실하게 중 우선순위가 달라서 정답 하나 대신 비교할 근거를 줍니다.'],['신청 순서','공식 자료로 확인한 선행 관계만 순서를 강제합니다(위상 정렬). 서로를 기다리는 순환은 강한 연결 요소로 찾아 알리고, 확인되지 않은 관계는 경고로만 표시해 근거 없이 신청을 막지 않습니다.'],['단계 안내','안내는 준비 → 안내 중 → 일시정지 · 재탐색 → 완료 상태로 움직이고, 확인하지 않은 첫 단계만 확인할 수 있습니다. 진행 기록은 단계 ID로 저장해 제도 목록이 바뀌어도 의미가 유지되고, 파일로 내보내고 복원할 수 있습니다.']],
+   gallery:{type:'phone',items:[['img/stepnav-mobile-profile.jpg','내 상황 · 대학 구분 · 학기 · 계열 · 거주지','대학 구분, 학기 · 과정, 계열, 거주 시 · 도를 고르는 모바일 내 상황 설정 화면'],['img/stepnav-mobile-route.jpg','경로 안내 · 국가근로장학금','국가근로장학금의 신청 단계를 지도와 함께 안내하는 모바일 화면'],['img/stepnav-mobile-info.jpg','신청 정보 · 출처와 확인일','지원 조건의 추가 확인 항목과 출처 · 이용 조건 · 수집일 · 확인일을 보여 주는 모바일 화면']]},
+   note:'데모 화면입니다. 신청은 각 기관의 공식 신청처에서 해야 합니다.'},
+  {l:'Data',h:'공지 수집 · 발행 파이프라인',p:['자동으로 모은 공지를 그대로 보여 주면 잘못 읽은 마감일이나 이용 권한이 없는 자료가 학생에게 노출될 수 있습니다. 그래서 수집 → 권리 확인 → 정규화 → 승인 → 발행을 나누고, 사람이 승인한 것만 학생 화면에 내보냅니다. 데모의 제도도 이 파이프라인으로 실제 공공데이터를 수집해 만들었습니다.'],
+   defsH:'단계',defs:[['수집','HTML 목록 · 상세 크롤러와 Open API · CSV · PDF 어댑터를 만들었습니다. 출처별 이용 정책이 허용한 https 경로만 요청하고, robots.txt를 지키며, 같은 호스트에 최소 2초 간격, 실행당 30회 상한, 15초 타임아웃을 둡니다. 데모에는 한국장학재단 학자금지원정보(대학생) 전국 CSV 1,944행과 정책브리핑 기사 1건의 텍스트를 수집했습니다.'],['실패 처리','실패를 원인별로 나누고, 일시 오류는 간격을 늘려 다시 시도합니다. 접근 제한(401 · 403 · 429 · 503)은 하루 쉬고, 세 번이면 운영자가 다시 켤 때까지 멈춥니다.'],['권리 확인','후보 출처 10개의 이용 조건 원문을 확인해, 공공데이터포털의 ‘이용허락범위 제한 없음’과 공공누리 제1유형(텍스트)만 공개 대상으로 두었습니다. 출처마다 근거 주소와 확인일을 기록하고, 근거가 없는 출처의 자료가 섞이면 빌드가 멈춥니다.'],['정규화 · 변경 감지','표 · 정의 목록 · 문단을 11개 공통 필드로 옮기고 모르는 값은 Unknown으로 둡니다. 게시물 ID와 내용 서명으로 중복을 막고, 바뀐 필드만 전후로 보여 줍니다. 데모 자료는 중복 0건, 파싱 실패 0건이었습니다.'],['승인 · 발행 · 롤백','새 제도와 핵심 필드 변경은 한 건씩 사람이 승인해야 합니다. 데모는 2026년 12월 15일 기준 모집 기간 안의 후보 14건을 직접 검토해 13건을 승인했고, 모집 기간이 남은 것만 발행합니다. 발행에 실패하면 이전 파일로 되돌리고, 롤백해도 이력은 지우지 않습니다.'],['출처 표시','제도마다 출처 · 이용 조건 · 수집일 · 확인일을 보여 줍니다. 각 기관의 직접 신청 주소는 확인하지 않았으므로 ‘신청처 확인 필요’를 함께 표시합니다.']],
+   gallery:{type:'wide2',items:[['img/stepnav-info.jpg','데모 · 신청 정보의 출처 · 이용 조건 · 확인일','국가근로장학금의 신청 정보 창에 출처와 이용 조건, 수집일과 확인일이 표시된 데스크톱 화면'],['img/stepnav-console-sources.webp','운영자 콘솔 · 출처별 권한과 수집 상태'],['img/stepnav-console-normalization.webp','운영자 콘솔 · 정규화 검토, 바뀐 필드와 Unknown 표시'],['img/stepnav-console-releases.webp','운영자 콘솔 · 발행 · 롤백 이력']]},
+   note:'운영자 콘솔 화면은 가상 출처와 가상 공지로 찍었습니다.'},
+  {l:'Limits',h:'경계',list:['데모의 제도는 2026년 12월 15일 기준 모집 기간 안에 있는 13건입니다. 수집한 1,944건 중 1,931건은 모집이 끝난 상태였습니다.','각 기관의 직접 신청 주소와 실제 접수 가능 여부는 확인하지 않았습니다.','성적 · 소득 · 지역 거주 같은 서술형 조건은 자동으로 판정하지 않습니다.','대학 게시판 파서는 직접 만든 가상 공지로만 검증해, 실제 게시판에서의 정확도는 모릅니다.','실제 학생 대상 사용성 평가는 하지 않았고, 실기기 · Safari에서는 확인하지 않았습니다.']},
+  {l:'Tech',h:'기술 구성',list:['같은 판정 코드 · 판정 엔진은 브라우저와 Worker가 같은 코드를 쓰고, FastAPI 백엔드는 같은 테스트 자료로 결과를 대조합니다.','읽기 전용 서비스 · 학생 서비스는 발행된 카탈로그만 읽고, 검증에 실패한 카탈로그 대신 마지막 정상본을 씁니다. 지도는 외부 지도 없이 SVG로 직접 그렸습니다.','검증 · 파이프라인 실패 경로, 크롤러 파싱 · 간격 · 재시도, 경로 알고리즘의 손계산 사례, 판정 규칙, 진행 기록 저장을 회귀 테스트로 확인하고, 데스크톱 · 모바일 학생 여정과 출처 표시를 브라우저 테스트로 확인합니다.']},
+  {l:'Troubleshooting',h:'트러블슈팅',trouble:[
+   {t:'수집할 수 있는 자료와 공개할 수 있는 자료 나누기',prob:'실제 자료로 데모를 만들려 하자 출처마다 이용 조건이 달랐습니다. 공공데이터포털에는 이용 제한이 없다고 표시된 온통청년 API도, 자체 이용약관에는 사전 승낙 없이 제3자에게 제공하는 것을 금지하는 조항이 있었습니다.',fix:'출처마다 이용 조건 원문 주소와 확인일을 기록하고, ‘제한 없음’과 공공누리 제1유형만 공개 대상으로 정했습니다. 사전 승낙이 필요한 온통청년 · 전북청년허브센터 · 전북대 자료는 제외했습니다. 수집할 수 있어도 공개는 따로 승인하도록 해, 사람이 승인한 목록에 있고 모집 기간이 남은 제도만 빌드에 들어가게 했습니다.',verifyL:'확인',verify:'승인한 제도만, 모집 기간이 남은 것만 발행되는지와 발행한 13건 모두 출처 · 이용 조건 · 수집일 · 확인일이 보이는지를 테스트로 확인합니다.'}
   ]},
-  {l:'Data',h:'수집한 자료를 바로 노출하지 않는다',p:['온통청년 API 보관본 4,000행을 정규화하고, 별도로 검토·승인된 4건으로 로컬 길찾기를 검증했습니다. 이 4건의 출처는 API이며, HTML 크롤링은 별도의 수집 경로로 구현했습니다.'],
-   formula:'API 수집 · HTML 목록/상세 수집 → 정규화 → 검토·승인 → 안내',
-   srcNote:{t:'공개 저장소에서 HTML 파서와 수집 코드를 확인할 수 있습니다.',link:'HTML 파서와 수집 코드',url:STEPNAV_CODE+'/pipeline'}},
-  {l:'Validation',h:'검증 범위',p:['승인된 실제 정책 4건을 사용한 로컬 데스크톱·모바일 테스트에서 경로 선택, 신청처 이동, 복귀 후 기록 복원을 확인했습니다. 기관의 접수 여부와 신청·선발 결과를 조회하지 않습니다.'],
-   note:'공개 링크는 가상 데이터를 사용하는 대회 제출판입니다. 실제 정책을 쓰는 시연판은 로컬 검증용이며 이 페이지에 공개하지 않았습니다.'}
+  {l:'Role',h:'역할',p:['문제 정의, 요구사항, 판단 기준을 정하고 혼자 개발했습니다. ‘승인 없는 발행 금지’, ‘권리 미확인 자료 비공개’처럼 무엇을 하지 않을지를 먼저 정했고, 데모에 넣을 출처와 제도도 직접 검토해 승인했습니다. 구현에는 AI 코딩 도구(Codex, Claude Code)를 활용했고, 2026년 12월의 테스트 · 검증 · 문서 보강과 데모 데이터 전환은 AI 에이전트에게 지시하고 검토했습니다.']}
  ]},
 bokji:{cat:'personal',color:'c-mint',kind:'Public Data · Rule + LLM',year:'2026',scope:'Personal',title:'복지대로',sub:'Bokji-Daero · 복지 내비게이션',
  desc:'사회보장 데이터로 받을 수 있는 복지와 다음 행동을 경로처럼 안내하는 복지 내비게이션',
@@ -1721,17 +1704,17 @@ spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Pe
   {l:'Engineering',h:'구현',p:['매칭 엔진이 형질 유형으로만 분기하도록 설계해, 다른 분류군도 데이터 추가만으로 지원할 수 있습니다.']}
  ]}
 };
-const PC={docai:['#D8EAE8','#1A2B2A'],eaai:['#E2E7EE','#1E2632'],tripick:['#DCEFE4','#1C2E25'],jon:['#E0EAF5','#1D2734'],gsb:['#F3E3E6','#33242A'],
-  chaeum:['#F4E6D6','#33291F'],speakup:['#E6E2F3','#28243A'],tosstalk:['#F5ECCB','#332E1C'],haenggan:['#E3E9DA','#262E22'],
-  vine:['#D9ECE8','#1D2E2B'],prism:['#E2E5F5','#222638'],spark:['#F6E0D6','#36261F'],syne:['#E1E6EC','#1C2229'],aquadex:['#DCEBF2','#1B2A33'],simbly:['#E9E6DC','#29261E'],stepnav:['#DCEEE2','#1B2C22'],bokji:['#DCEEE2','#1B2C22']};
+const PC={docai:['#DBF2F2','#1E2F2E'],eaai:['#DBE2F2','#1E232F'],tripick:['#E6F2DB','#262F1E'],jon:['#E0EAF5','#1D2734'],gsb:['#F3E3E6','#33242A'],
+  chaeum:['#F2E4DB','#2F251E'],speakup:['#F2DBE1','#2F1E22'],tosstalk:['#F5ECCB','#332E1C'],haenggan:['#E3E9DA','#262E22'],
+  vine:['#D9ECE8','#1D2E2B'],prism:['#E2E5F5','#222638'],spark:['#F6E0D6','#36261F'],syne:['#E4E6E9','#212327'],aquadex:['#DBEBF2','#1E2A2F'],simbly:['#F2EEDB','#2F2B1E'],stepnav:['#DBF2E5','#1E2F25'],bokji:['#DCEEE2','#1B2C22']};
 const pcs=k=>`--cl:${PC[k][0]};--cd:${PC[k][1]}`;
 const FEATURED=['eaai','tripick','jon','gsb'];
-const LISTS={personal:['eaai','stepnav','syne','simbly','aquadex','gsb','bokji','haenggan','vine','prism','spark'],team:['docai','tripick','jon','chaeum','speakup','tosstalk'],awards:['docai','eaai','chaeum','speakup','jon','tosstalk']};
+const LISTS={personal:['stepnav','eaai','simbly','aquadex','syne','haenggan','prism','spark','vine','gsb','bokji'],team:['docai','tripick','chaeum','speakup','jon','tosstalk'],awards:['docai','eaai','chaeum','speakup','jon','tosstalk']};
 // 목록에서 숨긴 프로젝트 (데이터는 유지, 다시 올리려면 여기서 빼면 됨)
 const HIDDEN=['gsb','vine','haenggan','tosstalk','spark','prism','jon','bokji'];
 for(const L in LISTS) LISTS[L]=LISTS[L].filter(k=>!HIDDEN.includes(k));
 const NAMES={personal:'Personal',team:'Team',awards:'Awards'};
-const ALL=['docai','eaai','stepnav','syne','simbly','aquadex','tripick','jon','gsb','bokji','chaeum','speakup','tosstalk','haenggan','vine','prism','spark'].filter(k=>!HIDDEN.includes(k));
+const ALL=['docai','stepnav','eaai','simbly','aquadex','syne','tripick','chaeum','speakup','haenggan','prism','spark','vine','jon','tosstalk','gsb','bokji'].filter(k=>!HIDDEN.includes(k));
 const VIEWS=['home','about','projects'];
 const FILTERS=['projects','personal','team','awards'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1739,7 +1722,6 @@ const pad=n=>String(n).padStart(2,'0');
 
 function coverHTML(p,hero){
   const c=p.cover;
-  if(c.type==='route') return `<ol class="route-cover" aria-label="StepNav 이용 흐름">${c.stops.map(s=>`<li><span aria-hidden="true"></span><b>${esc(s)}</b></li>`).join('')}</ol>`;
   if(c.type==='browser') return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div><img src="${(hero&&c.hero)||c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
   if(c.type==='screen') return `<div class="screen"><img src="${c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>`<img src="${s}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
@@ -1749,7 +1731,7 @@ function wcHTML(k,extra='',pad=false){const p=P[k];const m=Object.fromEntries(p.
   return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.impl?`<p class="wc-impl"><b>핵심 구현</b>${esc(p.impl)}</p>`:''}${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'')}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
 function cardHTML(k,i){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
-const HOME_WORK=['docai','eaai','stepnav'];
+const HOME_WORK=['docai','stepnav','eaai'];
 document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k)).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 
