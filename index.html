@@ -45,6 +45,11 @@
 #list-projects .wc>p:not(.wc-impl):not(.wc-aw){-webkit-line-clamp:2}
 #list-projects .wc-impl{-webkit-line-clamp:1!important}
 @media (max-width:680px){#list-projects .wc h3 .wc-link{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* card labels: role / result lines share the impl style */
+.wc-lab b{font-weight:600;color:var(--blue);margin-right:8px}
+#list-projects .wc-role{-webkit-line-clamp:2!important}
+@media (max-width:680px){#v-home #featured .wc>p.wc-role,#v-home #featured .wc>p.wc-aw{display:none}}
+.d-meta dt{white-space:nowrap}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-1%20-15%2066%2066%22%3E%3Cstyle%3Epath%7Bfill:%2300462A%7D%40media%20%28prefers-color-scheme:dark%29%7Bpath%7Bfill:%237DC4A0%7D%7D%3C/style%3E%3Cg%20transform=%22matrix%28-1%200%200%201%2036%200%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3Cg%20transform=%22matrix%28-.72%200%200%20.72%2064%2010.08%29%22%3E%3Cpath%20d=%22M10.478%2022.439s.702%202.281-.337%207.993c-.186%201.025-.46%202.072-.599%202.93-1.757%200-1.851%202.002-1.478%202.002h2.094c1.337%200%202.971-3.334%203.854-7.961s-3.534-4.964-3.534-4.964zm13.042%203.702s2.272%201.22%202.188%204.081c-.033%201.131-.249%202.091-.355%203.024-1.832%200-1.839%201.985-1.305%201.985h1.856c.923%200%203.001-3.158%203.379-7.281.379-4.122-5.763-1.809-5.763-1.809z%20M36%208.447C36%203.525%2031.859%201%2027%201a1%201%200%201%200%200%202c1.804%200%206.717.934%206.717%205.447%200%202.881-1.567%205.462-3.77%205.982-.164-.073-.345-.104-.509-.192-7.239-3.917-13.457.902-15.226-.29-1.752-1.182-.539-3.255-2.824-5.243-.33-1.841-1.073-4.477-1.794-4.477-.549%200-1.265%201.825-1.74%203.656-.591-1.381-1.363-2.756-1.86-2.756-.64%200-1.278%202.273-1.594%204.235-1.68%201.147-2.906%202.809-2.906%204.765%200%202.7%204.05%203.357%205.4%203.411%201.35.054%203.023%203.562%203.585%205.072%201.242%204.367%202.051%208.699%202.698%2011.183-1.649%200-1.804%202.111-1.348%202.111.713%200%201.953-.003%202.225%200%201.381.014%202.026-4.706%202.026-8.849%200-.212-.011-.627-.011-.627s1.93.505%206.038-.208c2.444-.424%205.03.849%205.746%203.163.527%201.704%201.399%203.305%201.868%204.484-1.589%200-1.545%202.037-1.084%202.037.787%200%201.801.014%202.183%200%201.468-.055.643-7.574%201.03-10.097s1.267-5.578-.229-8.797C34.857%2015.236%2036%2011.505%2036%208.447z%20M7.854%207.881s.372-.039.859.033c.217-.46.585-.887.585-.887s.281.668.386%201.179c.025.12.218.117.322.189%200%200%20.038-3.463-.863-3.836.001-.002-.755%201.124-1.289%203.322zM4.399%209.36s.384-.267.883-.574c.217-.624.568-1.333.568-1.333s.307.602.345.81c.21-.114.21-.106.403-.19%200%200-.114-2.286-1.099-2.527%200%200-.732%201.372-1.1%203.814z%22/%3E%3C/g%3E%3C/svg%3E">
 <title>ZohIjin Portfolio</title>
@@ -224,7 +229,7 @@ nav:has(.sheet.open) .cats .kc{stroke:var(--tint)}
  .hw-card .cover:has(.screen){padding:0 10px;display:flex;align-items:center;justify-content:center}.hw-card .cover:has(.screen)::before{display:none}.hw-card .cover:has(.screen)::after{height:30%}.hw-card .cover .screen{height:auto;width:100%;margin-top:-6px}.hw-card .cover .screen img{width:100%;height:auto}.hw-card .screen{padding:4px;border-radius:7px}.hw-card .screen img,.hw-card .screen::after{border-radius:3px}.hw-card .screen::after{inset:4px}
  .hw-card:hover{transform:none}
  .hw-b{padding:12px 14px;gap:3px;align-content:center;min-width:0}.hw-b .k{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hw-b b{font-size:16px}.hw-b p{font-size:12.5px;line-height:1.5}
- .htab a{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.htab>div{grid-template-columns:5.6em minmax(0,1fr);gap:8px;font-size:13px}.htab .p{justify-self:start}}
+ .htab a{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.htab>div{grid-template-columns:6.8em minmax(0,1fr);gap:8px;font-size:13px}.htab .p{justify-self:start}}
 /* recognition */
 .recog{position:relative;border-block:1px solid var(--line);padding-block:28px;display:grid;grid-template-columns:9em minmax(0,1fr);gap:32px;align-items:start}
 .recog ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
@@ -358,7 +363,7 @@ footer.wrap{margin-top:120px}
 .d-head .lede{color:var(--muted);font-size:16px;margin-top:16px;max-width:36em}
 .d-meta{display:grid;gap:0;font-size:14px;background:color-mix(in srgb,var(--surface) 45%,var(--bg));border:1px solid color-mix(in srgb,var(--line) 70%,var(--bg));border-radius:20px;padding:8px 28px}
 .d-meta div:last-child{border-bottom:0}
-.d-meta div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding-block:12px;border-bottom:1px solid var(--line)}
+.d-meta div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding-block:12px;border-bottom:1px solid var(--line)}
 .d-meta dt{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
 .d-meta dd{margin:0}
 .d-meta a{color:var(--blue);text-decoration:none;margin-right:14px;white-space:nowrap}
@@ -1003,8 +1008,12 @@ main.view{max-width:960px;margin-inline:auto}
 @media (min-width:681px){
  #v-home .wc{grid-template-rows:1fr repeat(6,auto) 1fr}
  /* text from the top, GitHub button pinned to the bottom so every card lines up */
- #v-home .wc{grid-template-rows:16px repeat(5,auto) 1fr 16px}
+ #v-home .wc{grid-template-rows:16px repeat(6,auto) 1fr 16px}
  #v-home .wc-foot{align-self:end}
+ #v-home #featured .wc>p.wc-role{grid-row:5}
+ #v-home #featured .wc>p.wc-impl:not(.wc-role){grid-row:6}
+ #v-home #featured .wc>p.wc-aw{grid-row:7;display:-webkit-box}
+ #v-home #featured .wc>.wc-foot{grid-row:8}
  #v-home .wc>p{grid-row:4}
  #v-home .wc>p.wc-impl{grid-row:5}
  #v-home .wc>p.wc-aw{grid-row:6}
@@ -1219,7 +1228,7 @@ main.view h1[tabindex]:focus-visible{outline:none}
     <div class="in">
       <p class="sh-eye">Service Developer &amp; Product Planner</p>
       <h1>안녕하세요, 조이진입니다</h1>
-      <p class="sh-lead">문제 정의, AI 기술, 그리고 사용자 경험 사이에서<br>기획부터 출시까지 서비스를 완성하는 개발자입니다.</p>
+      <p class="sh-lead">서비스의 문제를 정의하고, 기획부터 시스템 설계·개발·운영까지 수행합니다. AI, 데이터, 소프트웨어 기술을 활용하여 실제 문제를 해결하는 서비스를 만듭니다.</p>
       <div class="sh-ctas">
         <a class="btn primary" href="#projects">Projects <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a>
         <span class="sh-ic">
@@ -1256,15 +1265,21 @@ main.view h1[tabindex]:focus-visible{outline:none}
     <div class="pf-l">
       <h3 class="pf-t">Biography</h3>
       <div class="pf-bio">
-        <p>전북대학교 컴퓨터인공지능학부에 재학 중이며, 서비스 기획부터 화면 설계, 구현, 배포까지 직접 수행합니다.</p>
-        <p>청년정책 신청 서류를 판독하는 OCR · Document AI 시스템, 중소기업의 수출 대상국 선정을 지원하는 멀티 에이전트 플랫폼 EAAI, 차량 신호로 실시간 작곡하는 차량용 앱 SYNE 등을 만들었습니다.</p>
+        <p>전북대학교 컴퓨터인공지능학부에 재학 중입니다.</p>
+        <p>문제 정의와 서비스 기획을 바탕으로 시스템을 설계하고, 개발과 배포를 통해 결과물로 구현하는 과정에 관심이 있습니다.</p>
+        <p>기관 협력 프로젝트를 통해 청년정책 신청·심사 지원 시스템의 OCR 엔진을 개발했으며, 개인 프로젝트에서는 공공데이터 활용 서비스, AI 기반 서비스, API 운영 도구 등을 제작했습니다.</p>
+        <p>기술 구현뿐만 아니라 사용자가 서비스를 이용하는 과정과 운영 환경까지 고려하는 개발자를 지향합니다.</p>
       </div>
       <div class="pf-cv"><a href="files/cv-ko.pdf" target="_blank" rel="noopener">CV 국문 PDF</a><a href="files/cv-en.pdf" target="_blank" rel="noopener">CV English PDF</a></div>
     </div>
     <dl class="pf-r">
-      <div><dt>Name</dt><dd>조이진 · Ijin Jo</dd></div>
-      <div><dt>School</dt><dd>전북대학교 컴퓨터인공지능학부 · <span class="nw">2024 입학</span></dd></div>
-      <div><dt>Focus</dt><dd><span class="nw">AI 서비스 기획 · 개발,</span> <span class="nw">출시 · 운영</span></dd></div>
+      <div><dt>Name</dt><dd>조이진 (Ijin Jo)</dd></div>
+      <div><dt>School</dt><dd>전북대학교 컴퓨터인공지능학부</dd></div>
+      <div><dt>Enrolled</dt><dd>2024년 입학</dd></div>
+      <div><dt>Graduation</dt><dd>2028년 8월 졸업 예정</dd></div>
+      <div><dt>Focus</dt><dd>백엔드 개발, AI 서비스 개발, IT 서비스 기획</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:se1106@jbnu.ac.kr">se1106@jbnu.ac.kr</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/zohijin-k" target="_blank" rel="noopener">github.com/zohijin-k</a></dd></div>
     </dl>
   </section>
   <div class="pf-row">
@@ -1272,12 +1287,13 @@ main.view h1[tabindex]:focus-visible{outline:none}
     <div class="pf-skw">
       <h3 class="pf-t pf-sk-t">Skills</h3>
       <div class="sk2 pf-sk" id="skills-about">
-        <div><span>Frontend</span><ul><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul></div>
-        <div><span>Mobile</span><ul><li>React Native</li><li>Kotlin</li><li>Jetpack Compose</li><li>Android Automotive</li></ul></div>
-        <div><span>Backend</span><ul><li>Java</li><li>Spring Boot</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Docker Compose</li><li>Vercel</li></ul></div>
-        <div><span>Document AI</span><ul><li>PP-OCRv5 (ONNX)</li><li>ONNX Runtime</li><li>PyMuPDF</li><li>PDF.js</li></ul></div>
-        <div><span>AI</span><ul><li>Multi-Agent</li><li>LangGraph</li><li>OpenAI API</li><li>Claude API</li><li>MediaPipe</li></ul></div>
-        <div><span>Product</span><ul><li>문제 정의</li><li>화면 설계</li><li>기능명세서</li><li>발표</li></ul></div>
+        <div><span>Backend</span><ul><li>Java</li><li>Spring Boot</li><li>Python</li><li>FastAPI</li></ul></div>
+        <div><span>Frontend</span><ul><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li></ul></div>
+        <div><span>Mobile</span><ul><li>React Native</li><li>Kotlin</li><li>Jetpack Compose</li></ul></div>
+        <div><span>Database</span><ul><li>PostgreSQL</li><li>SQLite</li><li>Supabase</li></ul></div>
+        <div><span>AI &amp; Document Processing</span><ul><li>ONNX Runtime</li><li>PP-OCRv5</li><li>PyMuPDF</li><li>LangGraph</li><li>MediaPipe</li><li>LLM API</li></ul></div>
+        <div><span>Deployment &amp; Testing</span><ul><li>Docker Compose</li><li>GitHub Actions</li><li>Vercel</li><li>JUnit</li><li>Playwright</li></ul></div>
+        <div><span>Product Planning</span><ul><li>문제 정의</li><li>사용자 흐름 설계</li><li>요구사항 정의</li><li>기능명세서</li><li>UI/UX 설계</li></ul></div>
       </div>
     </div>
   </section>
@@ -1359,11 +1375,11 @@ const STEPNAV_CODE='https://github.com/zohijin-k/StepNav/tree/develop';
 const P={
 docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI',year:'2026',scope:'Team',title:'전북 청년정책 OCR·Document AI',sub:'신청 · 심사 지원 시스템',
  award:'전북특별자치도지사 표창',
- desc:'OCR · Document AI 엔진을 중심으로 DB 안정화와 범용 AI 공고 분석을 설계하고, 서류 제출부터 담당자의 근거 확인까지 연결한 팀 프로젝트',
- tags:['PP-OCRv5 ONNX','PyMuPDF','FastAPI','SQLite','React'],impl:'판독 엔진 · DB 정합성 · AI 공고 분석',
+ desc:'청년정책 신청 서류의 판독 결과를 사업별 심사 기준과 연결하는 기관 협력 업무 시스템.',
+ tags:['Python','FastAPI','ONNX Runtime','SQLite','React'],impl:'문서 판독 및 필드 추출 · 판정 근거 연결 · DB 정합성 설계',crole:'OCR · Document AI 엔진 개발, 시스템 및 UX 설계',home:{sub:'청년정책 신청 · 심사 지원 시스템',desc:'행정 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청자와 담당자의 업무를 지원하는 기관 협력 프로젝트입니다.',perf:'전북특별자치도지사 표창'},
  cover:{type:'browser',url:'담당자 검토 화면 · 합성 데이터',img:'img/docai-01-overview-crop.webp',full:'img/docai-01-overview.webp',alt:'합성 주민등록초본 원본과 담당자 판정 근거를 나란히 비교하는 화면'},
  lede:'청년정책 신청 서류를 읽고 사업별 요건의 근거로 연결하는 OCR · Document AI 엔진을 개발했습니다. 이어 심사 기록과 원본 파일이 어긋나지 않게 하는 DB 안정화와, 담당자가 새 사업을 등록하는 범용 AI 공고 분석의 방향을 설계 · 검토하고, 이 기술을 신청 · 검토 흐름에 연결했습니다. 합성 서류로 엔진을 평가한 뒤 실제 기관 서류로 2차 검증했으며, 공개한 화면과 정량 수치는 합성 데이터 기준입니다. 기관 운영 화면이 아닙니다.',
- meta:[['역할','OCR · Document AI 엔진 개발, DB 안정화 · AI 공고 분석 설계 · 검토, 초기 시스템 구조 · 신청자 · 담당자 UX 설계 · 개발'],['구분','전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['수상','전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발) · 2026학년도 2학기 SW캡스톤디자인 경진대회 장려상'],['데이터','합성 서류 · 실제 기관 서류 (공개 화면 · 정량 수치는 합성 데이터 기준)'],['검증','합성: 고정 회귀 140문맥 · 개발에 쓰지 않은 문서 24건 · 합성 재현 / 2차: 실제 기관 서류 육안 대조 · 채점 (개발자 직접, 결과 비공개)'],['기술','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite']],
+ meta:[['역할','OCR · Document AI 엔진 개발, DB 안정화 · AI 공고 분석 설계 · 검토, 초기 시스템 구조 · 신청자 · 담당자 UX 설계 · 개발'],['유형','팀 프로젝트 · 전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['핵심 성과 및 검증','전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발) · 2026학년도 2학기 SW캡스톤디자인 경진대회 장려상 / 합성: 고정 회귀 140문맥 · 개발에 쓰지 않은 문서 24건 · 합성 재현 / 2차: 실제 기관 서류 육안 대조 · 채점 (개발자 직접, 결과 비공개)'],['데이터','합성 서류 · 실제 기관 서류 (공개 화면 · 정량 수치는 합성 데이터 기준)'],['기술','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite']],
  links:[['GitHub','https://github.com/zohijin-k/26-2-capstone']],
  summary:[
   ['OCR · Document AI 엔진','공개 PP-OCRv5 ONNX 모델 위에 PDF 판독 경로, 전후처리, 필드 추출, 신뢰 근거와 사업별 규칙 연결을 직접 개발했습니다.'],
@@ -1379,7 +1395,7 @@ docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI',year:'2026',scope:'Tea
     ['저장 충돌 시 메모 보존','다른 담당자가 먼저 저장했다면 저장을 멈추고 작성 중인 메모 초안을 그대로 둡니다. 담당자는 최신 상태를 확인한 뒤 다시 저장할지 정합니다. 자동 재저장은 최신 판단을 덮을 수 있어 쓰지 않았습니다.'],
     ['오래된 화면의 삭제 방지','원본 링크와 미리보기를 문서 ID와 버전으로 묶었습니다. 다른 탭에서 파일이 바뀐 뒤 옛 화면에서 삭제하려 하면 거절하고, 목록을 다시 확인하게 해 새 파일이 지워지지 않게 합니다.'],
     ['AI 초안 확인 후 게시','공고 분석 초안은 모두 미확인으로 표시되고, 담당자가 항목을 확인 · 확정해야 게시 버튼이 동작합니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['직접 개발한 영역과 설계 · 검토를 맡은 영역을 나눠 적습니다.'],
+  {l:'Role',h:'담당 역할 및 협업',p:['직접 개발한 영역과 설계 · 검토를 맡은 영역을 나눠 적습니다.'],
    list:['OCR · Document AI 엔진 개발: 공개 OCR 모델의 출력을 PDF 판독 · 전후처리 · 필드 추출 · 사업별 검증으로 연결하는 처리 계층','DB 안정화 · 범용 AI 공고 분석: 문제 정의, 설계 방향, 기술 검토와 변경 수용 판단','초기 전체 시스템 구조 설계 · 구축: 사업별 서비스 경계, 신청 흐름, OCR · API 연결의 기반','신청자 · 담당자 UX 설계 · 개발: 본인확인 · 서식 · 업로드 · 제출 흐름과 원본 · 판독 근거 대조 흐름'],
    p2:['후반 DB 안정화와 AI 공고 분석의 구현 · 회귀 검증은 팀원, Codex 등 AI 개발 도구와 협업해 진행했습니다. 아래 기술 사례와 측정 결과는 팀 프로젝트 전체의 결과입니다.']},
   {l:'Architecture',h:'시스템 설계 및 구현',p:['세 종류의 사업을 다룹니다. 두배적금은 전용 백엔드를, 청년 취업지원패키지와 범용 청년사업은 youth 백엔드를 쓰며, 사업별 정책은 서로 독립입니다. OCR 처리 코드는 공통으로 재사용하고 해시로 두 사업 간 동일성을 검사하지만, 서버마다 별도 OCR worker를 두며 중앙 공용 OCR 서버는 없습니다.','범용 사업의 공고문 AI 분석은 담당자가 사업을 만드는 단계에서만 쓰이며, 신청 서류를 판독 · 판정하는 파이프라인과 분리돼 있습니다.'],arch:1},
@@ -1435,11 +1451,11 @@ docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI',year:'2026',scope:'Tea
  ]},
 eaai:{cat:'personal',color:'c-lav',kind:'Multi-Agent · Public Data',year:'2026',scope:'Personal',title:'EAAI',sub:'Export Agent AI',
  award:'산업통상부 공공데이터 활용 아이디어 공모전 우수상',
- desc:'중소기업의 수출 대상국 선정과 진출 전략 수립을 지원하는 멀티 에이전트 플랫폼',
- tags:['React','FastAPI','K-SURE API'],impl:'멀티 에이전트 · 위험지수 연동 · PDF 보고서',
+ desc:'국가별·업종별 위험지수와 멀티 에이전트를 활용한 중소기업 수출 전략 지원 플랫폼.',
+ tags:['React','FastAPI','K-SURE API'],impl:'멀티 에이전트 · 위험지수 연동 · PDF 보고서',crole:'1인 기획 · 디자인 · 개발',
  cover:{type:'browser',url:'eaai-one.vercel.app',img:'img/eaai.jpg',alt:'EAAI 분석 결과 화면'},
  lede:'한국무역보험공사(K-SURE) 국가별 업종별 위험지수를 멀티 에이전트와 결합해, 수출 대상국 조사부터 전략 수립까지의 과정을 하나의 흐름으로 구성했습니다. 추천 국가는 코드가 계산한 점수로 정하고, 전략 문장은 선택적으로 LLM이 씁니다. KOTRA · 한국수출입은행 시장 데이터는 연결하지 않아 예시 데이터로 동작합니다.',
- meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문)'],['수상','우수상 (한국무역보험공사 사장상)'],['데이터','K-SURE 위험지수 실데이터 (2026-12-15 실제 호출로 확인) · 시장 · 인증 데이터는 예시 (KOTRA · EXIM 미연동)'],['검증','백엔드 테스트, 모의 K-SURE 장애 · 캐시 측정 (합성), 실제 K-SURE 호출 확인'],['기술','React, Vite, TypeScript, FastAPI, OpenRouter, Vercel, Railway']],
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 공모전 출품작'],['운영·배포 상태','웹 데모 공개 배포 (Vercel · Railway)'],['핵심 성과 및 검증','제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문) 우수상 (한국무역보험공사 사장상) / 백엔드 테스트, 모의 K-SURE 장애 · 캐시 측정 (합성), 실제 K-SURE 호출 확인'],['데이터','K-SURE 위험지수 실데이터 (2026-12-15 실제 호출로 확인) · 시장 · 인증 데이터는 예시 (KOTRA · EXIM 미연동)'],['기술','React, Vite, TypeScript, FastAPI, OpenRouter, Vercel, Railway']],
  links:[['웹 데모','https://eaai-one.vercel.app'],['GitHub','https://github.com/zohijin-k/EAAI']],
  summary:[
   ['코드로 계산하는 추천','추천 국가는 LLM이 아니라 점수 엔진이 정합니다. 같은 입력이면 항상 같은 점수가 나오고, 점수마다 근거를 표시합니다.'],
@@ -1450,7 +1466,7 @@ eaai:{cat:'personal',color:'c-lav',kind:'Multi-Agent · Public Data',year:'2026'
   {l:'Problem',h:'문제 정의',p:['수출 전담 인력이 없는 중소기업은 국가 조사, 시장성 검토, 위험도 확인, 규제 · 인증 조사를 여러 기관 자료에서 직접 수행해야 합니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['기업 정보 6개 항목을 입력받아 에이전트가 단계별로 분석하고, 생성된 전략을 별도 에이전트가 재검토하는 구조로 설계했습니다. 미국 · 베트남 · 아랍에미리트 · 일본 4개국과 5개 업종을 대상으로 했습니다.'],
    defs:[['점수는 코드, 문장은 LLM','국가별 점수는 점수 엔진이 계산하고, LLM은 점수가 정해진 뒤 전략 문장을 쓰는 단계에만 씁니다. 추천의 근거를 설명할 수 있어야 하고, 같은 입력에 같은 결과가 나와야 했기 때문입니다.'],['예시 데이터를 숨기지 않기','공공데이터는 LIVE · CACHED · DEMO 상태로, AI 생성 결과는 별도 라벨로 구분합니다. KOTRA · 한국수출입은행은 ‘연동 예정’이 아니라 ‘미연동’으로 적었습니다. 연동 계획이 저장소에서 확인되지 않아, 지금 상태만 말하는 표현을 골랐습니다.'],['분석 이력은 저장하지 않기','로그인 없는 공모전 시연 서비스라 이력을 쌓아도 누구의 것인지 알 수 없습니다. 대신 응답마다 입력 해시 · 산식 버전 · 데이터셋 지문을 붙여, 사용자가 보관한 결과(PDF 포함)를 나중에 대조할 수 있게 했습니다. 사용자 계정이 생기거나 시간에 따른 변화를 추적해야 할 때 저장을 도입하기로 기록해 두었습니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['개인 프로젝트로 기획 · 디자인 · 개발을 맡았습니다. 공모전 제출본(2026년 7~8월)의 멀티 에이전트 구조, K-SURE 어댑터, 점수 산식, 화면과 PDF 보고서를 AI 코딩 도구를 활용해 만들었습니다. 2026년 12월의 신뢰성 고도화는 제가 지시하고 검토했고, 코드와 문서는 AI 코딩 도구가 작성했습니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['개인 프로젝트로 기획 · 디자인 · 개발을 맡았습니다. 공모전 제출본(2026년 7~8월)의 멀티 에이전트 구조, K-SURE 어댑터, 점수 산식, 화면과 PDF 보고서를 AI 코딩 도구를 활용해 만들었습니다. 2026년 12월의 신뢰성 고도화는 제가 지시하고 검토했고, 코드와 문서는 AI 코딩 도구가 작성했습니다.']},
   {l:'Architecture',h:'시스템 설계 및 구현',p:['입력부터 응답까지 에이전트가 순서대로 실행되고, 점수 엔진은 결정적으로 동작합니다.'],
    formula:'Company → Market → Risk(K-SURE) → Regulation\n  → Score Engine → Strategy(LLM 선택) → Reviewer(LLM 선택)',
    defsH:'구성',defs:[['점수 엔진','수출 적합도 = 시장 규모 20% + 성장성 20% + 수출 적합 25% + (100 − 경쟁 강도) 10% + 위험 점수 20% + 기업 준비도 5%. K-SURE 위험등급 RI1~RI5를 100 · 85 · 65 · 40 · 20점으로 바꾸고, 정수 연산 후 half-even 반올림해 다른 언어로 다시 구현해도 같은 값이 나오게 했습니다.'],['K-SURE 조회','30분 TTL 캐시와 24시간 stale 캐시, 동시에 하나만 조회하는 single-flight, 실패 분류와 쿨다운을 둡니다. API 키는 서버 환경변수로만 관리합니다.'],['LLM 응답 검증','strict JSON 스키마로 형식을 고정하고, 근거 검사를 거친 필드만 씁니다. 키가 없거나 호출이 실패해도 분석은 결정적 템플릿으로 끝납니다.'],['운영 보호','IP별 분당 요청 제한, 동시 분석 수 제한, 요청 타임아웃을 두고, 오류 응답에는 요청 ID만 주며 로그에서 키를 지웁니다.']]},
@@ -1464,11 +1480,11 @@ eaai:{cat:'personal',color:'c-lav',kind:'Multi-Agent · Public Data',year:'2026'
   {l:'Limits',h:'한계 및 후속 과제',list:['점수 가중치의 75%가 예시 시장 데이터에 기반하므로, 추천 결과는 실제 시장 분석이 아니라 산식과 K-SURE 연동 구조를 보여 주는 시연입니다.','K-SURE에 매핑한 국가는 4개뿐이라 순위표에 실데이터 국가와 예시 위험값 국가가 섞일 수 있습니다(응답에 국가별로 표시).','캐시 · 요청 제한은 프로세스 메모리 기반이라 워커 1개를 전제로 합니다.','유료 LLM 호출의 일관성은 검증하지 않았고, 스크립트만 준비해 두었습니다.','실제 API의 장애 상황은 일부러 만들 수 없어 모의 서버로만 확인했습니다.']}
  ]},
 mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026',scope:'Personal',title:'MAPI',sub:'Map Your API',
- desc:'개인 프로젝트의 웹 접근 상태와 API 응답을 통합 관리하는 모니터링 도구',
- tags:['Java','Spring Boot','PostgreSQL'],impl:'프로젝트 통합 관측 · 호출 예산과 동시성 제어 · 자동 관측 · 오류 진단 · 응답 구조 비교',
- cover:{type:'browser',url:'모니터 · 프로젝트별 웹 접근 상태',img:'img/mapi-thumb.jpg',hero:'img/mapi-hero.jpg',full:'img/mapi-overview.jpg',alt:'MAPI, StepNav, Simbly, Aquadex, EAAI 5개 프로젝트의 웹 접근 상태를 신호등과 응답 시간으로 보여 주는 MAPI 모니터'},
+ desc:'개인 프로젝트의 웹 접근 상태와 API 응답을 통합 관리하는 모니터링 도구.',
+ tags:['Java','Spring Boot','PostgreSQL','React','Docker'],impl:'프로젝트 통합 관측 · 호출 예산과 동시성 제어 · 자동 관측 · 오류 진단 · 응답 구조 비교',crole:'1인 기획 · 설계 · 개발 (AI 코딩 도구 활용)',ops:'2026년 12월 16일 기준 5개 프로젝트, 9개 경로 관측',home:{sub:'개인 프로젝트 통합 모니터링 도구',desc:'여러 프로젝트의 웹 접근 상태와 API 응답을 독립적으로 관측하고, 오류 및 응답 구조 변화를 관리하는 운영 도구입니다.',impl:'자동 관측 · 호출 예산 및 동시성 제어 · 응답 구조 비교'},
+ cover:{type:'browser',url:'모니터 · 프로젝트별 웹 접근 상태',img:'img/mapi-thumb.jpg',list:'img/mapi-list.jpg',hero:'img/mapi-hero.jpg',full:'img/mapi-overview.jpg',alt:'MAPI, StepNav, Simbly, Aquadex, EAAI 5개 프로젝트의 웹 접근 상태를 신호등과 응답 시간으로 보여 주는 MAPI 모니터'},
  lede:'여러 프로젝트의 웹 접근 여부, API 응답 상태, 공개 데이터의 구조 변화를 하나의 환경에서 관측하고 관리하는 도구입니다. 프로젝트마다 다른 배포 환경과 호출 경로를 통합 관리하며, 자동 관측과 응답 분석을 통해 서비스 상태를 확인할 수 있도록 설계했습니다.',
- meta:[['역할','1인 기획 · 설계 · 개발'],['유형','개인 프로젝트 · 운영 도구'],['운영 환경','로컬 실행 · Docker Compose'],['관측 범위','MAPI를 포함한 5개 프로젝트, 경로 9개 중 8개 자동 관측'],['검증','JUnit 통합 테스트, GitHub Actions, 실제 서비스 관측, 브라우저 화면 검사'],['기술','Java 21, Spring Boot, Spring Scheduler, PostgreSQL 17, JDBC, JPA, Flyway, React, TypeScript, Vite, JUnit, Testcontainers, Docker Compose, GitHub Actions']],
+ meta:[['역할','1인 기획 · 설계 · 개발'],['유형','개인 프로젝트 · 운영 도구'],['운영·배포 상태','로컬 실행 · Docker Compose'],['관측 범위','MAPI를 포함한 5개 프로젝트, 경로 9개 중 8개 자동 관측'],['핵심 성과 및 검증','JUnit 통합 테스트, GitHub Actions, 실제 서비스 관측, 브라우저 화면 검사'],['기술','Java 21, Spring Boot, Spring Scheduler, PostgreSQL 17, JDBC, JPA, Flyway, React, TypeScript, Vite, JUnit, Testcontainers, Docker Compose, GitHub Actions']],
  links:[['GitHub','https://github.com/zohijin-k/MAPI']],
  summary:[
   ['프로젝트 통합 관측','서로 다른 호스트와 호출 경로를 프로젝트 단위로 관리하고, 웹 접근과 API 응답 상태를 독립적으로 판정합니다.'],
@@ -1483,10 +1499,10 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
   {l:'Planning',h:'서비스 기획',defsH:'제품 범위',p:['MAPI는 공공데이터 API를 연동하며 생기는 오류와 응답 구조 변화를 분석하는 학습 도구로 시작했습니다. 국토교통부 TAGO와 기상청 API의 JSON · XML 응답과 업무 오류를 모의 환경에서 구현하며 요청 실행, 오류 분석, 응답 구조 비교 기능을 만들었습니다.','이후 이 분석 기능을 바탕으로, 제가 직접 개발하고 배포한 여러 프로젝트를 관리하는 운영 도구로 방향을 바꿨습니다. API 요청을 실행하는 데서 나아가, 여러 서비스의 상태를 계속 관측하고 문제가 생긴 경로와 원인을 찾을 수 있는 환경을 목표로 했습니다.','대상 사용자는 여러 프로젝트를 직접 개발 · 배포 · 관리하는 개인 개발자이며, 지금은 제 프로젝트 운영에 쓰고 있습니다. 핵심 이용 흐름은 다음과 같습니다.'],
    list:['프로젝트와 배포 환경을 등록합니다.','웹페이지, 상태 API, 공개 데이터 등 관측할 경로를 설정합니다.','경로별 관측 주기와 호출 한도를 정합니다.','자동 또는 수동 관측을 실행합니다.','관측 기록에서 상태 변화와 오류 원인을 확인합니다.','필요하면 API를 직접 실행하고 이전 응답 구조와 비교합니다.'],
    defs:[['모니터','프로젝트별 최근 관측 상태 확인'],['관측 대상','배포 환경, 호출 경로, 자동 관측 설정 관리'],['관측 기록','응답 시간, 오류, 상태와 구조 변화 확인'],['API 테스트','수동 요청 실행과 응답 분석'],['응답 비교','이전 실행과 현재 실행의 필드 · 타입 비교']]},
-  {l:'Decisions',h:'주요 설계 의사결정',defs:[['웹 접근과 API 응답의 독립 판정','관측 대상을 하나의 성공 기준으로 판단하지 않고 종류마다 성공 조건을 나눴습니다. 웹 접근은 HTML 페이지 접근 여부, 상태 API는 HTTP 응답과 JSON 안의 상태 값, 공개 데이터는 정적 JSON 파일의 접근과 구조, JSON API는 응답 상태와 데이터 구조를 확인합니다. 웹과 백엔드의 호스트가 달라도 한 프로젝트로 관리할 수 있도록 프로젝트와 주소를 별도 단위로 설계했습니다.'],['등록과 호출 권한의 분리','주소를 등록하는 것만으로 외부 요청이 나가지 않게 했습니다. 서버에서 허용한 환경 · 주소 · 유형 · 경로에만 GET 요청을 보내고, 인증 · 결제 · 외부 조회처럼 예상하지 못한 동작을 일으킬 수 있는 경로는 자동 관측에서 뺐습니다. EAAI 상태 API는 서버가 켜질 때 외부 조회가 일어날 수 있어 수동 관측으로 제한했습니다.'],['운영 관측과 API 테스트의 분리','운영 상태를 기록하는 자동 관측과 개발자가 직접 실행하는 API 테스트를 나눴습니다. 두 기능은 같은 호출 예산과 제한 정책을 공유하지만, API 테스트 결과가 운영 상태나 다음 관측 예정 시각을 바꾸지 않습니다.'],['최소한의 응답 정보 저장','응답 원문과 실제 데이터 값은 저장하지 않고, 허용한 필드의 경로와 타입을 중심으로 구조를 기록합니다. 저장하는 데이터를 줄이면서도 응답 구조가 바뀌었는지는 확인할 수 있습니다.'],['관측 데이터의 신뢰성','MAPI가 실행되지 않은 시간은 정상이나 장애로 추정하지 않고 미관측 구간으로 남깁니다. 실제로 수집한 데이터로만 상태를 판단하고, 관측하지 않은 시간을 가동률에 넣지 않습니다.']]},
-  {l:'Role',h:'담당 역할',p:['개인 프로젝트로 다음 일을 맡았습니다.'],
+  {l:'Role',h:'담당 역할 및 협업',p:['개인 프로젝트로 다음 일을 맡았습니다.'],
    list:['서비스 문제 정의와 제품 방향 전환','관측 대상과 환경 관리 체계 설계','웹 · API · 공개 데이터의 판정 기준 수립','자동 관측 주기와 호출 제한 정책 결정','주요 화면의 정보 구조와 사용자 흐름 설계','실제 프로젝트 연동과 관측 결과 확인'],
    p2:['코드 구현, 자동화 테스트, 기술 문서 작성에는 AI 코딩 도구를 활용했습니다. 서비스 요구사항과 설계 방향을 정하고, 개발 결과를 확인하며 개선하는 방식으로 진행했습니다.']},
+  {l:'Decisions',h:'주요 설계 의사결정',defs:[['웹 접근과 API 응답의 독립 판정','관측 대상을 하나의 성공 기준으로 판단하지 않고 종류마다 성공 조건을 나눴습니다. 웹 접근은 HTML 페이지 접근 여부, 상태 API는 HTTP 응답과 JSON 안의 상태 값, 공개 데이터는 정적 JSON 파일의 접근과 구조, JSON API는 응답 상태와 데이터 구조를 확인합니다. 웹과 백엔드의 호스트가 달라도 한 프로젝트로 관리할 수 있도록 프로젝트와 주소를 별도 단위로 설계했습니다.'],['등록과 호출 권한의 분리','주소를 등록하는 것만으로 외부 요청이 나가지 않게 했습니다. 서버에서 허용한 환경 · 주소 · 유형 · 경로에만 GET 요청을 보내고, 인증 · 결제 · 외부 조회처럼 예상하지 못한 동작을 일으킬 수 있는 경로는 자동 관측에서 뺐습니다. EAAI 상태 API는 서버가 켜질 때 외부 조회가 일어날 수 있어 수동 관측으로 제한했습니다.'],['운영 관측과 API 테스트의 분리','운영 상태를 기록하는 자동 관측과 개발자가 직접 실행하는 API 테스트를 나눴습니다. 두 기능은 같은 호출 예산과 제한 정책을 공유하지만, API 테스트 결과가 운영 상태나 다음 관측 예정 시각을 바꾸지 않습니다.'],['최소한의 응답 정보 저장','응답 원문과 실제 데이터 값은 저장하지 않고, 허용한 필드의 경로와 타입을 중심으로 구조를 기록합니다. 저장하는 데이터를 줄이면서도 응답 구조가 바뀌었는지는 확인할 수 있습니다.'],['관측 데이터의 신뢰성','MAPI가 실행되지 않은 시간은 정상이나 장애로 추정하지 않고 미관측 구간으로 남깁니다. 실제로 수집한 데이터로만 상태를 판단하고, 관측하지 않은 시간을 가동률에 넣지 않습니다.']]},
   {l:'Architecture',h:'시스템 설계 및 구현',p:['Java 21 · Spring Boot 백엔드, React · TypeScript 프런트엔드, PostgreSQL 17 데이터베이스로 구성했습니다. 프런트엔드의 Vite 빌드 결과를 Spring Boot JAR에 넣고, Docker Compose로 애플리케이션과 데이터베이스를 함께 실행합니다. 운영 관측은 JDBC, API 테스트 데이터는 JPA로 다룹니다.'],
    formula:'수동 관측 · 예약 실행\n  → 호출 권한 확인\n  → 호출 예산 · 임대 확보\n  → HTTP 요청\n  → 응답 판정 · 구조 분석\n  → 관측 기록 저장',
    p2:['외부 HTTP 요청 전에 예산 차감과 임대 확보를 끝내고 DB 잠금을 풀어, 네트워크 응답을 기다리는 동안 데이터베이스 잠금이 유지되지 않게 했습니다.'],
@@ -1494,7 +1510,7 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
   {l:'Shots',h:'주요 화면',note:'응답 비교 화면은 모의 응답으로 찍었고, 나머지 운영 화면은 실제 관측 데이터가 저장된 로컬 환경입니다. 데스크톱과 모바일, 라이트 · 다크 모드를 지원합니다.',
    gallery:{type:'wide2',items:[['img/mapi-targets.jpg','관측 대상 · 배포 주소와 관측 경로를 등록하고 경로별 자동 관측 주기를 설정합니다','MAPI 자신의 웹 루트와 상태 API를 따로 등록하고 30분 · 15분 주기로 자동 관측하는 화면'],['img/mapi-records.jpg','관측 기록 · 과거 관측 결과와 개별 실행의 응답 상태 · 오류 정보를 확인합니다','MAPI 경로의 실제 관측 기록 목록과 상태 API 관측의 상세 패널'],['img/mapi-test.jpg','API 테스트 · 등록한 API에 GET 요청을 보내고 상태 · 본문 · 구조를 확인합니다. 결과는 운영 관측과 분리됩니다','MAPI 자신의 상태 API에 GET을 보내고 200 응답 본문을 확인하는 화면'],['img/mapi-compare.jpg','응답 비교 (모의 응답) · 두 실행의 필드 경로와 타입 변화를 비교합니다','모의 응답의 두 실행을 비교해 필드가 사라지고 추가되고 타입이 바뀐 것을 보여 주는 화면']]},
    gallery2:{type:'phone',items:[['img/mapi-m-overview.jpg','모니터 · 모바일 다크 모드','모바일 다크 모드의 모니터 화면'],['img/mapi-m-record.jpg','관측 상세 · 모바일','모바일의 관측 상세 화면'],['img/mapi-m-test.jpg','API 테스트 · 모바일','모바일 다크 모드의 API 테스트 화면']]}},
-  {l:'Troubleshooting',h:'주요 트러블슈팅',trouble:[
+  {l:'Troubleshooting',h:'트러블슈팅',trouble:[
    {t:'수동 관측과 예약 실행 간 중복 호출',prob:'수동 관측, 예약 실행, API 테스트가 같은 경로를 동시에 부르면 중복 요청이 나가거나 호출 예산을 넘을 수 있었습니다.',cause:'실행 경로마다 호출 가능 여부를 따로 확인하면 동시에 들어온 요청이 모두 통과합니다. 반대로 외부 응답을 받을 때까지 DB 잠금을 쥐고 있으면 데이터베이스 자원을 오래 점유합니다.',fix:'모든 실행 경로가 공통 관측 실행 로직과 PostgreSQL 기반 임대 · 호출 예산을 쓰도록 합쳤습니다. 예산 차감과 임대 확보를 한 트랜잭션으로 처리한 뒤 잠금을 풀고 외부 요청을 보내도록 바꿨습니다.',verify:'모의 서버로 수동 · 자동 관측의 경쟁, 서로 다른 API 정의의 동시 요청, 503 재시도에 따른 예산 차감을 검증했습니다. 관측 대상을 조정하기 전의 실제 운영 기록에서도 예약 실행 10건이 각각 한 번만 전송됐습니다.'},
    {t:'HTTP 200 이후 끝나지 않는 응답',prob:'HTTP 헤더는 받았지만 응답 본문이 끝나지 않으면 요청 처리가 예상보다 길어졌습니다.',cause:'연결 · 읽기 시간 제한만으로는 데이터를 조금씩 계속 보내는 응답의 전체 실행 시간을 제어할 수 없었습니다.',fix:'헤더 수신 시각과 전체 실행 시간을 나눠 기록하고, 요청 전체를 취소하는 타이머를 넣었습니다. 시도당 기본 제한 시간은 3초, 본문 최대 수신 크기는 64 KiB입니다. 제한을 넘으면 부분 수신으로 기록하고 불완전한 데이터는 구조 분석을 하지 않습니다.',verify:'모의 서버에서 지연 전송과 끝나지 않는 응답을 재현해 검증했습니다. 실제 웹페이지 관측에서도 HTTP 상태와 본문의 완전 수신 여부를 따로 기록합니다.'},
    {t:'API 요청의 타입 검증 문제',prob:'문자열이어야 하는 API 이름에 숫자를 보내도 등록이 성공했습니다.',cause:'JSON 역직렬화 과정에서 숫자가 문자열로 자동 변환된 뒤에 입력 검증이 이루어졌습니다.',fix:'문자열 요청 필드에 숫자 · 불리언 값이 오면 명시적으로 거부하고, JSON 안의 중복 키도 허용하지 않게 했습니다. 잘못된 요청 본문이 오류 메시지로 노출되지 않게 처리했습니다.'}
@@ -1508,11 +1524,11 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
   {l:'Retrospective',h:'회고',p:['MAPI를 만들며 API 요청을 성공시키는 것과 서비스 상태를 신뢰할 수 있게 관측하는 것은 서로 다른 문제라는 점을 확인했습니다.','웹 접근, 응답 상태, 업무 오류, 데이터 구조를 각각의 기준으로 설계하고, 자동 관측에서 생길 수 있는 동시성 문제와 호출 제한을 고려해 운영 정책을 구체화했습니다.','학습용 도구를 실제 개인 프로젝트 운영에 쓰는 과정에서, 기능 구현뿐 아니라 데이터의 신뢰성, 외부 서비스에 미치는 영향, 장애 대응과 운영 기록 관리까지 고려하는 경험을 쌓았습니다.']}
  ]},
 tripick:{cat:'team',color:'c-butter',kind:'Location · Travel',year:'2026',scope:'Team',title:'TRIPICK',sub:'GPS 기반 여행 코스 검증 플랫폼',
- desc:'실제 이동 기록으로 검증한 전주 여행 코스를 추천하는 참여형 관광 플랫폼',
- tags:['React Native','Expo','TourAPI'],impl:'GPS 체크인 · 신뢰도 점수 · 백엔드 프록시',
+ desc:'사용자의 GPS 이동 기록을 활용하여 여행 코스를 검증하고 추천하는 참여형 관광 플랫폼.',
+ tags:['React Native','Expo','TourAPI'],impl:'서비스 구조 기획 · TRIPICK Score 설계 · 백엔드 프록시 · Android 앱 출시',crole:'기획 · 설계 · 개발 · 출시 전반 (GPS 위치 기능 제외)',
  cover:{type:'phones',imgs:[['img/tripick-phone.jpg','TRIPICK 홈 화면'],['img/tripick-trace-phone.jpg','TRIPICK 코스 수행 화면']]},
  lede:'사용자가 만든 코스를 다른 사용자가 직접 걸으며 GPS로 검증하고, 그 기록을 랭킹에 반영하는 참여형 관광 플랫폼입니다.',
- meta:[['역할','기획 · 설계 · 개발 · 출시 전반 (GPS 위치 기능 제외)'],['구분','2026 관광데이터 활용 공모전 · Team Retour'],['배포','웹 · 공개 베타 API · Android 앱 출시'],['데이터','TourAPI 4.0 실데이터 · 서버 미연결 시 내장 데이터'],['기술','React Native, Expo 54, React 18, NestJS, Prisma, PostgreSQL, TourAPI 4.0']],
+ meta:[['역할','기획 · 설계 · 개발 · 출시 전반 (GPS 위치 기능 제외)'],['유형','팀 프로젝트 · 2026 관광데이터 활용 공모전 · Team Retour'],['운영·배포 상태','웹 · 공개 베타 API · Android 앱 출시'],['데이터','TourAPI 4.0 실데이터 · 서버 미연결 시 내장 데이터'],['기술','React Native, Expo 54, React 18, NestJS, Prisma, PostgreSQL, TourAPI 4.0']],
  links:[['Android 앱 (원스토어)','https://onesto.re/0001008195'],['API 문서','https://tripick-api.onrender.com/api-docs'],['GitHub','https://github.com/zohijin-k/tripick']],
  summary:[
   ['서비스 구조 기획','추천 → 수행 → 검증 → 재추천이 순환하는 구조와 전체 사용자 흐름을 기획했습니다.'],
@@ -1523,7 +1539,7 @@ tripick:{cat:'team',color:'c-butter',kind:'Location · Travel',year:'2026',scope
   {l:'Problem',h:'문제 정의',p:['기존 여행 추천은 별점과 리뷰에 의존해, 코스를 실제로 완주할 수 있는지는 확인할 수 없습니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['추천에서 멈추지 않도록, 사용자가 만든 코스를 다른 사용자가 실제로 걷고 그 수행 기록이 다시 랭킹에 반영되는 순환 구조를 만들었습니다. 점수에는 의견이 아닌 수행 데이터만 썼습니다.'],
    defs:[['완주하지 않은 평가는 덜 반영','완주율 70% 미만 리뷰는 가중치를 1/3로 낮추고, 수행자가 5명 이상인 코스부터 랭킹에 반영합니다.'],['신생 코스의 불이익 줄이기','수행자 수는 로그 척도로 반영해, 수행자가 적은 새 코스가 지나치게 밀리지 않게 했습니다.'],['관광 수요 분산','한옥마을 중심 600m 밖 코스에 가중치를 더해, 객리단길 · 서학동 · 남부시장 같은 숨은 코스가 드러나게 했습니다.'],['전주 밖에서도 체험','체험 모드로 GPS 없이 체크인부터 랭킹 반영까지 해 볼 수 있게 하고, 체험 기록은 실제 GPS 기록과 따로 저장해 랭킹 신뢰도를 지켰습니다.'],['조건만 고르면 코스 생성','여행 스타일 · 시간 · 이동 수단만 고르면 TourAPI 관광지로 코스를 자동으로 만듭니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['GPS 위치 기능(체크인 판정 · 위치 조작 탐지)을 제외한 기획, 설계, 개발, 출시를 맡았습니다. GPS 위치 기능은 팀원이 맡았습니다.'],list:['추천 → 수행 → 검증 → 재추천으로 이어지는 서비스 구조와 전체 사용자 흐름 기획','앱 · 웹 전체 화면 UI 설계','앱(React Native) · 웹(React) · 백엔드(NestJS) 구조 설계와 개발, TourAPI 백엔드 프록시','TRIPICK Score 산정 로직','안정성 개선과 Android 앱 스토어 등록 · 출시']},
+  {l:'Role',h:'담당 역할 및 협업',p:['GPS 위치 기능(체크인 판정 · 위치 조작 탐지)을 제외한 기획, 설계, 개발, 출시를 맡았습니다. GPS 위치 기능은 팀원이 맡았습니다.'],list:['추천 → 수행 → 검증 → 재추천으로 이어지는 서비스 구조와 전체 사용자 흐름 기획','앱 · 웹 전체 화면 UI 설계','앱(React Native) · 웹(React) · 백엔드(NestJS) 구조 설계와 개발, TourAPI 백엔드 프록시','TRIPICK Score 산정 로직','안정성 개선과 Android 앱 스토어 등록 · 출시']},
   {l:'Engineering',h:'시스템 설계 및 구현',p:['앱(React Native · Expo), 웹(React · Vite), 백엔드(NestJS · Prisma · PostgreSQL)로 나누고, TourAPI는 백엔드에서만 호출합니다.'],
    formula:'Score = 0.5 × 완주율\n      + 0.3 × (만족도/5 × 100)\n      + 0.2 × (log₁₀(수행자+1) / log₁₀(100) × 100)\n      × 1.2   (한옥마을 핵심권 외 코스)',
    list:['지점 50m 이내 진입 시 자동 체크인, 이동 속도 기반 위치 조작 탐지(팀원 담당)','서버 미연결 시 앱 · 웹이 내장 데이터로 자동 전환','TourAPI 키가 없어도 서버는 기동하고, 관광지 API만 503으로 응답 · 상태 확인 API는 정상 동작','API 문서를 Swagger로 공개']},
@@ -1551,11 +1567,11 @@ jon:{cat:'team',color:'c-mint',kind:'Public Data · Career',year:'2026',scope:'T
   {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/jon.jpg','메인'],['img/jon-blockers.jpg','차단 요인 분석'],['img/jon-position.jpg','나의 위치'],['img/jon-strengths.jpg','보유 역량']]}}
  ]},
 syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope:'Personal',title:'SYNE',sub:'See Your Sound',
- desc:'운전하는 동안 차량 신호로 실시간 작곡하고, 도착하면 그 길을 앨범으로 남기는 차량용 앱',
- tags:['Kotlin','Jetpack Compose','AAOS'],impl:'실시간 오디오 합성 · 차량 신호 연동 · 코스 앨범',
+ desc:'주행 중 차량 신호를 음악으로 변환하고 이동 경험을 앨범으로 기록하는 차량용 앱.',
+ tags:['Kotlin','Jetpack Compose','AAOS'],impl:'실시간 오디오 합성 · 차량 신호 연동 · 코스 앨범',crole:'1인 기획 · 디자인 · 개발',
  cover:{type:'screen',img:'img/syne-home.jpg',alt:'SYNE 홈 화면'},
  lede:'속도·조향·브레이크·방향지시등·내비 정보가 악기 편성과 멜로디가 되고, 같은 길을 다시 달리면 같은 앨범의 다음 Vol.로 쌓입니다.',
- meta:[['역할','1인 기획 · 디자인 · 개발'],['플랫폼','Pleos Connect (Android Automotive OS)'],['데이터','Pleos Connect SDK 차량 신호'],['검증','에뮬레이터 데모 주행 · 단위 테스트 · 오프라인 렌더 테스트 · 20회 연속 주행 안정성 측정'],['기술','Kotlin, Jetpack Compose, Coroutines/Flow, Pleos Connect SDK, CarPropertyManager, AudioTrack, MediaCodec, Room']],
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 차량용 앱 · Pleos Connect (Android Automotive OS)'],['운영·배포 상태','Pleos Connect 에뮬레이터에서만 실행 확인 (실제 차량 미확인)'],['핵심 성과 및 검증','에뮬레이터 데모 주행 · 단위 테스트 · 오프라인 렌더 테스트 · 20회 연속 주행 안정성 측정'],['데이터','Pleos Connect SDK 차량 신호'],['기술','Kotlin, Jetpack Compose, Coroutines/Flow, Pleos Connect SDK, CarPropertyManager, AudioTrack, MediaCodec, Room']],
  links:[['GitHub','https://github.com/zohijin-k/SYNE']],
  summary:[
   ['실시간 작곡 엔진','차량 신호를 1024프레임 블록마다 읽어 편성 · 멜로디 · 합성까지 한 번에 처리하는 엔진을 만들었습니다.'],
@@ -1566,7 +1582,7 @@ syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope
   {l:'Concept',h:'아이디어',p:['운전 자체를 작곡 입력으로 삼아, 주행마다 다른 곡과 앨범 아트를 만듭니다. 차량은 음악을 만드는 곳, 휴대폰은 완성된 앨범을 다시 듣는 곳으로 역할을 나눴습니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['기능 명세를 우선순위로 나눠, 제출 전에 반드시 필요한 것(신호 계층, 주행 상태, 사운드 엔진, 곡 구조, 기록, 코스 앨범, 기본 커버, 정차 · 주행 화면)과 그 뒤에 할 것(AI 완성곡, 장르 추가, 회전 안내 기반 곡 전환)을 먼저 정했습니다.'],
    defs:[['과속은 보상하지 않기','속도는 템포가 아니라 편성에만 반영하고, 편성은 실제 속도가 아니라 제한속도 기준으로 계산합니다. 과속하면 곡이 낡은 테이프처럼 먹먹해져, 더 빨리 달려도 음악이 풍성해지지 않습니다.'],['주행 중에는 보지 않아도 되는 화면','주행 중에는 숫자 · 버튼 · 애니메이션 없는 정지 그래픽만 보여 주고, 부드러움 같은 결과는 소리로만 전한 뒤 도착 화면에서 공개합니다.'],['시스템 화면을 피하는 배치','에뮬레이터에서 방향지시등을 켜면 사각지대 카메라 팝업이 앱 왼쪽 위(폭 약 45% × 높이 약 35%)에 뜨는 것을 확인하고, 그 영역에는 핵심 정보를 두지 않았습니다. 내비 음성 안내 중에는 음악을 낮춥니다.'],['위치는 앱 밖으로 내보내지 않기','좌표는 앱 내부 DB에서만 쓰고, 화면 · 로그 · 휴대폰 컴패니언 앱에는 코스 이름만 내보냅니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['기획, 디자인, 오디오 엔진, 화면, 테스트까지 혼자 맡았고, 구현에 AI 코딩 도구(Claude Code)를 활용했습니다. 차량 신호의 부호와 단위처럼 문서만으로 알 수 없는 것은 에뮬레이터 실측으로 확인해 반영했습니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['기획, 디자인, 오디오 엔진, 화면, 테스트까지 혼자 맡았고, 구현에 AI 코딩 도구(Claude Code)를 활용했습니다. 차량 신호의 부호와 단위처럼 문서만으로 알 수 없는 것은 에뮬레이터 실측으로 확인해 반영했습니다.']},
   {l:'Engine',h:'시스템 설계 및 구현',p:['오디오 스레드가 1024프레임 블록마다 차량 신호의 최신값을 읽어 분석부터 합성, 기록까지 한 번에 처리합니다. 별도 폴링이 없어 CPU 사용량이 일정합니다.'],
    formula:'Vehicle Signals → DriveState → SongPlanner\n  → Arranger → Renderer → SoundEngine → TripRecorder',
    list:['속도 구간에 따라 편성과 멜로디 음색이 바뀌고, 조향각은 A 마이너 펜타토닉으로 양자화한 멜로디와 패닝이 됨','급제동은 테이프 스톱으로 끊고 다음 마디 첫 박에서 다시 진입, 정차하면 드럼과 베이스가 빠짐','내비 남은 시간에 맞춰 도착 시점까지 곡 구조를 배분','드럼을 포함한 모든 소리를 웨이브테이블·polyBLEP 오실레이터와 SVF 필터로 직접 합성','실차 신호를 쓸 수 없으면 데모 주행(Replay)으로 자동 전환']},
@@ -1582,11 +1598,11 @@ syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope
   {l:'Limits',h:'한계 및 후속 과제',list:['실제 차량이 아닌 Pleos Connect 에뮬레이터에서만 확인했습니다.','AI 이미지 생성 서버와 휴대폰 실시간 동기화는 아직 연결하지 않았습니다. 커버는 기기 안에서 그리고, 휴대폰에는 번들 파일로 옮깁니다.','후속 과제로 멜로디 기록을 바탕으로 한 장르별 완성곡, 장르 추가, 내비 회전 안내 기반 곡 전환을 정해 두었습니다.']}
  ]},
 aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Personal',title:'Aquadex',sub:'Pixel Aquarium Catalog',
- desc:'표본 사진을 움직이는 도트 개체로 바꾸고, 관찰 기록을 수조와 도감에서 찾아볼 수 있는 웹서비스',
- tags:['JavaScript','ONNX Runtime Web','Supabase'],impl:'브라우저 배경 분리 · 도트 변환 · 서식 환경별 수조 · 표본 검색 · 읽기 전용 공유 · 실제 크기 비율 유지 · 개체 옮기기 · 먹이 주기',
+ desc:'수생생물 표본 사진을 움직이는 도트 개체로 변환하고 수조와 도감에서 관찰 기록을 관리하는 웹서비스.',
+ tags:['JavaScript','ONNX Runtime Web','Supabase'],impl:'브라우저 배경 분리 · 도트 변환 · 서식 환경별 수조 · 표본 검색 · 읽기 전용 공유 · 실제 크기 비율 유지 · 개체 옮기기 · 먹이 주기',crole:'1인 기획 · 디자인 · 개발',
  cover:{type:'browser',url:'aquadex · 예시 수조',img:'img/aquadex-crop.jpg',hero:'img/aquadex-hero.gif',full:'img/aquadex-motion.gif',alt:'예시 수조에서 움직이는 일러스트 게와 새우'},
  lede:'표본 사진을 브라우저에서 도트 개체로 바꾸고, 사진 · 국명 · 학명 · 동정 포인트를 표본 카드에 모읍니다. 개체는 담수 · 기수 · 해수 수조에서 움직이고, 도감에서 이름이나 학명으로 다시 찾을 수 있습니다.',
- meta:[['역할','1인 기획 · 디자인 · 개발'],['운영','표본을 직접 채집하는 실제 사용자가 운영 중 (담수 표본 등록) · 관람자는 공유 링크로 읽기 전용 관람'],['검증','API · 브라우저 · 배경 분리 · 저장 실패 복구 테스트, 로컬 Supabase 권한 점검, 배경 분리 처리 시간 측정'],['기술','HTML, CSS, JavaScript, Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel']],
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 웹서비스'],['운영·배포 상태','표본을 직접 채집하는 실제 사용자가 운영 중 (담수 표본 등록) · 관람자는 공유 링크로 읽기 전용 관람'],['핵심 성과 및 검증','API · 브라우저 · 배경 분리 · 저장 실패 복구 테스트, 로컬 Supabase 권한 점검, 배경 분리 처리 시간 측정'],['기술','HTML, CSS, JavaScript, Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel']],
  links:[['Aquadex','https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06'],['Aquadex (sample)','https://aquadex-three.vercel.app/?preview=aquarium'],['GitHub','https://github.com/zohijin-k/Aquadex']],
  summary:[
   ['실제 사용 요구에서 출발한 기획','표본을 직접 채집하는 사용자의 기록 관리 요구를 바탕으로, 사진 · 이름 · 동정 포인트를 한 카드에 모으는 구조를 정했습니다.'],
@@ -1598,7 +1614,7 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
    srcNote:{t:'예시 표본 이미지는 국립해양생물자원관(MBRIS, 공공누리 제1유형), Wikimedia Commons(CC BY-SA 2.5, CC0), MNHN(CC BY 4.0), Wu 외 2019(CC BY)의 공개 사진을 변환한 것입니다. 자세한 출처는 저장소 README를 참고하세요.',link:'저장소 README',url:'https://github.com/zohijin-k/Aquadex#%EC%98%88%EC%8B%9C-%ED%91%9C%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80'}},
   {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['사진, 국명 · 학명, 동정 포인트를 하나의 표본 카드에 모으고, 기록한 개체는 담수 · 기수 · 해수 수조에 배치해 도감에서 이름이나 학명으로 다시 찾게 했습니다.'],
    defs:[['편집과 관람을 나누기','편집자는 허용된 계정으로 로그인해 기록을 관리하고, 관람자는 공유 링크로 수조와 도감을 열어 공개된 이름과 사진만 봅니다. 링크를 끄면 도감과 사진 접근이 함께 막힙니다.'],['사진은 서버로 보내지 않기','배경 분리와 도트 변환은 모두 사용자 브라우저에서 합니다. 변환 때문에 원본 사진을 서버로 보낼 필요가 없게 했습니다.'],['운영 자료와 시연 자료 구분','실제 운영 수조에는 사용자가 직접 채집한 담수 표본만 두고, 기수 · 해수 기능은 공개 사진으로 만든 별도의 예시 수조에서 보여 줍니다.'],['형태는 사용자가 고르기','도트(96 · 128 · 160 px), 윤곽만 도트로 바꾼 사진, 일러스트, 배경만 지운 사진 중에서 고르고, 방향과 크기를 미리 본 뒤 저장합니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['기획, 디자인, 화면, 서버, 테스트까지 혼자 맡았고, 기획과 구현에 AI 코딩 도구를 활용했습니다. 무엇을 만들지, 편집자와 관람자가 각각 무엇을 볼 수 있는지, 어디까지 공개할지를 정했습니다. 결과물은 실제 표본 사진으로 확인하며 고쳤습니다. 검은 배경 누끼, 가는 새우 일러스트처럼 사진에서 드러난 문제는 판단 기준을 바꿔 고치고, 테스트와 수정 전후 비교로 다시 확인했습니다. 예시 수조의 12종은 공개 사진을 앱으로 변환해 만들고, 사진마다 출처와 라이선스를 README에 정리했습니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['기획, 디자인, 화면, 서버, 테스트까지 혼자 맡았고, 기획과 구현에 AI 코딩 도구를 활용했습니다. 무엇을 만들지, 편집자와 관람자가 각각 무엇을 볼 수 있는지, 어디까지 공개할지를 정했습니다. 결과물은 실제 표본 사진으로 확인하며 고쳤습니다. 검은 배경 누끼, 가는 새우 일러스트처럼 사진에서 드러난 문제는 판단 기준을 바꿔 고치고, 테스트와 수정 전후 비교로 다시 확인했습니다. 예시 수조의 12종은 공개 사진을 앱으로 변환해 만들고, 사진마다 출처와 라이선스를 README에 정리했습니다.']},
   {l:'Flow',h:'시스템 설계 및 구현',p:['브라우저에서 사진 배경을 분리하고, 수조에 넣을 이미지의 형태를 고른 뒤 사진과 기록을 저장합니다. 수조에서는 개체가 서로 덜 겹치는 쪽으로 움직이고, 겹치면 쉬는 중에도 천천히 떨어집니다. 꾹 누르거나 끌어서 옮길 수 있고(저장되지 않음), 수조는 페이지 가득 보기나 전체화면으로 크게 볼 수 있습니다. 먹이 주기 버튼을 누르면 사료 다섯 알이 흩뿌려지고, 새우와 게가 한 알씩 공평하게 나눠 먹습니다. 새우가 다 먹어 버리지 않도록 게의 몫은 바닥까지 남겨 둡니다.'],
    list:['브라우저 안에서 도는 배경 제거 · ONNX Runtime(WASM)으로 IS-Net 분할 모델을 Web Worker에서 실행하고, 눈금자 같은 다른 물체는 빼고 표본만 남깁니다. 모델(47 MB)을 불러오지 못하면 바탕이 고른 사진에 한해 바탕색으로 분리합니다. 교차 출처 격리를 지원하는 브라우저에서는 모델을 최대 4개 스레드로 실행합니다.','공유와 권한 · 데이터베이스 테이블은 브라우저 쪽 권한을 모두 막아 Node.js API를 거쳐서만 읽고 쓰고, 사진은 비공개 Supabase Storage에 둡니다.','행과 사진의 일관성 · 표본 행과 사진 파일은 한 트랜잭션으로 묶을 수 없어서, 저장이 중간에 실패하면 서버가 행을 다시 읽어 어느 쪽에도 참조되지 않는 파일을 지웁니다. 수정 · 삭제는 revision을 비교해 오래된 변경을 거절합니다.'],
    gallery:{type:'wide2',items:[['img/aquadex-convert.jpg','원본 표본 사진에서 배경을 지우고, 도트 해상도 메뉴에서 형태를 고릅니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'],['img/aquadex-registration.jpg','변환한 도트를 확인하고 국명 · 학명 · 동정 포인트를 적어 수조에 넣습니다 · 무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)']]}},
@@ -1614,11 +1630,11 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
   {l:'Limits',h:'한계 및 후속 과제',list:['운영 환경의 성능은 따로 측정하지 않았습니다.','운영 수조에는 담수 표본만 있고, 기수 · 해수는 예시 데이터로만 보여 줍니다.','Vercel 미리보기 환경에서 보고된 배경 제거 실패의 원인은 확인하지 못했습니다(운영판에서는 정상 동작).','Safari 실기기에서는 확인하지 않았습니다.']}
  ]},
 simbly:{cat:'personal',color:'c-sage',kind:'Web App',year:'2026',scope:'Personal',title:'Simbly',sub:'노트북 사양 체험',
- desc:'노트북 사양의 차이를 같은 작업에서 조건만 바꿔 직접 겪어 보고, 나에게 충분한 기준을 남기는 체험형 웹앱',
- tags:['JavaScript','Canvas 2D','Playwright'],impl:'CPU 이산 사건 시뮬레이션 · GPU 프레임 · 입력 지연 체험 · 화면 주사율 측정 · 숫자별 근거 표시 · 사전 등록 실측 연구 · 기록 보호',
+ desc:'노트북 사양에 따른 성능 차이를 직접 체험하고 자신에게 필요한 사양 기준을 기록하는 서비스.',
+ tags:['JavaScript','Canvas 2D','Playwright'],impl:'CPU 이산 사건 시뮬레이션 · GPU 프레임 · 입력 지연 체험 · 화면 주사율 측정 · 숫자별 근거 표시 · 사전 등록 실측 연구 · 기록 보호',crole:'1인 기획 · 디자인 · 개발',
  cover:{type:'browser',url:'simbly · CPU 단계로 찾기',img:'img/simbly-cpu-crop.jpg',hero:'img/simbly-cpu-hero.gif',full:'img/simbly-cpu-motion.gif',alt:'같은 사진 32장을 1단계 조건으로 내보낸 뒤 그만큼 기다려도 괜찮은지 답하는 CPU 단계 체험'},
  lede:'사양표의 16GB, 60fps 같은 숫자로는 그 차이가 내 작업에서 어떻게 느껴지는지 알기 어렵습니다. Simbly는 같은 작업을 조건만 바꿔 실행하고, 직접 겪어 본 뒤 나에게 충분한 기준을 고르면 그 기준을 기록으로 남깁니다.',
- meta:[['역할','1인 기획 · 디자인 · 개발'],['검증','계산 엔진 테스트, Chromium · Firefox · WebKit 화면 테스트, 타입 검사(엔진 strict), 성능 측정'],['기술','HTML, CSS, JavaScript(ES Modules), Canvas 2D, Node.js, Playwright, TypeScript(checkJs), Vercel']],
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 체험형 웹앱'],['운영·배포 상태','웹 공개 배포 (Vercel)'],['핵심 성과 및 검증','계산 엔진 테스트, Chromium · Firefox · WebKit 화면 테스트, 타입 검사(엔진 strict), 성능 측정'],['기술','HTML, CSS, JavaScript(ES Modules), Canvas 2D, Node.js, Playwright, TypeScript(checkJs), Vercel']],
  links:[['Simbly','https://simbly-six.vercel.app'],['GitHub','https://github.com/zohijin-k/Simbly']],
  summary:[
   ['단계로 찾는 체험','빠른 조건부터 한 단계씩 겪어 보고 괜찮은지 답하게 해, 숫자보다 체감으로 내 기준을 찾도록 했습니다.'],
@@ -1629,7 +1645,7 @@ simbly:{cat:'personal',color:'c-sage',kind:'Web App',year:'2026',scope:'Personal
   {l:'Problem',h:'문제 정의',p:['노트북을 고를 때 사양표의 숫자만으로는 그 차이가 내 작업에서 어떻게 느껴지는지 알기 어렵습니다. 처리 속도가 1.5배라는 말이 사진을 내보낼 때 몇 초 차이인지, 초당 30장과 60장이 화면을 끌 때 어떻게 다른지는 직접 겪어 봐야 압니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['메모리 · CPU · GPU · 저장 공간마다 같은 작업을 조건만 바꿔 보여 줍니다. 설치나 로그인 없이 브라우저에서 바로 실행되고, 고른 기준은 작업과 기준 화면에 모여 언제든 같은 조건으로 다시 열 수 있습니다.'],
    defs:[['숫자보다 체감 먼저','CPU와 GPU는 좋은 조건부터 한 단계씩 겪어 보고 ‘괜찮음 · 불편함’으로 답합니다. 답하기 전에는 그 단계의 숫자를 보여 주지 않고, 마지막으로 ‘괜찮음’이라고 답한 단계를 기준으로 저장합니다.'],['비교와 기준 찾기를 나누기','조건을 나란히 놓는 직접 비교는 수치만 비교하고 기준을 저장하지 않습니다. 체험으로 찾은 기준과 숫자만 본 비교가 섞이지 않게 하려는 것입니다.'],['사양표로 돌아가는 안내','작업과 기준 화면은 기준을 문장으로 보여 주고, 카드마다 사양표에서 찾아볼 곳을 한 줄로 안내합니다.'],['근거 없는 기능은 빼기','처음에는 체험 결과를 MacBook 구성 비교와 모델 · 예산 비교로 이어 갔습니다. 그러나 가상 조건의 체험 결과를 실제 칩 성능으로 옮길 근거가 없어 두 화면을 서비스에서 뺐습니다. 예전 주소는 메모리 체험으로 연결하고, 예전에 저장된 구성 기록은 그대로 읽히게 했습니다.'],['조건은 가상 예시로','연구용 실측은 기준 기기 한 대에서만 했습니다. 그래서 네 체험의 조건은 실측값이 아니라 가상 예시로 두었습니다. 처음 만든 PC 구성 플랫폼 구현과 단계별 기록은 보관 브랜치에 남기고, 서비스는 네 체험과 기준 기록으로 좁혔습니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['기획, 디자인, 계산 엔진, 화면, 테스트까지 혼자 맡았고, 기획과 구현에 AI 코딩 도구를 활용했습니다. 무엇을 체험으로 보여 줄지, 화면의 숫자에 어떤 근거를 붙일지, 근거가 없는 기능을 남길지 뺄지를 정했습니다. 화면을 바꿀 때는 전후 화면 비교와 테스트로 확인했습니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['기획, 디자인, 계산 엔진, 화면, 테스트까지 혼자 맡았고, 기획과 구현에 AI 코딩 도구를 활용했습니다. 무엇을 체험으로 보여 줄지, 화면의 숫자에 어떤 근거를 붙일지, 근거가 없는 기능을 남길지 뺄지를 정했습니다. 화면을 바꿀 때는 전후 화면 비교와 테스트로 확인했습니다.']},
   {l:'CPU',h:'시스템 설계 및 구현 · CPU',p:['같은 사진 32장 보정 작업을 빠른 조건부터 한 단계씩 내보내고, 끝날 때마다 그만큼 기다려도 괜찮은지 답합니다. 직접 비교에서는 기준 속도, 1.5배, 2배를 나란히 내보내고 코어별 처리 시간을 봅니다.'],
    defsH:'계산 방식',defs:[['조건','가상 4코어(코어당 1.0 CU/s)의 처리량만 1.0 · 1.5 · 2.0배로 바꿉니다. 코어 수를 늘려 배속을 만들지 않아, 비교하는 조건이 하나로 유지됩니다.'],['작업량','작업은 32조각이고, 보정 수준(기본 · 보통 · 정밀)에 따라 조각당 0.4 · 0.75 · 1.25 CU입니다. 보통 수준이면 기준 속도 6.00초, 1.5배 4.00초, 2배 3.00초입니다.'],['시뮬레이션','이산 사건 시뮬레이션이 조각을 비어 있는 코어에 배정하고, 그 실행 기록에 맞춰 사진이 완성되는 순간을 그립니다. 작동 원리를 켜면 코어별로 조각이 처리된 시간이 타임라인으로 보입니다.']],
    gallery:{type:'wide',items:[['img/simbly-cpu-cores.jpg','CPU 직접 비교 · 작동 원리를 켜면 코어 네 개가 조각을 처리한 시간을 속도별로 보여 줍니다','세 처리 속도에서 코어 1부터 4까지 조각을 처리한 시간이 막대로 표시된 CPU 직접 비교 화면']]}},
@@ -1667,11 +1683,11 @@ gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',sco
  ]},
 chaeum:{cat:'team',color:'c-mint',kind:'Urban Data · AI',year:'2026',scope:'Team',title:'채움',sub:'원도심 공실 상가 진단 · 매칭 플랫폼',
  award:'오픈소스 SW 아이디어 해커톤 캠프 최우수상',
- desc:'원도심 공실 상가를 진단해 적합 업종을 추천하고 창업자와 매물을 연결하는 플랫폼',
- tags:['Next.js','FastAPI','LangGraph'],impl:'건물 진단 · 업종 적합도 · 유동인구 지도',
+ desc:'원도심 공실 상가의 업종 적합도를 분석하고 예비 창업자와 매물을 연결하는 해커톤 프로젝트.',
+ tags:['Next.js','FastAPI','LangGraph'],impl:'전체 파이프라인 · 6개 화면 UI · 멀티 에이전트 설계',crole:'기획 · 초기 개발 · 전체 파이프라인 · UI · 멀티 에이전트 설계 · 발표',
  cover:{type:'browser',url:'채움 · 매물 매칭 결과',img:'img/chaeum.jpg',alt:'채움 매물 상세 화면: 지도와 종합 매칭 점수 73점'},
  lede:'전북 원도심 공실 상가의 업종 적합도를 분석하고, 예비 창업자와 매물을 조건 기반으로 매칭하며, 주변 유동인구를 지도로 제공하는 해커톤 MVP입니다.',
- meta:[['역할','기획, 초기 개발, 전체 파이프라인 개발, 서비스 전체 UI 설계 · 구현, 멀티 에이전트 설계, 발표'],['구분','2026 오픈소스 SW 아이디어 해커톤 캠프 · 팀 프로젝트'],['수상','최우수상 (전북대학교 AI대학장상)'],['데이터','예시 데이터 · 공공데이터포털 상가정보와 건축물대장으로 공실 추정 (서비스 키가 있을 때)'],['기술','Next.js, TypeScript, Tailwind CSS, FastAPI, LangGraph, SK open API']],
+ meta:[['역할','기획, 초기 개발, 전체 파이프라인 개발, 서비스 전체 UI 설계 · 구현, 멀티 에이전트 설계, 발표'],['유형','팀 프로젝트 · 2026 오픈소스 SW 아이디어 해커톤 캠프'],['핵심 성과 및 검증','2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)'],['데이터','예시 데이터 · 공공데이터포털 상가정보와 건축물대장으로 공실 추정 (서비스 키가 있을 때)'],['기술','Next.js, TypeScript, Tailwind CSS, FastAPI, LangGraph, SK open API']],
  links:[['GitHub','https://github.com/zohijin-k/CHAEUM']],
  summary:[
   ['기획과 전체 파이프라인','서비스를 기획하고 초기 개발과 전체 파이프라인 개발을 맡았으며, 해커톤 발표를 했습니다.'],
@@ -1682,7 +1698,7 @@ chaeum:{cat:'team',color:'c-mint',kind:'Urban Data · AI',year:'2026',scope:'Tea
   {l:'Problem',h:'문제 정의',p:['건물주, 창업자, 지자체가 서로 다른 정보로 판단해 원도심 공실이 장기화됩니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'화면 구조',p:['같은 공실을 두고 사람마다 알고 싶은 것이 달라서, 첫 화면에서 역할을 고르면 그 역할에 필요한 화면으로 바로 들어가게 했습니다.'],
    defs:[['역할별 진입','건물주는 매물 입력, 예비 창업자와 팝업 브랜드는 매칭 조건 입력, 지자체 담당자는 입력 없이 공실 현황 대시보드로 들어갑니다.'],['한 페이지 분석','진단, 업종 순위, 리스크, 인허가, 전략, 유동인구, 리포트를 한 페이지의 일곱 섹션으로 이어 보여 주고, 상단 메뉴로 섹션을 오가도 다시 불러오지 않게 했습니다.'],['같은 흐름 재사용','팝업 브랜드는 예비 창업자와 같은 화면과 매칭 계산을 쓰고, 역할 차이는 문구와 선택 입력으로만 둡니다.'],['지도 중심 매칭 결과','상위 3개 매물을 지도에 표시하고, 마커나 카드를 누르면 예산 · 상권 적합도 · 건물 컨디션 점수와 추천 이유를 함께 보여 줍니다.'],['추정값 표시','공실 여부와 유동인구처럼 추정한 값은 화면에 ‘추정’으로 표시해 실데이터와 구분합니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['서비스를 기획하고 초기 개발을 맡았습니다. 전체 파이프라인을 개발하고, 서비스 전체 6개 화면의 UI를 설계 · 구현했으며, LangGraph 기반 멀티 에이전트 구조를 설계했습니다. 해커톤 발표도 맡았습니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['서비스를 기획하고 초기 개발을 맡았습니다. 전체 파이프라인을 개발하고, 서비스 전체 6개 화면의 UI를 설계 · 구현했으며, LangGraph 기반 멀티 에이전트 구조를 설계했습니다. 해커톤 발표도 맡았습니다.']},
   {l:'Engineering',h:'시스템 설계 및 구현',p:['데이터 계층을 인터페이스로 분리해 예시 데이터를 실제 데이터로 교체할 수 있도록 설계했습니다.'],
    list:['서비스 키가 있으면 공공데이터포털의 상가정보(영업 점포)와 건축물대장(층별 용도)을 건물 단위로 이어, 상업용도로 등재됐는데 등록 점포가 없는 층을 공실 후보로 추정','매칭은 조건으로 후보를 좁힌 뒤 상위 40건을 4개 에이전트로 채점해 12건을 돌려줌','건축물대장 응답은 디스크에 90일, 검색 결과는 메모리에 15분 캐시해, 같은 지역의 다음 검색을 빠르게 함','매물 반경 1.5km 시간대별 유동인구 지도와 평일 · 주말 비교, 지자체용 공실 현황 대시보드']},
   {l:'Shots',h:'주요 화면',gallery:{type:'wide',items:[['img/chaeum.jpg','매물 상세 · 위치 지도, 판정 근거, 예산 · 상권 적합도']]}},
@@ -1691,11 +1707,11 @@ chaeum:{cat:'team',color:'c-mint',kind:'Urban Data · AI',year:'2026',scope:'Tea
  ]},
 speakup:{cat:'team',color:'c-lav',kind:'Realtime AI · Coaching',year:'2026',scope:'Team',title:'SpeakUp',sub:'AI Agent Communication Coach',
  award:'JBNU AI·SW 경진대회 동상',
- desc:'음성과 시선, 자세, 표정을 실시간으로 분석하는 말하기 코칭 서비스',
- tags:['MediaPipe','Whisper','FastAPI'],impl:'실시간 코칭 · LLM 리포트 · 성장 대시보드',
+ desc:'음성, 시선, 자세 등을 분석하여 발표와 면접 연습을 지원하는 AI 코칭 서비스.',
+ tags:['MediaPipe','Whisper','FastAPI'],impl:'세션 생성 · 실시간 연습 화면 · 리포트 · 성장 대시보드',crole:'웹 프론트엔드',
  cover:{type:'browser',url:'speakup · ai speech coach',img:'img/speakup-home.jpg',alt:'SpeakUp 시작 화면'},
  lede:'발표와 면접을 AI 에이전트와 함께 실시간으로 연습하는 코칭 서비스로, 외부 API 없이 오픈소스 스택만으로 동작합니다.',
- meta:[['역할','웹 프론트엔드'],['구분','2026 JBNU AI·SW 경진대회 (SW부문) · 팀 프로젝트'],['수상','동상'],['기술','MediaPipe, faster-whisper, Ollama, FastAPI, PostgreSQL, TypeScript']],
+ meta:[['역할','웹 프론트엔드'],['유형','팀 프로젝트 · 2026 JBNU AI·SW 경진대회 (SW부문)'],['핵심 성과 및 검증','2026 JBNU AI·SW 경진대회 (SW부문) 동상'],['기술','MediaPipe, faster-whisper, Ollama, FastAPI, PostgreSQL, TypeScript']],
  links:[['GitHub','https://github.com/zohijin-k/SpeakUp']],
  summary:[
   ['실시간 연습 화면','카메라 앞에서 말하는 동안 코칭 지표와 AI 에이전트 대화를 보여 주는 연습 화면을 만들었습니다.'],
@@ -1706,7 +1722,7 @@ speakup:{cat:'team',color:'c-lav',kind:'Realtime AI · Coaching',year:'2026',sco
   {l:'Problem',h:'문제 정의',p:['기존 말하기 연습은 녹화 후 직접 영상을 돌려보며 문제를 찾아야 합니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'서비스 방향 (팀)',p:['녹화를 다시 보며 스스로 찾던 과정을, 연습 중의 짧은 피드백과 연습 뒤의 종합 리포트로 나눴습니다.'],
    defs:[['연습 중에는 짧게','최근 구간의 말 속도, 필러, 침묵, 시선, 자세, 표정을 분석해 짧은 코칭만 띄우고, 질문하면 AI 에이전트가 답합니다.'],['고른 것만 보여 주기','세션을 만들 때 고른 집중 포커스만 실시간 화면과 코칭에 반영해, 연습 중 화면이 복잡해지지 않게 했습니다.'],['연습 뒤에는 자세히','세션이 끝나면 LLM 리포트와 주의 구간, 전사 텍스트를 보여 주고, 주의 구간을 누르면 그 시점의 영상으로 이동합니다.'],['반복해서 나아지기','세션을 저장해 첫 세션 대비 변화를 성장 대시보드로 보여 줍니다.'],['누구나 확장','외부 API 키 없이 오픈소스 스택만으로 동작하고, 연습 시나리오는 YAML 파일 하나로 추가합니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['세션 생성, 실시간 연습 화면, 리포트, 성장 대시보드 등 웹 프론트엔드를 담당했습니다. 음성 · 영상 분석 서버와 LLM 리포트 생성은 팀 작업입니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['세션 생성, 실시간 연습 화면, 리포트, 성장 대시보드 등 웹 프론트엔드를 담당했습니다. 음성 · 영상 분석 서버와 LLM 리포트 생성은 팀 작업입니다.']},
   {l:'Architecture',h:'시스템 설계 및 구현',p:['Vite · TypeScript 웹 프론트엔드와 세 개의 FastAPI 서비스로 나뉩니다. 오디오 서비스는 STT · 운율 분석과 로그인 · 저장을, 집계 서비스는 실시간 신호 수집과 이벤트 묶음을, 코치 서비스는 실시간 코칭 규칙과 LLM 종합 평가를 맡습니다.']},
   {l:'Shots',h:'주요 화면',gallery:{type:'wide',items:[['img/speakup-home.jpg','시작 화면 · 연습 상황 선택'],['img/speakup-session.jpg','실시간 연습 · 코칭 지표와 AI 에이전트 대화'],['img/speakup-report.jpg','세션 리포트 · 점수 변화와 핵심 코칭']]}},
   {l:'Validation',h:'성과 및 검증',p:['2026 JBNU AI·SW 경진대회(SW부문)에서 동상을 받았습니다.']}
@@ -1724,11 +1740,11 @@ tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2
   {l:'Role',h:'담당',p:['서비스 기획부터 UI/UX 설계, 프론트엔드 개발, AI 챗봇 연동, 인터랙션 구현, 최종 발표까지 총괄했습니다.']}
  ]},
 stepnav:{cat:'personal',color:'c-mint',kind:'Web App · Data Pipeline',year:'2026',scope:'Personal',title:'StepNav',sub:'전국 대학생 지원제도 길찾기',
- desc:'내 상황에 맞는 전국 대학생 지원제도를 찾고 신청 순서를 지도처럼 안내하는 웹 서비스와, 공개 자료 수집 · 발행 파이프라인',
- tags:['JavaScript','Python','Playwright'],impl:'조건 판정 · 복합 경로 비교 · 선행 관계 순서 계산 · 단계 안내 · 공개 자료 수집 · 권리 확인 · 승인 발행',
+ desc:'사용자의 상황과 목적에 맞는 대학생 지원제도 및 신청 순서를 안내하는 길찾기 서비스.',
+ tags:['JavaScript','Python','FastAPI','Playwright'],impl:'조건 판정 · 신청 경로 계산 · 공개 데이터 수집 · 발행',crole:'1인 기획 · UX 설계 · 개발',home:{sub:'대학생 지원제도 길찾기',desc:'여러 기관에 흩어진 대학생 지원제도를 수집하고, 사용자의 상황에 맞는 지원제도와 신청 순서를 안내하는 서비스입니다.'},
  cover:{type:'browser',url:'stepnav-public-sources.vercel.app',img:'img/stepnav-crop.jpg',full:'img/stepnav-desktop.jpg',alt:'국가근로장학금의 신청 순서를 지도 위 경로와 단계 목록으로 보여 주는 화면'},
  lede:'장학금 · 상담 · 학습 · 진로 지원은 학교, 지자체, 재단, 공공기관에 흩어져 있고, 찾은 뒤에도 내가 대상인지, 무엇을 먼저 신청해야 하는지를 공고마다 확인해야 합니다. StepNav는 내 상황을 출발지, 받고 싶은 지원을 목적지로 두고 맞는 제도와 신청 순서를 길찾기처럼 보여 줍니다. 데모는 이용 조건이 확인된 공공데이터를 수집해, 직접 검토 · 승인한 제도만 보여 줍니다.',
- meta:[['역할','1인 기획 · UX 설계 · 개발'],['검증','파이프라인 · 크롤러 · 경로 알고리즘 회귀 테스트, 데스크톱 · 모바일 브라우저 테스트, 백엔드 API 테스트'],['기술','HTML, CSS, JavaScript, SVG, Node.js, jsdom, Python, FastAPI, SQLite, Playwright, Docker']],
+ meta:[['역할','1인 기획 · UX 설계 · 개발'],['유형','개인 프로젝트 · 웹 서비스'],['운영·배포 상태','공개 데모 배포 (검색 노출을 막은 별도 주소) · 2026-12-15 기준 모집 기간 안의 제도 13건 발행'],['핵심 성과 및 검증','한국장학재단 전국 자료 1,944행 수집 · 후보 14건 직접 검토 후 13건 승인 / 파이프라인 · 크롤러 · 경로 알고리즘 회귀 테스트, 데스크톱 · 모바일 브라우저 테스트, 백엔드 API 테스트'],['기술','HTML, CSS, JavaScript, SVG, Node.js, jsdom, Python, FastAPI, SQLite, Playwright, Docker']],
  links:[['StepNav','https://stepnav-public-sources.vercel.app'],['GitHub',STEPNAV_CODE]],
  summary:[
   ['조건 판정과 경로 비교','입력한 상황과 공고 조건을 대조해 판정 근거를 보여 주고, 여러 제도를 묶은 경로를 네 가지 기준으로 나란히 비교하게 했습니다.'],
@@ -1739,7 +1755,7 @@ stepnav:{cat:'personal',color:'c-mint',kind:'Web App · Data Pipeline',year:'202
   {l:'Problem',h:'문제 정의',p:['지원제도 정보는 여러 곳에 흩어져 있습니다. 처음 이 서비스를 만든 전북대만 해도 2026년 12월 조사에서 공식 사이트 목록에 사이트가 150개 있었고, 청년정책은 지자체, 청년센터, 전국 포털에 따로 올라옵니다.','찾은 다음이 더 어렵습니다. 학적 · 학년 · 전공 · 거주지 · 소득 같은 조건을 공고마다 대조해야 하고, 국가장학금을 먼저 신청해야 교내 장학금을 신청할 수 있는 것처럼 순서가 결과를 바꾸기도 합니다. 함께 받을 수 없는 제도와 처리 기간도 직접 따져야 합니다.']},
   {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['내 상황과 목적(예: 장학금, 주거)을 입력하면 맞는 제도를 찾고, 여러 제도를 묶은 경로를 비교한 뒤, 고른 경로를 단계별로 안내합니다. 제도는 장소, 신청 단계는 경유지, 내 상황은 출발지로 지도에 그립니다. 순서가 결과를 바꾸는 문제라서, 목록보다 경로로 보여 주는 길찾기 구조를 골랐습니다.','기능보다 먼저 무엇을 하지 않을지를 정했습니다. 승인 없이 발행하지 않고, 이용 권리가 확인되지 않은 자료는 공개하지 않으며, 공식 접수 · 선발 결과를 아는 것처럼 표시하지 않습니다.'],
    defs:[['판정은 근거와 함께','입력과 공고 조건을 대조해 ‘조건 일치 · 추가 확인 필요 · 조건 불일치’와 그 근거를 함께 보여 줍니다. 대학 구분 · 학기 · 계열은 장학재단 자료의 구분과 대조해 자동으로 판정하고, 성적 · 소득 · 지역 거주처럼 글로 적힌 조건은 판정하지 않고 원문과 함께 ‘추가 확인’으로 보여 줍니다.'],['정답 대신 비교할 근거','목적 하나에 여러 제도를 묶은 경로를 균형 추천 · 마감 우선 · 간편 경로 · 확실성 우선 네 가지로 만들고, 장점 · 확인할 점 · 남은 단계 · 가장 이른 마감을 나란히 보여 줍니다. 학생마다 빨리, 간단히, 확실하게 중 우선순위가 달라서 정답 하나 대신 비교할 근거를 줍니다.'],['근거 없는 순서는 강제하지 않기','공식 자료로 확인한 선행 관계만 순서를 강제합니다. 확인되지 않은 관계는 경고로만 표시해, 근거 없이 신청을 막지 않습니다.'],['공식 처리와 분리','‘경로 완료’는 StepNav 안에서 단계를 확인했다는 뜻일 뿐이라, 실제 접수 · 선발은 항상 ‘미확인’으로 표시합니다. 도구가 공식 결과를 아는 것처럼 보이면 실제 신청을 빠뜨릴 수 있기 때문입니다.'],['개인정보 최소화','대학 구분 · 학기 · 계열 · 거주 시 · 도 · 나이 · 취업 상태는 기기 안(localStorage)에서만 처리하고, 이름 · 학번 입력 칸을 두지 않았습니다.'],['사람이 승인한 것만 공개','자동으로 모은 공지를 그대로 보여 주면 잘못 읽은 마감일이나 이용 권한이 없는 자료가 학생에게 노출될 수 있습니다. 그래서 새 제도와 핵심 필드 변경은 사람이 한 건씩 승인해야 발행되게 했습니다.']]},
-  {l:'Role',h:'담당 및 협업',p:['문제 정의, 요구사항, 판단 기준을 정하고 혼자 개발했습니다. 데모에 넣을 출처와 제도도 직접 검토해 승인했습니다. 구현에는 AI 코딩 도구(Codex, Claude Code)를 활용했고, 2026년 12월의 테스트 · 검증 · 문서 보강과 데모 데이터 전환은 AI 에이전트에게 지시하고 검토했습니다.']},
+  {l:'Role',h:'담당 역할 및 협업',p:['문제 정의, 요구사항, 판단 기준을 정하고 혼자 개발했습니다. 데모에 넣을 출처와 제도도 직접 검토해 승인했습니다. 구현에는 AI 코딩 도구(Codex, Claude Code)를 활용했고, 2026년 12월의 테스트 · 검증 · 문서 보강과 데모 데이터 전환은 AI 에이전트에게 지시하고 검토했습니다.']},
   {l:'Service',h:'시스템 설계 및 구현',defsH:'학생 화면',p:['판정 엔진은 브라우저와 Worker가 같은 코드를 쓰고, FastAPI 백엔드는 같은 테스트 자료로 결과를 대조합니다. 학생 서비스는 발행된 카탈로그만 읽고, 검증에 실패한 카탈로그 대신 마지막 정상본을 씁니다. 지도는 외부 지도 없이 SVG로 직접 그렸습니다.'],
    defs:[['신청 순서','선행 관계를 위상 정렬로 계산하고, 서로를 기다리는 순환은 강한 연결 요소로 찾아 알립니다.'],['단계 안내','안내는 준비 → 안내 중 → 일시정지 · 재탐색 → 완료 상태로 움직이고, 확인하지 않은 첫 단계만 확인할 수 있습니다. 진행 기록은 단계 ID로 저장해 제도 목록이 바뀌어도 의미가 유지되고, 파일로 내보내고 복원할 수 있습니다.'],['기기 안 저장','입력한 상황과 진행 기록은 localStorage에 저장하고, 저장에 실패하면 알린 뒤 메모리로 계속합니다.']]},
   {l:'Data',h:'공지 수집 · 발행 파이프라인',defsH:'단계',p:['데모의 제도도 이 파이프라인으로 실제 공공데이터를 수집해 만들었습니다.'],
@@ -1832,25 +1848,27 @@ const LISTS={personal:['stepnav','mapi','eaai','aquadex','simbly','syne','haengg
 const HIDDEN=['gsb','vine','haenggan','tosstalk','spark','prism','jon','bokji'];
 for(const L in LISTS) LISTS[L]=LISTS[L].filter(k=>!HIDDEN.includes(k));
 const NAMES={personal:'Personal',team:'Team',awards:'Awards'};
-const ALL=['docai','stepnav','mapi','eaai','aquadex','simbly','syne','tripick','chaeum','speakup','haenggan','prism','spark','vine','jon','tosstalk','gsb','bokji'].filter(k=>!HIDDEN.includes(k));
+const ALL=['docai','stepnav','mapi','eaai','aquadex','simbly','tripick','syne','chaeum','speakup','haenggan','prism','spark','vine','jon','tosstalk','gsb','bokji'].filter(k=>!HIDDEN.includes(k));
 const VIEWS=['home','about','projects'];
 const FILTERS=['projects','personal','team','awards'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const pad=n=>String(n).padStart(2,'0');
 
-function coverHTML(p,hero){
+function coverHTML(p,hero,list){
   const c=p.cover;
-  if(c.type==='browser') return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div><img src="${(hero&&c.hero)||c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
+  if(c.type==='browser') return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div><img src="${(hero&&c.hero)||(list&&c.list)||c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
   if(c.type==='screen') return `<div class="screen"><img src="${c.img}" alt="${esc(c.alt)}" loading="lazy" decoding="async"></div>`;
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>`<img src="${s}" alt="${esc(a)}" loading="lazy" decoding="async">`).join('')}</div>`;
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
-function wcHTML(k,extra='',pad=false){const p=P[k];const m=Object.fromEntries(p.meta||[]);const gh=(p.links||[]).find(l=>l[0]==='GitHub');
-  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span>${m['역할']?`<span>${esc(m['역할'])}</span>`:''}</div><p>${esc(p.desc)}</p>${p.impl?`<p class="wc-impl"><b>핵심 구현</b>${esc(p.impl)}</p>`:''}${p.award?`<p class="wc-aw">${esc(p.award)}</p>`:(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'')}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
+function wcHTML(k,extra='',pad=false,home=false){const p0=P[k];const p=home&&p0.home?{...p0,...p0.home}:p0;const gh=(p.links||[]).find(l=>l[0]==='GitHub');
+  const lab=(c,b,t)=>`<p class="${c}"><b>${b}</b>${esc(t)}</p>`;
+  const res=p.perf?lab('wc-aw wc-lab','성과',p.perf):p.ops?lab('wc-aw wc-lab','운영',p.ops):p.award?lab('wc-aw wc-lab','수상',p.award):(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'');
+  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p,false,!home)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span></div><p>${esc(p.desc)}</p>${p.crole?lab('wc-impl wc-role','역할',p.crole):''}${p.impl?lab('wc-impl','핵심 구현',p.impl):''}${res}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
 function cardHTML(k,i){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 document.getElementById('list-projects').innerHTML=ALL.map(cardHTML).join('');
 const HOME_WORK=['docai','stepnav','mapi'];
-document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k)).join('');
+document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k,'',false,true)).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 
 const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','SW캡스톤디자인 경진대회','장려상','docai'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
@@ -1968,11 +1986,11 @@ function detailHTML(k){
       <p class="sub">${esc(p.sub)}</p>
       <p class="lede">${esc(p.lede)}</p>
     </div>
-    ${sum}
     <dl class="d-meta">
       ${p.meta.map(([a,b])=>a==='기술'?`<div><dt>${esc(a)}</dt><dd class="chips">${b.split(/,\s*/).map(t=>`<span>${esc(t)}</span>`).join('')}</dd></div>`:`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}
       <div><dt>링크</dt><dd>${p.links.map(([a,u])=>a==='GitHub'?`<a class="lk-gh" href="${u}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:`<a href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</dd></div>
     </dl>
+    ${sum}
   </header>
   <div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(p.cover.alt)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기"><span class="d-cover-hint">전체 화면 보기</span></button>`:""}</div>
   <div class="d-body">${secs}</div>
