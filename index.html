@@ -251,7 +251,7 @@ nav:has(.sheet.open) .cats .kc{stroke:var(--tint)}
 @media (max-width:640px){.hsec{margin-top:48px}.sh + .hsec{margin-top:40px}.hsec-h{margin-bottom:14px}
  .hw{gap:10px}.hw-card{flex-direction:row;border-radius:16px;align-items:stretch}
  .hw-card .cover{width:38%;flex:none;aspect-ratio:auto;height:auto;min-height:112px;padding:12px 10px 0;border-radius:0;position:relative}
- .hw-card .cover .phones{gap:6px}.hw-card .cover .phones img{width:46%;border-radius:8px}
+ .hw-card .cover .phones{gap:6px}.hw-card .cover .phones .phone-shot{width:46%;border-radius:8px}
  .hw-card .cover .browser .bar{padding:5px 7px;gap:3px;font-size:0}.hw-card .cover .browser .bar i{width:4px;height:4px}
  .hw-card .cover:has(.screen){padding:0 10px;display:flex;align-items:center;justify-content:center}.hw-card .cover:has(.screen)::before{display:none}.hw-card .cover:has(.screen)::after{height:30%}.hw-card .cover .screen{height:auto;width:100%;margin-top:-6px}.hw-card .cover .screen img{width:100%;height:auto}.hw-card .screen{padding:4px;border-radius:7px}.hw-card .screen img,.hw-card .screen::after{border-radius:3px}.hw-card .screen::after{inset:4px}
  .hw-card:hover{transform:none}
@@ -304,7 +304,7 @@ nav:has(.sheet.open) .cats .kc{stroke:var(--tint)}
 .d-cover .screen::after{inset:12px}
 .gallery.car img{border:0;border-radius:6px;padding:6px;background:#0B0D11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .phones{display:flex;gap:18px;justify-content:center;width:100%}
-.phones img{width:36%;border-radius:20px;box-shadow:0 12px 32px rgba(30,36,34,.12)}
+.phones .phone-shot{width:36%;border-radius:20px;box-shadow:0 12px 32px rgba(30,36,34,.12)}
 .card:hover .cover .browser,.card:hover .cover .phones{transform:translateY(-6px)}
 @media (prefers-reduced-motion:no-preference){.cover .browser,.cover .phones{transition:transform .35s ease}.circle{transition:all .2s}.fab{transition:opacity .2s,transform .2s}}
 .card-meta{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
@@ -398,7 +398,7 @@ footer.wrap{margin-top:120px}
 .d-meta .chips{display:flex;flex-wrap:wrap;gap:6px}
 .d-meta .chips span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:1px 10px;background:var(--surface);line-height:1.7}
 .d-cover{aspect-ratio:16/8;border-radius:20px;box-shadow:0 1px 2px rgba(30,36,34,.04),0 6px 18px rgba(30,36,34,.06);padding:56px 72px 0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;max-width:100%}
-.d-cover .phones img{width:22%}
+.d-cover .phones .phone-shot{width:22%}
 .d-cover .browser{max-width:980px}
 .d-body{display:grid;gap:0;margin-top:72px}
 .d-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px 64px;padding-block:44px;border-top:1px solid var(--line)}
@@ -448,7 +448,7 @@ footer.wrap{margin-top:120px}
   .rows .arrow{grid-column:2;grid-row:1}
   .d-sec{grid-template-columns:minmax(0,1fr);gap:8px}
   .d-cover{aspect-ratio:auto;height:auto;max-height:440px;padding:28px 20px 0}
-  .d-cover .phones img{width:40%}
+  .d-cover .phones .phone-shot{width:40%}
   .recog{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media (max-width:640px){
@@ -871,7 +871,7 @@ nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-l
 .wc:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(30,36,34,.10);transform:translateY(-2px)}
 .wc .cover{aspect-ratio:10/3;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:4% 12% 0;transition:transform .4s ease}
 .wc:hover .cover{transform:scale(1.01)}
-.wc .cover .phones{gap:3%;justify-content:center}.wc .cover .phones img{width:20%}
+.wc .cover .phones{gap:3%;justify-content:center}.wc .cover .phones .phone-shot{width:20%}
 .wc h3{margin:12px 0 6px;font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.02em;color:var(--fg)}
 .wc h3 small{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px;letter-spacing:0}
 .wc-meta{font-size:14px;line-height:1.7;color:var(--muted)}.wc-meta>span+span::before{content:'·';margin:0 7px;opacity:.7}.wc-meta .wc-chip+span::before{content:none}.wc-meta>.wc-chip+.wc-chip{margin-left:-2px}.wc-chip{margin-right:8px}
@@ -881,7 +881,7 @@ nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-l
 .wc-foot b{font-weight:600;color:var(--fg);transition:color .2s}
 .wc:hover .wc-foot b{color:var(--blue)}
 .wc-tags{color:var(--muted);text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
-@media (max-width:680px){.wc{padding:16px 16px 13px}.wc .cover{padding:14px 6% 0}.wc .cover .phones{gap:8px}.wc .cover .phones img{width:24%}.wc .cover .browser .bar{padding:5px 8px;font-size:0}.wc .cover .browser .bar i{width:4px;height:4px}.wc h3{font-size:18px}.wc h3 small{display:block;margin:2px 0 0}.wc p{font-size:15px}.wc-tags{display:none}}
+@media (max-width:680px){.wc{padding:16px 16px 13px}.wc .cover{padding:14px 6% 0}.wc .cover .phones{gap:8px}.wc .cover .phones .phone-shot{width:24%}.wc .cover .browser .bar{padding:5px 8px;font-size:0}.wc .cover .browser .bar i{width:4px;height:4px}.wc h3{font-size:18px}.wc h3 small{display:block;margin:2px 0 0}.wc p{font-size:15px}.wc-tags{display:none}}
 @media (prefers-reduced-motion:reduce){.wc,.wc .cover{transition:none}.wc:hover,.wc:hover .cover{transform:none}}
 
 
@@ -980,7 +980,7 @@ main.view{max-width:960px;margin-inline:auto}
  #v-home .wc .cover:has(.browser){padding:10px 8px 0;align-items:stretch}
  #v-home .wc .cover .browser{border-radius:6px 6px 0 0;display:flex;flex-direction:column}
  #v-home .wc .cover .browser img{flex:1 1 0;min-height:0;object-fit:cover;object-position:top left}
- #v-home .wc .cover .phones{gap:5px}#v-home .wc .cover .phones img{width:44%;border-radius:7px}
+ #v-home .wc .cover .phones{gap:5px}#v-home .wc .cover .phones .phone-shot{width:44%;border-radius:7px}
  #v-home .wc h3{grid-column:2;grid-row:2;margin:0;font-size:17px}
  #v-home .wc h3 small{font-size:12.5px;margin:1px 0 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #v-home .wc-meta{grid-column:2;grid-row:3;margin-top:6px;font-size:12.5px;line-height:1.6}
@@ -999,7 +999,7 @@ main.view{max-width:960px;margin-inline:auto}
  #v-home .wc{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:28px;padding:18px}
  #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:16/10;padding:7% 7% 0}
  #v-home .wc .cover:has(.screen){padding:5% 7% 11%}
- #v-home .wc .cover .phones{gap:4%}#v-home .wc .cover .phones img{width:38%}
+ #v-home .wc .cover .phones{gap:4%}#v-home .wc .cover .phones .phone-shot{width:38%}
  #v-home .wc>h3{grid-column:2;grid-row:2;margin:0 0 6px}
  #v-home .wc>.wc-meta{grid-column:2;grid-row:3}
  #v-home .wc>p{grid-column:2;grid-row:4}
@@ -1093,11 +1093,6 @@ main.view{max-width:960px;margin-inline:auto}
 @media(max-width:380px){.tour-labels button{font-size:12px}}
 @media(max-width:350px){.tour-labels button{padding-inline:7px;min-height:44px}}
 
-.lb.tour-zoom figure{display:block;max-width:min(1500px,100%);width:100%;overflow:auto;margin:0}
-.lb.tour-zoom img{display:block;justify-self:start;margin:0;width:100%;min-width:960px;max-width:none;max-height:none}
-.lb.tour-zoom.sheet img{min-width:1620px}
-.lb.tour-zoom figure{max-height:calc(100svh - 96px)}
-.lb.tour-zoom figcaption{position:sticky;left:0;margin:12px auto 0;width:100%}
 .cs-figs{display:grid;gap:20px;margin-top:22px}
 .cs-figs figure{margin:0;min-width:0}
 .cs-figs .zoom{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px}
@@ -1171,9 +1166,6 @@ main.view{max-width:960px;margin-inline:auto}
 .d-cover-hint{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(20,30,28,.62);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18);transition:background .2s}
 .d-cover-hint svg{width:18px;height:18px}
 .zoom:hover .d-cover-hint{background:rgba(20,30,28,.8)}
-.lb.tall{overflow:auto;place-items:start center}
-.lb.tall img{max-height:none;width:min(900px,100%)}
-.lb.tall .lb-x{position:fixed}
 @media (max-width:760px){
  .cs-figs.trio,.cs-figs.pair,.arch{grid-template-columns:minmax(0,1fr)}
  .cs-figs.trio figure:first-child{grid-row:auto}
@@ -1373,6 +1365,41 @@ main.view h1[tabindex]:focus-visible{outline:none}
  .dg-two,.dg-states{grid-template-columns:minmax(0,1fr)}
  .cs-figs.top .crop img{aspect-ratio:4/3}
 }
+/* Keep image gestures local. Text, links and the browser's page zoom remain available. */
+img,.zoom,.lb-photo{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.browser,.phone-shot,.zoom:not(.d-cover-zoom),.lb-photo{position:relative}
+.phone-shot{display:block;overflow:hidden}
+.phone-shot img{display:block;width:100%;height:auto}
+.browser::after,.screen::before,.phone-shot::after,.zoom:not(.d-cover-zoom)::after,.lb-photo::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:center / var(--stamp-size,240px auto) repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='134' viewBox='0 0 240 134'%3E%3Ctext x='120' y='73' text-anchor='middle' transform='rotate(-23 120 67)' font-family='Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='2' fill='%23162536' fill-opacity='.14' stroke='white' stroke-opacity='.26' stroke-width='1.5' paint-order='stroke'%3EZOHIJIN%3C/text%3E%3C/svg%3E")
+}
+.screen::before{inset:9px}
+.phone-shot{--stamp-size:155px auto}
+.wc .cover{--stamp-size:170px auto}
+.d-cover-hint{z-index:1}
+.lb{grid-template:minmax(0,1fr)/minmax(0,1fr);padding:calc(64px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overscroll-behavior:contain}
+.lb figure{width:100%;height:100%;min-height:0;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+.lb.doc-view figure{max-width:1500px}
+.lb-stage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:100%;overflow:hidden;container-type:size}
+.lb-photo{border-radius:8px;max-width:100%;max-height:100%}
+.lb .lb-photo img{display:block;max-height:calc(100svh - 150px);max-height:100cqh;max-width:100%;border-radius:inherit}
+.lb figcaption{line-height:1.5;max-height:20svh;overflow:auto;max-width:60ch}
+.lb.doc-view .lb-stage{touch-action:none}
+.doc-view .lb-photo{cursor:zoom-in}
+.doc-view.magnified .lb-photo{cursor:grab}
+.doc-view.magnified .lb-photo:active{cursor:grabbing}
+.lb-x{top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+.lb-scale{right:calc(54px + max(12px,env(safe-area-inset-right)))}
+@media(max-width:760px){
+ .browser,.screen,.zoom,.lb-photo{--stamp-size:170px auto}
+ .wc .browser,.wc .screen,.phone-shot{--stamp-size:118px auto}
+ .lb figcaption{font-size:13px;padding-inline:8px}
+}
+.lb{background:#171b1d}
+.lb-x{-webkit-tap-highlight-color:transparent}
+.lb-x:active,.lb-x:hover{background:rgba(255,255,255,.11)}
+.lb.magnified .lb-photo{--stamp-size:108px auto}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1543,7 +1570,9 @@ main.view h1[tabindex]:focus-visible{outline:none}
   <div class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div><small>CV</small><b>이력서 PDF</b></div><span class="go cv2"><a href="files/cv-ko.pdf" target="_blank" rel="noopener" aria-label="이력서 국문 PDF 열기">국문 ↗</a><a href="files/cv-en.pdf" target="_blank" rel="noopener" aria-label="CV English PDF open">English ↗</a></span></div>
 </div>
 <div class="scrim" id="scrim" hidden></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기" hidden><button type="button" class="lb-x" aria-label="닫기">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기" hidden><button type="button" class="lb-x lb-close" aria-label="닫기">×</button>
+<button type="button" class="lb-x lb-scale" aria-label="사진 확대" hidden>+</button>
+<figure><div class="lb-stage"><div class="lb-photo"><img alt="" draggable="false" decoding="async"></div></div><figcaption></figcaption></figure></div>
 <footer class="wrap">
   <div class="foot-top">
     <svg class="foot-cat" viewBox="0 0 200 26" aria-hidden="true"><g transform="translate(1 0)"><rect class="gap" x="30.91" y="21.3" width="2.18" height="3.4"/><path class="ln" d="M30.51 24.18 L29.97 23.50 29.43 22.74 28.93 21.96 28.45 21.16 28.01 20.33 27.61 19.48 27.24 18.62 26.90 17.74 26.60 16.85 26.34 15.95 26.11 15.05 25.93 14.14 25.78 13.22 25.68 12.31 25.61 11.40 25.59 10.50 25.62 9.61 25.70 8.72 25.82 7.85 26.00 7.00 26.23 6.16 26.52 5.35 26.88 4.56 27.29 3.80 27.77 3.08 28.32 2.41 28.94 1.78 29.63 1.21 30.38 0.71 31.27 0.25 32.10 -0.01 32.81 -0.15 33.50 -0.23 34.19 -0.25 34.86 -0.20 35.52 -0.09 36.15 0.09 36.76 0.32 37.33 0.62 37.86 0.98 38.36 1.39 38.80 1.86 39.19 2.37 39.52 2.93 39.79 3.52 40.00 4.14 40.14 4.79 40.22 5.46 40.24 6.15 40.20 6.76 A 1.90 1.90 0 0 1 36.40 6.48 L36.44 6.04 36.43 5.72 36.40 5.42 36.34 5.15 36.26 4.91 36.16 4.69 36.04 4.50 35.91 4.32 35.75 4.16 35.59 4.02 35.40 3.89 35.19 3.78 34.95 3.69 34.70 3.62 34.41 3.58 34.11 3.55 33.77 3.56 33.41 3.60 33.02 3.68 32.73 3.75 32.33 3.97 31.90 4.26 31.51 4.59 31.15 4.94 30.83 5.34 30.54 5.78 30.28 6.25 30.05 6.76 29.86 7.31 29.69 7.89 29.57 8.51 29.47 9.15 29.42 9.83 29.39 10.52 29.41 11.23 29.46 11.96 29.55 12.70 29.67 13.45 29.82 14.21 30.01 14.96 30.23 15.71 30.48 16.46 30.76 17.19 31.07 17.91 31.41 18.62 31.77 19.31 32.16 19.97 32.57 20.60 33.01 21.21 33.49 21.82"/></g><rect class="gap" x="48.60" y="21.3" width="44.80" height="3.4"/><path class="ln" d="M48.00 23 C 48.92 15.80 49.84 11.16 53.06 8.92 L 55.82 -1.00 Q 57.43 -2.92 59.50 -1.00 L 64.56 6.68 C 68.70 5.88 73.30 5.88 77.44 6.68 L 82.50 -1.00 Q 84.57 -2.92 86.18 -1.00 L 88.94 8.92 C 92.16 11.16 93.08 15.80 94.00 23.00"/><rect class="gap" x="114.60" y="21.3" width="33.80" height="3.4"/><path class="ln" d="M114.00 23 C 114.70 17.38 115.40 13.75 117.85 12.00 L 119.95 4.25 Q 121.17 2.75 122.75 4.25 L 126.60 10.25 C 129.75 9.62 133.25 9.62 136.40 10.25 L 140.25 4.25 Q 141.82 2.75 143.05 4.25 L 145.15 12.00 C 147.60 13.75 148.30 17.38 149.00 23.00"/><g transform="translate(-1 0)"><rect class="gap" x="166.91" y="21.3" width="2.18" height="3.4"/><path class="ln" d="M169.49 24.18 L169.93 23.62 170.38 23.00 170.80 22.35 171.19 21.69 171.55 21.00 171.88 20.30 172.19 19.59 172.47 18.87 172.71 18.13 172.93 17.39 173.12 16.64 173.27 15.89 173.39 15.14 173.48 14.38 173.53 13.63 173.55 12.88 173.52 12.14 173.46 11.40 173.36 10.68 173.21 9.96 173.01 9.26 172.77 8.57 172.47 7.91 172.12 7.27 171.71 6.66 171.24 6.09 170.72 5.56 170.14 5.07 169.50 4.65 168.73 4.25 168.00 4.02 167.40 3.90 166.81 3.83 166.22 3.82 165.64 3.86 165.08 3.96 164.53 4.11 164.00 4.31 163.50 4.57 163.04 4.88 162.61 5.24 162.22 5.65 161.88 6.10 161.59 6.58 161.36 7.10 161.17 7.64 161.05 8.20 160.98 8.78 160.97 9.37 161.00 9.88 A 1.90 1.90 0 0 0 164.80 9.60 L164.77 9.26 164.77 9.03 164.80 8.83 164.84 8.65 164.89 8.49 164.96 8.35 165.03 8.22 165.11 8.11 165.21 8.01 165.31 7.92 165.43 7.84 165.57 7.77 165.72 7.71 165.89 7.67 166.09 7.63 166.30 7.62 166.54 7.63 166.81 7.66 167.09 7.71 167.27 7.75 167.55 7.91 167.87 8.12 168.15 8.36 168.42 8.63 168.66 8.92 168.87 9.24 169.07 9.60 169.24 9.99 169.39 10.41 169.52 10.85 169.61 11.33 169.69 11.83 169.73 12.36 169.75 12.90 169.74 13.46 169.70 14.03 169.63 14.61 169.53 15.21 169.41 15.80 169.26 16.40 169.09 16.99 168.89 17.58 168.67 18.16 168.42 18.73 168.16 19.29 167.87 19.83 167.56 20.36 167.24 20.86 166.90 21.33 166.51 21.82"/></g></svg>
@@ -1568,7 +1597,7 @@ docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI · 업무 시스템',ye
  award:'전북특별자치도지사 표창',
  desc:'청년정책 신청 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청부터 심사 · 보완까지 지원하는 기관 협력 업무 시스템.',
  tags:['Python','FastAPI','ONNX Runtime','SQLite','React'],impl:'Document AI 엔진 · 판독 신뢰도 관리 · 신청 · 심사 시스템 · DB 정합성',crole:'메인 개발자 / 시스템 설계 및 통합 주도',home:{sub:'OCR · Document AI 기반 업무 지원 플랫폼',desc:'행정 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청자와 담당자의 업무를 지원하는 기관 협력 프로젝트입니다.',perf:'전북특별자치도지사 표창'},
- cover:{type:'browser',url:'두배적금 담당자 검토 화면 · 실서류 가림',img:'img/docai-01-overview-crop.webp',full:'img/docai-01-overview.webp',wide:1,alt:'AI 종합의견과 담당자 판단을 함께 보여 주는 담당자 검토 화면'},
+ cover:{type:'browser',url:'두배적금 담당자 검토 화면 · 실서류 가림',img:'img/docai-01-overview-crop.webp',full:'img/docai-01-overview.webp',alt:'AI 종합의견과 담당자 판단을 함께 보여 주는 담당자 검토 화면'},
  lede:'Document AI 핵심 엔진을 단독으로 설계·개발하고, 두 청년사업의 신청·심사 시스템 구축을 주도했습니다. 판독이 불확실한 서류는 담당자가 원본과 근거를 대조해 판단하도록 설계했습니다.',
  meta:[['역할','메인 개발자 / 시스템 설계 및 통합 주도'],['유형','팀 프로젝트 · 전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['기간','2026년 8월 ~ 12월'],['규모','두배적금 · 취업지원패키지 · 허브센터 사업 관리 프로토타입 / 백엔드 2개 · 프런트엔드 3개'],['수상','전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발) · 2026학년도 2학기 SW캡스톤디자인 경진대회 장려상'],['검증 방식','합성 서류 자동 테스트 및 실서류 수기 채점 결과 대조'],['시연 화면','기관 운영 전 시연 서버에서 촬영했습니다. 개인정보는 가리고 실서류 검증 결과는 집계치로만 공개합니다.'],['기술','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite, GitHub Actions']],
  links:[['GitHub','https://github.com/zohijin-k/26-2-capstone']],
@@ -1606,14 +1635,14 @@ docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI · 업무 시스템',ye
      srcNote:{t:'근거 코드: 커밋 53157aa · rules/doc_check.py · test_address_history_certainty.py',link:'53157aa',url:'https://github.com/zohijin-k/26-2-capstone/commit/53157aa0653b3cec973139010e3ec903157214cd'}},
     {h:'사용자별로 나눈 API 응답',
      defs:[['신청자에게','공개가 허용된 서류 상태, 확정된 문제와 수정 방법, 재제출 위치만 보냅니다. 다른 사람의 이름과 내부 배점, 판독 신뢰도는 응답에서 제외합니다.'],['담당자에게','추출값과 원문 위치, 신뢰도, 규칙별 근거와 검토 사유를 보여 주고 미확인 값을 구분합니다.']],
-     figs:{layout:'one',items:[{src:'img/docai-02-original-review.webp',w:2844,h:1274,wide:1,cap:'담당자 검토 사유 · 먼저 볼 사유와 종류 태그, 확인 전에는 소득 채점 보류 (실서류 · 개인정보 가림)'}]}}]},
+     figs:{layout:'one',items:[{src:'img/docai-02-original-review.webp',w:2844,h:1274,cap:'담당자 검토 사유 · 먼저 볼 사유와 종류 태그, 확인 전에는 소득 채점 보류 (실서류 · 개인정보 가림)'}]}}]},
   {l:'Savings',nav:'두배적금',h:'04 전북청년 함께 두배적금',p:['여러 서류에서 확인한 거주·근로·소득·가구원 정보를 신청 건별로 모아 자격과 점수를 산정하고 순위를 매깁니다.'],
    defs:[['자격 검증','초본으로 거주 이력을, 4대보험 · 일용근로 · 사업자 서류로 근로 지속을, 납부확인서와 자격확인서로 소득과 가구원 수를 확인합니다.'],
     ['중복 확인','본인의 중복 신청과 다른 신청자의 건강보험 가구원에 포함된 경우를 구분해 안내합니다.'],
     ['점수 정정 이력','담당자는 거주·근로·소득·연령 점수를 정정하거나 자동 산정한 점수로 되돌릴 수 있습니다. 원점수, 변경 전후 점수, 사유, 시각, 역할을 기록하고 순위와 엑셀에는 정정한 합계를 반영합니다.'],
     ['변경분 재심사','보완한 파일만 다시 판독하고, 서류 검증과 신청 건 재심사 결과를 한 트랜잭션에 저장합니다.'],
     ['판정과 설명의 분리','LLM은 저장된 판정을 설명합니다. 자격·점수·순위는 심사 규칙과 담당자 결정으로 정합니다.']],
-   figs:{layout:'pair',items:[{src:'img/docai-04-upload.webp',w:2610,h:1365,wide:1,cap:'신청자 업로드 · 근로 유형별 제출 서류와 발급처 안내'},{src:'img/docai-08-final-check.webp',w:2860,h:2870,crop:1,wide:1,cap:'제출 전 확인 · 작성 서식과 첨부 서류 대조'}]}},
+   figs:{layout:'pair',items:[{src:'img/docai-04-upload.webp',w:2610,h:1365,cap:'신청자 업로드 · 근로 유형별 제출 서류와 발급처 안내'},{src:'img/docai-08-final-check.webp',w:2860,h:2870,crop:1,cap:'제출 전 확인 · 작성 서식과 첨부 서류 대조'}]}},
   {l:'JobPackage',nav:'취업지원패키지',h:'05 전북청년 취업지원패키지',p:['같은 자격시험에 두 번 응시하면 영수증도 응시확인서도 두 장씩입니다. 담당자가 짝을 찾기 쉽도록 신청 항목과 회차를 기준으로 서식 입력칸부터 증빙, 지급 예정액까지 연결했습니다.'],
    tour:[
     {label:'자격 확인',src:'img/docai-18-job-eligibility.webp',title:'신청자가 놓친 항목을 서식별로 안내',cap:'화면을 벗어나지 않고 자격 기준을 펼쳐 보거나 왼쪽 목록에서 서식별로 남은 항목 수를 확인할 수 있습니다.'},
@@ -1627,15 +1656,15 @@ docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI · 업무 시스템',ye
     ['보완 후 금액 반영','최근 제출한 계좌와 비용을 반영하고 회차별 한도를 다시 적용합니다.']],
    tables:[{t:'지원 항목별 계산 규칙',head:['지원 항목','회차','계산과 증빙'],rows:[['면접비','최대 2회','회당 5만 원 정액 · 면접확인서'],['면접정장비','최대 2회','5만 원 한도 실비 · 면접확인서와 결제영수증. 같은 면접의 확인서는 면접비와 공유'],['면접사진비','1회','2만 원 한도 실비 · 사진 사본과 결제영수증'],['자격증 응시료','최대 2회','5만 원 한도 실비 · 응시확인서 또는 성적표와 결제영수증']]}],
    subs:[{h:'담당자의 검토와 신청자의 보완',p:['담당자는 신청·선정·보완요청·반려 탭에서 처리 상태를 확인하고 보완할 내용을 메시지로 전달합니다. 신청자가 마이페이지에서 요청받은 항목이나 파일만 수정해 제출하면 같은 신청번호와 최초 순번으로 신청 탭에 돌아옵니다. 서명 원본과 이전 요청 이력도 보존합니다.'],
-    figs:{layout:'pair2',items:[{src:'img/docai-14-job-review.webp',w:2842,h:2720,wide:1,cap:'담당자 심사 · 영수증과 지급 예정액 산정 근거 대조'},{src:'img/docai-15-job-supplement.webp',w:1880,h:1860,tallFull:1,cap:'신청자 보완 · 기한 확인 후 요청받은 서류만 재제출'}]}}]},
+    figs:{layout:'pair2',items:[{src:'img/docai-14-job-review.webp',w:2842,h:2720,cap:'담당자 심사 · 영수증과 지급 예정액 산정 근거 대조'},{src:'img/docai-15-job-supplement.webp',w:1880,h:1860,cap:'신청자 보완 · 기한 확인 후 요청받은 서류만 재제출'}]}}]},
   {l:'UX',nav:'UI/UX',h:'06 UI/UX 재설계',p:['초기 데모에서 신청과 심사를 직접 해 보고, 사용자가 다음에 할 일과 판단 근거가 먼저 보이도록 화면을 다시 설계하고 구현했습니다.'],
-   subs:[{h:'취업지원패키지 담당자 화면 설계',p:['서류를 한 줄씩 나열하던 화면에서 담당자가 회차별 증빙을 찾기 어려웠습니다. 지원 항목과 회차로 서류를 묶고 입력값 옆에 원본 열기 버튼을 배치했습니다.'],figs:{layout:'one',items:[{src:'img/docai-17-job-after.webp',w:2842,h:1542,wide:1,cap:'취업지원패키지 심사 · 왼쪽은 증빙 원본, 오른쪽은 신청 내역 (실서류 · 개인정보 가림)'}]}},
+   subs:[{h:'취업지원패키지 담당자 화면 설계',p:['서류를 한 줄씩 나열하던 화면에서 담당자가 회차별 증빙을 찾기 어려웠습니다. 지원 항목과 회차로 서류를 묶고 입력값 옆에 원본 열기 버튼을 배치했습니다.'],figs:{layout:'one',items:[{src:'img/docai-17-job-after.webp',w:2842,h:1542,cap:'취업지원패키지 심사 · 왼쪽은 증빙 원본, 오른쪽은 신청 내역 (실서류 · 개인정보 가림)'}]}},
     {h:'설계 판단',defs:[['업로드 성공 ≠ 심사 결과','접수 완료를 승인으로 오해하지 않도록 업로드·제출·심사 상태를 나눴습니다.'],
      ['다시 올릴 문제만 안내','다른 서류를 올리면 원인과 교체 버튼을 표시하고, 판독이 불확실할 때는 제출을 허용합니다.'],
      ['원본 · 근거 대조','원본 옆에 검토 사유를 신원·필수 항목·원본 대조·수동 정책으로 나눠 표시합니다.'],
      ['충돌해도 입력 보존','다른 담당자가 먼저 저장했다면 작성 중인 메모를 남겨 두고 최신 내용을 확인하도록 안내합니다. 새 결정을 덮어쓸 수 있어 자동 재저장은 하지 않습니다.'],
      ['반복 안내 줄이기','반복되는 저장 성공 문구와 열람 안내, 사용하지 않는 메뉴를 정리했습니다.']],
-     figs:{layout:'one',items:[{src:'img/docai-05-wrong-document.webp',w:2640,h:1522,wide:1,cap:'다시 올려야 할 서류 안내 · 문제의 원인과 발급처, 다시 올리기 버튼을 한 화면에 표시 (개인정보 가림)'}]}}]},
+     figs:{layout:'one',items:[{src:'img/docai-05-wrong-document.webp',w:2640,h:1522,cap:'다시 올려야 할 서류 안내 · 문제의 원인과 발급처, 다시 올리기 버튼을 한 화면에 표시 (개인정보 가림)'}]}}]},
   {l:'Hub',nav:'허브센터',h:'07 전북청년허브센터 사업 관리 프로토타입',p:['새 사업을 등록할 때 공고문 PDF에서 사업명·신청 기간·제출 서류·자격 기준의 초안을 만들고, 신청 서식 PDF에서 입력칸을 찾는 기능을 구현했습니다.'],
    metrics:[['새 사업 올리기 · 입력칸 자동 감지율','93.7%','서식 8종의 기준 입력칸 159개 중 149개 감지','정밀도 91.4%']],
    folds:[{sum:'입력칸 감지율과 정밀도 측정 기준',p:['입력칸 자동 감지율은 서식 8종에서 사람이 표시한 159칸 중 자동 감지한 칸과 위치가 일치한 149칸의 비율입니다. 두 영역의 합집합 대비 교집합 비율(IoU)이 0.5 이상일 때 일치로 계산했습니다. 자동 감지한 163칸 중 149칸이 일치해 정밀도는 91.4%입니다.']}]},
@@ -2127,7 +2156,7 @@ function coverHTML(p,hero,list){
   const c=p.cover;
   if(c.type==='browser') return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div>${coverImage((hero&&c.hero)||(list&&c.list)||c.img,c.alt,hero,list)}</div>`;
   if(c.type==='screen') return `<div class="screen">${coverImage(c.img,c.alt,hero,list)}</div>`;
-  if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>coverImage(s,a,hero,list)).join('')}</div>`;
+  if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>'<span class="phone-shot">'+coverImage(s,a,hero,list)+'</span>').join('')}</div>`;
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
 function wcHTML(k,extra='',pad=false,home=false){const p0=P[k];const p=home&&p0.home?{...p0,...p0.home}:p0;const gh=(p.links||[]).find(l=>l[0]==='GitHub');
@@ -2341,10 +2370,15 @@ function gallerySize(src){
   const size=GALLERY_SIZES[src];
   return size?'width="'+size[0]+'" height="'+size[1]+'"':'';
 }
+// Responsive previews leave the full-resolution screenshot for the lightbox.
+function previewSrc(src){
+  const base=src.replace('img/','img/thumbs/').replace(/\.webp$/,'');
+  return 'src="'+base+'-960.webp" srcset="'+base+'-960.webp 960w, '+base+'-1440.webp 1440w" sizes="auto, (max-width:760px) 90vw, 910px"';
+}
 function tourHTML(items){
   const labels=items.map(({label},i)=>`<button type="button" data-slide="${i}" aria-current="${i===0}">${esc(label)}</button>`).join('');
   const slides=items.map(({src,title,cap},i)=>`<figure${i?' hidden':''}>
-    <button class="zoom" type="button" data-src="${src}" data-cap="${esc(title)}" aria-label="${esc(title)} 크게 보기"><img draggable="false" loading="lazy" decoding="async" src="${src}" alt="${esc(title)}">${zoomHint}</button>
+    <button class="zoom" type="button" data-src="${src}" data-cap="${esc(title)}" aria-label="${esc(title)} 크게 보기"><img draggable="false" loading="lazy" decoding="async" ${previewSrc(src)} alt="${esc(title)}">${zoomHint}</button>
     <figcaption><strong>${esc(title)}</strong><span>${esc(cap)}</span></figcaption></figure>`).join('');
   return `<div class="cs-tour" role="region" aria-label="취업지원패키지 화면" aria-roledescription="슬라이드">
     <div class="tour-labels" role="group" aria-label="화면 선택">${labels}</div>
@@ -2406,7 +2440,7 @@ function detailHTML(k){
     if(s.defs) h+=s.defsH?blk(s.defsH,dl(s.defs)):dl(s.defs);
     if(s.steps) h+=blk('처리 흐름',dl(s.steps),'blk-flow');
     if(s.bounds) h+=blk('경계',`<ul class="cs-plain">${s.bounds.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`);
-    const figs=f=>`<div class="cs-figs ${f.layout}">${f.items.map(x=>{const full=x.full||x.src;const tall=x.wide?' data-wide="1"':(x.tall||x.tallFull||x.crop)?' data-tall="1"':'';return `<figure class="${x.crop?'crop':''}${x.tall&&!x.crop?' tallthumb':''}"><button type="button" class="zoom" data-src="${full}" data-cap="${esc(x.cap)}"${tall} aria-label="${esc(x.cap)} 크게 보기"><img src="${x.src}" width="${x.w}" height="${x.h}" alt="${esc(x.cap)}" loading="lazy" decoding="async">${zoomHint}</button><figcaption>${esc(x.cap)}</figcaption></figure>`}).join('')}</div>`;
+    const figs=f=>`<div class="cs-figs ${f.layout}">${f.items.map(x=>{const full=x.full||x.src;return `<figure class="${x.crop?'crop':''}${x.tall&&!x.crop?' tallthumb':''}"><button type="button" class="zoom" data-src="${full}" data-cap="${esc(x.cap)}" aria-label="${esc(x.cap)} 크게 보기"><img ${previewSrc(x.src)} width="${x.w}" height="${x.h}" alt="${esc(x.cap)}" loading="lazy" decoding="async">${zoomHint}</button><figcaption>${esc(x.cap)}</figcaption></figure>`}).join('')}</div>`;
     {let f=(s.figs?figs(s.figs):'')+(s.figs2?figs(s.figs2):'')+(s.figs3?figs(s.figs3):'')+(s.note?`<p class="cs-note">${esc(s.note)}</p>`:'');if(f)h+=s.figsH?blk(s.figsH,f):f;}
     if(s.perf) h+=`<div class="perf">${s.perf.map(g=>`<div class="perf-g"><h3>${esc(g.t)}</h3><p class="cs-tag">${esc(g.tag)}</p><ul>${g.rows.map(([v,l,d])=>`<li><b>${esc(v)}</b><span class="pl">${esc(l)}</span><span class="pd">${esc(d)}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
     if(s.tables) h+=s.tables.map(t=>`<div class="cs-table cs-box"><h3>${esc(t.t)}</h3>${t.tag?`<p class="cs-tag">${esc(t.tag)}</p>`:''}<div class="cs-tw"><table><thead><tr>${t.head.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
@@ -2424,7 +2458,7 @@ function detailHTML(k){
     return h};
   const sid=(i)=>`sec-${k}-${i}`;
   const secs=order.map((s,i)=>`<section class="d-sec is-card" id="${sid(i)}" aria-labelledby="${sid(i)}-h"><div><h2 id="${sid(i)}-h" tabindex="-1">${esc(s.h)}</h2>${inner(s)}</div></section>`).join('');
-  const cov=`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(p.cover.alt)}"${p.cover.wide?' data-wide="1"':''} aria-label="${esc(p.cover.alt)} 전체 화면 보기">${zoomHint}</button>`:""}</div>`;
+  const cov=`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(p.cover.alt)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기">${zoomHint}</button>`:""}</div>`;
   const sum=p.summary?`<section class="cs-sum" aria-label="핵심 요약"><h2 class="cs-sum-h">핵심 요약</h2><ul>${p.summary.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>`:'';
   const toc=p.toc?`<div class="toc" role="navigation" aria-label="프로젝트 목차"><span class="toc-l">목차</span>${order.map((s,i)=>`<button type="button" class="toc-b" data-jump="${sid(i)}">${esc(s.nav||s.h)}</button>`).join('')}</div>`:'';
   return `
@@ -2449,19 +2483,100 @@ function detailHTML(k){
 `;
 }
 
-/* lightbox */
-{const lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('figcaption'),lx=lb.querySelector('.lb-x');let last=null;
- const close=()=>{if(lb.hidden)return;lb.hidden=true;setInert(false);document.documentElement.style.overflow='';if(last&&document.contains(last))last.focus()};
- lb.addEventListener('keydown',e=>trapTab(lb,e));
- lx.addEventListener('click',close);
- document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(!z)return;last=z;setInert(true,lb);lb.classList.toggle('tall',!!z.dataset.tall);lb.scrollTop=0;
-   const tour=z.closest('.cs-tour');
-   lb.classList.toggle('tour-zoom',!!tour||!!z.dataset.wide);
-   lb.classList.toggle('sheet',!!tour&&z.closest('figure').matches(':last-child'));
-   li.src=z.dataset.src;li.alt=z.dataset.cap;lc.textContent=z.dataset.cap;lb.hidden=false;lb.querySelector('figure').scrollTo(0,0);document.documentElement.style.overflow='hidden';lx.focus()});
- lb.addEventListener('click',e=>{if(e.target!==li)close()});
+/* Discourage browser save gestures without blocking page text or keyboard shortcuts. */
+for(const action of ['contextmenu','dragstart']){
+ document.addEventListener(action,e=>{
+   if(e.target.closest('img,.zoom,.lb-photo'))e.preventDefault();
+ });
+}
+
+/* Lightbox. The entire screenshot fits until the viewer explicitly zooms in. */
+{
+ const lb=document.getElementById('lb'),img=lb.querySelector('img'),caption=lb.querySelector('figcaption');
+ const stage=lb.querySelector('.lb-stage'),photo=lb.querySelector('.lb-photo');
+ const exit=lb.querySelector('.lb-close'),toggle=lb.querySelector('.lb-scale');
+ const points=new Map();
+ let last,scale=1,x=0,y=0,tap=null;
+ function paint(){
+   const dx=Math.max(0,(img.offsetWidth*scale-stage.clientWidth)/2);
+   const dy=Math.max(0,(img.offsetHeight*scale-stage.clientHeight)/2);
+   x=Math.max(-dx,Math.min(dx,x));y=Math.max(-dy,Math.min(dy,y));
+   photo.style.transform=scale===1?'':'translate('+x+'px,'+y+'px) scale('+scale+')';
+   if(lb.classList.contains('magnified')!==(scale>1)){
+     lb.classList.toggle('magnified',scale>1);
+     toggle.textContent=scale>1?'−':'+';
+     toggle.setAttribute('aria-label',scale>1?'전체 보기':'사진 확대');
+   }
+ }
+ function reset(){
+   points.clear();tap=null;scale=1;x=y=0;paint();
+ }
+ function toggleZoom(cx=0,cy=0){
+   if(scale>1){reset();return}
+   scale=3;x=cx*(1-scale);y=cy*(1-scale);paint();
+ }
+ function close(){
+   if(lb.hidden)return;
+   lb.hidden=true;reset();img.removeAttribute('src');setInert(false);
+   document.documentElement.style.overflow='';
+   if(last?.isConnected)last.focus({preventScroll:true});
+ }
+ toggle.addEventListener('click',()=>toggleZoom());
+ exit.addEventListener('click',close);
+ lb.addEventListener('keydown',e=>{
+   trapTab(lb,e);
+   if(scale===1)return;
+   const move={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key];
+   if(move){e.preventDefault();x+=move[0];y+=move[1];paint()}
+ });
+ document.addEventListener('click',e=>{
+   const z=e.target.closest('.zoom');if(!z)return;
+   last=z;setInert(true,lb);
+   const doc=z.dataset.src.startsWith('img/docai-');
+   lb.classList.toggle('doc-view',doc);toggle.hidden=!doc;
+   img.alt=caption.textContent=z.dataset.cap;img.src=z.dataset.src;
+   document.documentElement.style.overflow='hidden';lb.hidden=false;
+   caption.scrollTop=0;reset();exit.focus({preventScroll:true});
+ });
+ lb.addEventListener('click',e=>{
+   if(e.target===lb||e.target===caption||(!lb.classList.contains('doc-view')&&e.target===stage))close();
+ });
+ // Pointer coordinates are relative to the center of the fitted image.
+ function locationInStage(e){
+   const r=stage.getBoundingClientRect();
+   return {x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};
+ }
+ function gesture(){
+   const [a,b]=points.values();
+   return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:{...a,d:1};
+ }
+ stage.addEventListener('pointerdown',e=>{
+   if(toggle.hidden||e.button!==0||points.size>=2)return;
+   const p=locationInStage(e);points.set(e.pointerId,p);
+   tap=points.size===1?{...p,photo:e.target===img}:null;
+   stage.setPointerCapture(e.pointerId);
+ });
+ stage.addEventListener('pointermove',e=>{
+   if(!points.has(e.pointerId))return;
+   const before=gesture(),p=locationInStage(e);
+   points.set(e.pointerId,p);
+   if(tap&&Math.hypot(tap.x-p.x,tap.y-p.y)>6)tap=null;
+   if(points.size===1&&scale===1)return;
+   const after=gesture(),next=Math.max(1,Math.min(6,scale*after.d/before.d));
+   x=after.x+(x-before.x)*next/scale;
+   y=after.y+(y-before.y)*next/scale;
+   scale=next;paint();
+ });
+ stage.addEventListener('pointerup',e=>{
+   if(!points.delete(e.pointerId))return;
+   if(tap){if(tap.photo)toggleZoom(tap.x,tap.y);else close()}
+   tap=null;
+ });
+ stage.addEventListener('lostpointercapture',e=>{if(points.delete(e.pointerId))tap=null});
+ window.addEventListener('resize',()=>{if(!lb.hidden)reset()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- window.addEventListener('hashchange',close);}
+ window.addEventListener('hashchange',close);
+}
 /* routing */
 const views=[...document.querySelectorAll('.view')];
 function show(id){views.forEach(v=>v.hidden=v.id!==id)}
