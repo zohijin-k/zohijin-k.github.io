@@ -61,17 +61,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/noto-sans-kr.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-// 상세 링크로 들어오면 홈 사진을 미리 받지 않습니다.
 const startsOnHome=!location.hash || location.hash==='#home';
-if(startsOnHome){
-  const photo=document.createElement('link');
-  photo.rel='preload';
-  photo.as='image';
-  photo.type='image/avif';
-  photo.fetchPriority='high';
-  photo.href=matchMedia('(max-width: 1080px)').matches?'img/cats-1080.avif':'img/cats-1800.avif';
-  document.head.append(photo);
-}
 </script>
 </head>
 <body class="at-home">
@@ -1551,6 +1541,23 @@ nav .logo .cats{width:34px;height:22px;color:var(--blue)}
 .menu-btn{width:44px;height:44px;margin:0;padding:0;border-radius:50%;background:var(--bg);color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);box-shadow:0 2px 7px #00000012}
 .menu-btn:active{background:var(--tint)}
 .menu-btn svg{width:23px;height:23px}
+@media(max-width:900px){
+  .nav-theme,.menu-btn,.detail-list,.d-cover-hint,.zoom:hover .d-cover-hint{
+    border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+    box-shadow:0 1px 4px #1118200a;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+  }
+  .nav-theme,.menu-btn{background:color-mix(in srgb,var(--bg) 25%,transparent)}
+  .nav-theme:active,.menu-btn:active{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+  .detail-list,.d-cover-hint,.zoom:hover .d-cover-hint{
+    background:color-mix(in srgb,var(--bg) 58%,transparent);color:var(--fg)
+  }
+  @media(prefers-reduced-transparency:reduce){
+    .nav-theme,.menu-btn,.detail-list,.d-cover-hint,.zoom:hover .d-cover-hint{
+      background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none
+    }
+  }
+}
 @media(max-width:900px){nav .wrap:first-child,body:not(.at-home) nav .wrap:first-child{padding:9px 0;gap:6px}}
 .wc,.pf-card,.d-meta,.d-sec.is-card>div,#awards-list{background:none;border:1px solid var(--line);border-radius:10px;box-shadow:none}
 .wc:hover,.wc:active{box-shadow:none;transform:none;border-color:var(--muted)}
@@ -1757,14 +1764,13 @@ body:has(#pop:not([hidden])) #navlinks,#filters:has([data-f="awards"][aria-press
 @media(max-width:700px) and (min-height:541px){
   #v-about,#v-projects{--title-top:clamp(10px,min(17svh - 104px,50svh - 43vw - 207px),52px)}
   #v-about{display:block}
-  #v-about .pf-head,#v-projects .page-head{justify-content:center;padding-top:var(--title-top)}
+  #v-about .pf-head,#v-projects .page-head{justify-content:flex-start;padding-top:var(--title-top)}
   #v-about .pf-head{padding-bottom:12px}
-  #v-projects .page-head{flex-direction:column;align-items:center}
+  #v-projects .page-head{flex-direction:column}
   #v-projects #filters{margin-inline:auto}
   #v-about .pf-head h1,#v-projects .page-head h1{font-size:clamp(20px,5.6vw,24px);line-height:1.2}
 }
 @media(max-width:619px) and (min-height:541px) and (max-height:660px){
-  #v-about .pf-switch{margin-bottom:10px}
   #v-about .pf-head{padding-bottom:4px}
 }
 @media(max-width:359px){
@@ -1774,6 +1780,13 @@ body:has(#pop:not([hidden])) #navlinks,#filters:has([data-f="awards"][aria-press
   #v-about :is(.pf-sk,.pf-aw)>div+div{
     border-top:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
   }
+}
+@media(max-width:900px) and (min-height:541px){
+  #v-about .pf-switch{margin-bottom:calc(var(--pf-space) + clamp(8px,5svh - 24px,18px))}
+}
+@media(max-width:900px) and (max-height:540px){
+  #v-about .pf-switch{margin-bottom:0}
+  #v-about .pf-intro,#v-about .pf-row{padding-top:18px}
 }
 /* project cards: two columns, smaller type */
 .wc h3{font-size:18px}
@@ -3388,7 +3401,11 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const keys=ALL,stage=root.querySelector('.rd-stage'),dots=root.querySelector('.rd-dots'),cap=root.querySelector('.rd-cap'),auto=root.querySelector('[data-action=autoplay]');
   stage.insertAdjacentHTML('afterbegin',keys.map((k,i)=>`<a class="rd-slide" href="#${k}"${i?' hidden':''} aria-label="${esc(P[k].title)} 상세 보기"><div class="d-cover rd-cover" style="${pcs(k)}">${coverHTML(P[k],false,true)}</div></a>`).join(''));
   dots.innerHTML=keys.map((k,i)=>`<button type="button" data-i="${i}" aria-label="${esc(P[k].title)}" aria-current="${i===0}"></button>`).join('');
-  stage.querySelectorAll('.rd-slide img').forEach(im=>{if(im.srcset)im.sizes='(max-width:700px) 92vw, 800px';im.loading='eager'});
+  stage.querySelectorAll('.rd-slide img[srcset]').forEach(im=>im.sizes='(max-width:700px) 92vw, 800px');
+  if(startsOnHome)stage.querySelectorAll('.rd-slide:not([hidden]) img').forEach(im=>{
+    im.fetchPriority='high';
+    im.loading='eager';
+  });
   const fit=sl=>window.rdFit(sl.firstElementChild);
   const fitAll=()=>{stage.style.setProperty('--h',stage.clientHeight+'px');slides.forEach(fit)};
   const slides=[...stage.querySelectorAll('.rd-slide')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3396,8 +3413,21 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const show=n=>{i=(n+keys.length)%keys.length;slides.forEach((el,j)=>el.hidden=j!==i);[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===i)));
     const p=P[keys[i]];cap.href='#'+keys[i];cap.innerHTML=`<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>`;
     fit(slides[i])};
-  const tick=()=>{if(playing&&!held&&!document.hidden&&root.offsetParent!==null)show(i+1)};
-  const arm=()=>{clearInterval(timer);timer=setInterval(tick,4500)};
+  const canAdvance=()=>playing&&!held&&!document.hidden&&root.offsetParent!==null;
+  const arm=()=>{
+    clearTimeout(timer);
+    if(!playing)return;
+    // 자동 전환 직전에 다음 한 장만 준비합니다.
+    timer=setTimeout(()=>{
+      if(canAdvance()&&!navigator.connection?.saveData){
+        slides[(i+1)%slides.length].querySelectorAll('img').forEach(im=>im.loading='eager');
+      }
+      timer=setTimeout(()=>{
+        if(canAdvance())show(i+1);
+        arm();
+      },1500);
+    },3000);
+  };
   const setPlaying=on=>{playing=on;auto.classList.toggle('paused',!on);auto.setAttribute('aria-label',on?'자동 넘김 멈추기':'자동 넘김 재생')};
   root.addEventListener('click',e=>{const b=e.target.closest('[data-action],[data-i]');if(!b)return;
     if(b.dataset.action==='prev')show(i-1);else if(b.dataset.action==='next')show(i+1);else if(b.dataset.action==='autoplay'){setPlaying(!playing)}else show(Number(b.dataset.i));arm()});
