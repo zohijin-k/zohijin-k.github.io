@@ -1167,7 +1167,13 @@ main.view{max-width:960px;margin-inline:auto}
 .cs-table tbody th{font-weight:500}
 .cs-table td.n{font-family:var(--mono);font-weight:600;color:var(--blue);white-space:nowrap}
 .cs-more{margin-top:16px;font-size:15.5px}
-.cs-more summary{cursor:pointer;color:var(--fg);font-weight:600}
+.cs-more>summary{display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--fg);font-weight:600;list-style:none}
+.cs-more>summary::-webkit-details-marker,.llm>summary::-webkit-details-marker{display:none}
+.cs-more>summary::before,.llm>summary::after{
+  content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 1.7px 1.7px 0;
+  transform:rotate(-45deg)
+}
+.cs-more[open]>summary::before,.llm[open]>summary::after{transform:translateY(-2px) rotate(45deg)}
 .cs-more p{margin:8px 0 0!important;font-size:15.5px!important;color:var(--muted)}
 .cs-quote{margin:20px 0 0;padding:4px 0 4px 16px;border-left:2px solid var(--blue);font-size:17.5px;line-height:1.7}
 .d-cover{position:relative}.d-cover-zoom{position:absolute;inset:0;width:100%;border:0;background:none;cursor:zoom-in;padding:0;border-radius:inherit}
@@ -1328,9 +1334,6 @@ main.view h1[tabindex]:focus-visible{outline:none}
 .d-sec .dg-pipe p{margin:0;font-size:14.5px;line-height:1.6}
 .d-sec .dg-pipe .dg-zh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:6px;font-size:13.5px;font-weight:600;color:var(--fg)}
 .d-sec .dg-pipe .llm summary.dg-zh{margin:0;padding:12px 4px 12px 0;cursor:pointer;list-style:none;flex-wrap:nowrap;justify-content:space-between}
-.llm summary::-webkit-details-marker{display:none}
-.llm summary::after{content:"";flex:none;width:7px;height:7px;border:solid var(--blue);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.llm[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .llm summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:10px}
 .dg-llm .llm p{padding:6px 0 12px}
 .dg-engine{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -1466,6 +1469,12 @@ body:has(#pop:not([hidden]),.sheet.open) .detail-list{visibility:hidden}
   .detail-list{animation:list-in .2s ease-out;transition:scale .18s ease}
   .detail-list:active{scale:.94}
   @keyframes list-in{from{opacity:0;translate:0 6px}}
+}
+@media(max-width:900px){
+  .detail-list:not(.touch-visible):not(:focus-visible){opacity:0;pointer-events:none;animation:none}
+  @media(prefers-reduced-motion:no-preference){
+    .detail-list{animation:none;transition:opacity .16s ease,scale .18s ease}
+  }
 }
 .nav-theme:focus-visible,.detail-list:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 @media(hover:hover){
@@ -3209,6 +3218,21 @@ const views=[...document.querySelectorAll('.view')];
 function show(id){views.forEach(v=>v.hidden=v.id!==id)}
 let lastView='',projScroll=0;
 let listObserver;
+const detailView=document.getElementById('v-detail');
+const mobileDetail=matchMedia('(max-width:900px)');
+let hideLinkTimer;
+detailView.addEventListener('touchstart',()=>{
+  if(!mobileDetail.matches)return;
+  clearTimeout(hideLinkTimer);
+  detailView.querySelector('.detail-list')?.classList.add('touch-visible');
+},{passive:true});
+function scheduleLinkHide(event){
+  if(event.touches.length)return;
+  const link=detailView.querySelector('.detail-list.touch-visible');
+  if(link)hideLinkTimer=setTimeout(()=>link.classList.remove('touch-visible'),1400);
+}
+detailView.addEventListener('touchend',scheduleLinkHide,{passive:true});
+detailView.addEventListener('touchcancel',scheduleLinkHide,{passive:true});
 function watchListLinks(){
   if(!('IntersectionObserver' in window))return;
   const detail=document.getElementById('v-detail');
