@@ -1779,9 +1779,31 @@ body:has(#pop:not([hidden])) #navlinks,#filters:has([data-f="awards"][aria-press
 @media(max-width:900px){
   #v-about .pf-summary p,#v-about .pf-info{line-height:1.8}
   #v-about .pf-sk span,#v-about .pf-sk li,#v-about .pf-aw div{line-height:1.65}
-  #v-about :is(.pf-sk,.pf-aw)>div+div{
-    border-top:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
+  #v-about .pf-sk>div{row-gap:3px;padding-block:clamp(7px,2svh - 7px,12px)}
+  #v-about .pf-sk span{font-size:15px}
+  #v-about .pf-sk ul{column-gap:16px;overflow:hidden}
+  #v-about .pf-sk li{position:relative;font-size:14px;color:color-mix(in srgb,var(--fg) 72%,var(--muted))}
+  #v-about .pf-sk li+li::before{content:"·";position:absolute;left:-10px;color:var(--muted)}
+  #v-about .pf-sk>div+div,#v-about .pf-aw details+details{
+    border-top:1px solid color-mix(in srgb,var(--fg) 10%,transparent)
   }
+  #v-about .pf-aw details{break-inside:avoid}
+  #v-about .pf-aw summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:13px 0;cursor:pointer
+  }
+  #v-about .pf-aw details:first-child summary{padding-top:0}
+  #v-about .pf-aw summary::-webkit-details-marker{display:none}
+  #v-about .pf-aw summary::after{
+    content:"";width:7px;height:7px;transform:rotate(-45deg);flex:none;margin-right:5px;
+    border:solid var(--muted);border-width:0 1.5px 1.5px 0
+  }
+  #v-about .pf-aw details[open] summary::after{transform:rotate(45deg)}
+  #v-about .pf-aw summary b{display:block;font-size:15px;line-height:1.5;font-weight:600}
+  #v-about .pf-aw summary small{display:block;font-size:13px;line-height:1.55;color:var(--muted);margin-top:3px}
+  #v-about .pf-aw details>div[data-short]{display:block;font-size:14px;line-height:1.7;color:var(--muted);padding:0 0 13px}
+  #v-about .pf-aw details .y{display:none}
+  #v-about .pf-aw details .p{margin-left:8px}
 }
 @media(max-width:640px) and (max-height:740px),(max-width:900px) and (max-height:540px){
   #v-about .pf-summary p,#v-about .pf-info{line-height:1.6}
@@ -1929,15 +1951,15 @@ body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{display:flex;gap:20
  #v-home .rd-cap b{font-size:15px}
  #v-home .rd-ctl{max-width:100%}
  #v-home .rd-dots button{width:min(6.2vw,23px)}
- body:is(.at-home,:has(#v-about:not([hidden]))) .foot-bot{justify-content:center;gap:4px 12px;padding:clamp(12px,2.8svh,26px) 0 clamp(4px,1.6svh,16px)}
- body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{width:100%;justify-content:center;margin:0}
 }
-
-@media(max-width:700px) and (max-height:650px){
- body:is(.at-home,:has(#v-about:not([hidden]))) .foot-bot{padding-block:12px 4px}
-}
-@media(max-width:359px) and (max-height:610px){
- body:has(#v-about:not([hidden]) [aria-controls="pf-bio"][aria-pressed="true"]) .home-contact{display:none}
+@media(max-width:900px){
+  footer .sig svg,footer .logo .cats,footer .foot-cat,footer .foot-school{display:none}
+  body:is(.at-home,:has(#v-about:not([hidden]))) .foot-bot{
+    flex-wrap:nowrap;white-space:nowrap;gap:8px;
+    padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))
+  }
+  body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{gap:clamp(10px,4vw,20px)}
+  .home-contact a{min-width:32px;justify-content:center}
 }
 @media(min-width:701px){
  #v-home{width:calc(100% - 64px)}
@@ -2148,19 +2170,44 @@ nav:not(:has(.sheet.open)){background:var(--surface);-webkit-backdrop-filter:non
     <div class="pf-aww">
       <h2 class="pf-t">Awards</h2>
       <div class="pf-aw">
-    <div><span class="y">2026</span><span>전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발)</span><a class="p" href="#docai">OCR·Document AI</a></div>
-    <div><span class="y">2026</span><span>2026학년도 2학기 SW캡스톤디자인 경진대회 장려상</span><a class="p" href="#docai">OCR·Document AI</a></div>
-     <div><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
-    <div><span class="y">2026</span><span>제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문) 우수상 (한국무역보험공사 사장상)</span><a class="p" href="#eaai">EAAI</a></div>
-    <div><span class="y">2026</span><span>2026 JBNU AI·SW 경진대회 (SW부문) 동상</span><a class="p" href="#speakup">SpeakUp</a></div>
-    <div><span class="y">2026</span><span>제3회 호남권 SW창업 아이디어 경진대회 장려상</span><span class="p">J:ON</span></div>
-    <div><span class="y">2025</span><span>2025 오픈소스 SW 아이디어 해커톤 캠프 우수상</span><span class="p">Toss-Talk</span></div>
+        <div data-short="전북특별자치도지사 표창"><span class="y">2026</span><span>전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발)</span><a class="p" href="#docai">OCR·Document AI</a></div>
+        <div data-short="SW캡스톤디자인 경진대회 장려상"><span class="y">2026</span><span>2026학년도 2학기 SW캡스톤디자인 경진대회 장려상</span><a class="p" href="#docai">OCR·Document AI</a></div>
+        <div data-short="오픈소스 SW 해커톤 최우수상"><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
+        <div data-short="산업통상부 공공데이터 공모전 우수상"><span class="y">2026</span><span>제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문) 우수상 (한국무역보험공사 사장상)</span><a class="p" href="#eaai">EAAI</a></div>
+        <div data-short="JBNU AI·SW 경진대회 동상"><span class="y">2026</span><span>2026 JBNU AI·SW 경진대회 (SW부문) 동상</span><a class="p" href="#speakup">SpeakUp</a></div>
+        <div data-short="호남권 SW창업 경진대회 장려상"><span class="y">2026</span><span>제3회 호남권 SW창업 아이디어 경진대회 장려상</span><span class="p">J:ON</span></div>
+        <div data-short="오픈소스 SW 해커톤 우수상"><span class="y">2025</span><span>2025 오픈소스 SW 아이디어 해커톤 캠프 우수상</span><span class="p">Toss-Talk</span></div>
       </div>
     </div>
   </section>
   </div>
 
   <script>
+    // Reuse the full award names and project links when switching layouts.
+    const compactAwards = matchMedia('(max-width:900px)');
+    function updateAwardLayout() {
+      const list = document.querySelector('#pf-awards .pf-aw');
+      if (!compactAwards.matches) {
+        list.querySelectorAll('details').forEach(item => item.replaceWith(item.querySelector('[data-short]')));
+        return;
+      }
+      for (const row of list.querySelectorAll(':scope > [data-short]')) {
+        const item = document.createElement('details');
+        const summary = document.createElement('summary');
+        const label = document.createElement('span');
+        const title = document.createElement('b');
+        const meta = document.createElement('small');
+        title.textContent = row.dataset.short;
+        meta.textContent = row.querySelector('.y').textContent + ' · ' + row.querySelector('.p').textContent;
+        label.append(title, meta);
+        summary.append(label);
+        row.replaceWith(item);
+        item.append(summary, row);
+      }
+    }
+    compactAwards.addEventListener('change', updateAwardLayout);
+    updateAwardLayout();
+
     document.querySelector('#v-about .pf-switch').addEventListener('click', event => {
       const selected = event.target.closest('button');
       if (!selected) return;
@@ -2230,7 +2277,7 @@ nav:not(:has(.sheet.open)){background:var(--surface);-webkit-backdrop-filter:non
     </div>
     <button type="button" class="top-link" id="toTop"><svg viewBox="-9 -9 18 22" fill="currentColor" aria-hidden="true"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></svg>맨 위로</button>
   </div>
-  <div class="foot-bot"><span class="sig"><svg viewBox="0 0 70 52" aria-hidden="true"><path fill="currentColor" d="M9.5 14 L10.5 1.5 L19.5 7.6 Q23 6.8 26.5 7.6 L35.5 1.5 L36.5 14 Q38.5 18.5 37 23 Q35.6 26.6 32.2 28.4 Q40.5 33.5 41.5 43 Q42 49 39 51.5 L7 51.5 Q4 49 4.5 43 Q5.5 33.5 13.8 28.4 Q10.4 26.6 9 23 Q7.5 18.5 9.5 14 Z"/><g fill="currentColor" class="kc" stroke-width="2.6" stroke-linejoin="round"><path d="M38 36.5 Q44 33.5 51 34.5 Q62 36 65.5 43.5 Q67.5 48.5 64.5 51.5 L36 51.5 Q34 47 35 42.5 Q35.8 39 38 36.5 Z"/><path transform="rotate(-24 47 30)" d="M38.8 25.5 L39.8 16.5 L45.6 21 Q47.6 20.4 49.6 21 L55.4 16.5 L56.4 25.5 Q57.8 28.5 56.6 31.5 Q54.6 35.6 47.6 35.6 Q40.6 35.6 38.6 31.5 Q37.4 28.5 38.8 25.5 Z"/></g></svg>© 2026 조이진</span><span>전북대학교 컴퓨터인공지능학부</span><span class="home-contact"><a href="mailto:se1106@jbnu.ac.kr">Email</a><a href="https://github.com/zohijin-k" target="_blank" rel="noopener">GitHub</a><a href="files/cv-ko.pdf" target="_blank" rel="noopener">CV</a></span></div>
+  <div class="foot-bot"><span class="sig"><svg viewBox="0 0 70 52" aria-hidden="true"><path fill="currentColor" d="M9.5 14 L10.5 1.5 L19.5 7.6 Q23 6.8 26.5 7.6 L35.5 1.5 L36.5 14 Q38.5 18.5 37 23 Q35.6 26.6 32.2 28.4 Q40.5 33.5 41.5 43 Q42 49 39 51.5 L7 51.5 Q4 49 4.5 43 Q5.5 33.5 13.8 28.4 Q10.4 26.6 9 23 Q7.5 18.5 9.5 14 Z"/><g fill="currentColor" class="kc" stroke-width="2.6" stroke-linejoin="round"><path d="M38 36.5 Q44 33.5 51 34.5 Q62 36 65.5 43.5 Q67.5 48.5 64.5 51.5 L36 51.5 Q34 47 35 42.5 Q35.8 39 38 36.5 Z"/><path transform="rotate(-24 47 30)" d="M38.8 25.5 L39.8 16.5 L45.6 21 Q47.6 20.4 49.6 21 L55.4 16.5 L56.4 25.5 Q57.8 28.5 56.6 31.5 Q54.6 35.6 47.6 35.6 Q40.6 35.6 38.6 31.5 Q37.4 28.5 38.8 25.5 Z"/></g></svg>© 2026 조이진</span><span class="foot-school">전북대학교 컴퓨터인공지능학부</span><span class="home-contact"><a href="mailto:se1106@jbnu.ac.kr">Email</a><a href="https://github.com/zohijin-k" target="_blank" rel="noopener">GitHub</a><a href="files/cv-ko.pdf" target="_blank" rel="noopener">CV</a></span></div>
 </footer>
 
 <script>
