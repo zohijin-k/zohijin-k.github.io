@@ -2779,7 +2779,7 @@ let popReturn=null;
 const canFocus=el=>{if(!el||!document.contains(el)||el.closest('[hidden],[inert]'))return false;if(!el.getClientRects().length)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&!el.disabled};
 const setPop=o=>{const was=!pop.hidden;pop.hidden=!o;scrim.hidden=!(o||sheet.classList.contains('open'));
  if(o&&!was){popReturn=document.activeElement;setInert(true,pop);requestAnimationFrame(()=>pop.querySelector('.pop-x').focus())}
- else if(!o&&was){setInert(false);const r=popReturn;popReturn=null;const ok=canFocus(r)?r:canFocus(mb)?mb:document.querySelector('#navlinks [data-contact]');if(ok)ok.focus();if(pop.contains(document.activeElement))document.activeElement.blur()}};
+ else if(!o&&was){setInert(false);const r=popReturn;popReturn=null;const ok=canFocus(r)?r:canFocus(mb)?mb:document.querySelector('#navlinks [data-contact]');if(ok)ok.focus({preventScroll:true});if(pop.contains(document.activeElement))document.activeElement.blur()}};
 mb.addEventListener('click',e=>{e.stopPropagation();setPop(false);setSheet(!sheet.classList.contains('open'))});
 scrim.addEventListener('click',()=>{setSheet(false);setPop(false)});
 pop.addEventListener('click',e=>e.stopPropagation());
