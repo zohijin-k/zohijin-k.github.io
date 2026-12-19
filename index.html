@@ -1887,8 +1887,13 @@ body:has(#pop:not([hidden])) .scrim{background:rgba(17,20,19,.26);-webkit-backdr
 #pop .mail-link{color:inherit;text-decoration:none}
 #pop .copy,#pop .cv2 a{color:var(--fg)}
 #pop .cv2 a{filter:grayscale(1)}
-#pop .cv2 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-#pop .copy,#pop .cv2 a,#pop .cv2 a:hover{padding:7px 13px;font-size:12.5px}
+#pop .copy{display:grid;place-items:center;width:40px;height:40px;padding:0}
+#pop .copy svg{width:20px;height:20px}
+#pop .copy .copy-check,#pop .copy.copied .copy-pages{display:none}
+#pop .copy.copied .copy-check{display:block}
+#pop .copy [role="status"]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pop .copy:focus-visible,#pop .cv2 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#pop .cv2 a,#pop .cv2 a:hover{padding:7px 13px;font-size:12.5px}
 @media (prefers-reduced-motion:no-preference){
 #pop:not([hidden]){animation:popin .34s cubic-bezier(.22,1.2,.36,1)}
 #pop a.pc>.go::after{transition:translate .25s cubic-bezier(.22,1.4,.3,1)}
@@ -1909,7 +1914,7 @@ body:has(#pop:not([hidden])) .scrim{background:rgba(17,20,19,.26);-webkit-backdr
   #pop .pc small{font-size:12px}
   #pop .pc b{font-size:17px}
   #pop a.pc>.go::after{font-size:21px}
-  #pop .copy,#pop .cv2 a,#pop .cv2 a:hover{padding:10px 16px;font-size:14px}
+  #pop .cv2 a,#pop .cv2 a:hover{padding:10px 16px;font-size:14px}
 }
 @media (max-width:640px),(max-width:900px) and (max-height:500px){
   html:has(#pop:not([hidden])){overflow:hidden}
@@ -1934,7 +1939,7 @@ body:has(#pop:not([hidden])) .scrim{background:rgba(17,20,19,.26);-webkit-backdr
   #pop .contact-mail small{letter-spacing:0;text-transform:none;font-size:13px;font-weight:400}
   #pop .mail-link{display:inline-block;color:var(--blue);padding:3px 0}
   #pop .contact-mail .mail{font-size:clamp(15px,4.2vw,17px);font-weight:500}
-  #pop .copy{min-height:42px;padding:0 12px;background:var(--bg);border:1px solid var(--line);box-shadow:none}
+  #pop .copy{width:44px;height:44px;background:var(--bg);border:1px solid var(--line);box-shadow:none}
   #pop .contact-cv,#pop .cv2{display:contents}
   #pop a.pc,#pop .cv2 a,#pop .cv2 a:hover{
     display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
@@ -2126,7 +2131,13 @@ nav:not(:has(.sheet.open)){background:var(--surface);-webkit-backdrop-filter:non
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
   <div class="pop-h"><h3 id="pop-t">Contact</h3><button type="button" class="pop-x" aria-label="연락처 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
   <div class="contact-intro"><strong>조이진 <span lang="en">Ijin Jo</span></strong><span>전북대학교 컴퓨터인공지능학부</span></div>
-  <div class="pc contact-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><div><small>Email</small><a class="mail-link" href="mailto:se1106@jbnu.ac.kr"><b class="mail">se1106@jbnu.ac.kr</b></a></div><button type="button" class="copy" data-copy="se1106@jbnu.ac.kr">Copy</button></div>
+  <div class="pc contact-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><div><small>Email</small><a class="mail-link" href="mailto:se1106@jbnu.ac.kr"><b class="mail">se1106@jbnu.ac.kr</b></a></div><button type="button" class="copy" data-copy="se1106@jbnu.ac.kr" aria-label="이메일 주소 복사" title="이메일 주소 복사">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <g class="copy-pages"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5a2 2 0 0 0-2 2v8.7a1.8 1.8 0 0 0 1.8 1.8H5"/></g>
+      <path class="copy-check" d="m5 12 4.5 4.5L19 7"/>
+    </svg>
+    <span role="status"></span>
+  </button></div>
   <a class="pc" href="https://github.com/zohijin-k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><div><small>GitHub</small><b>zohijin-k</b></div><span class="go">Open ↗</span></a>
   <div class="pc contact-cv"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><use href="#contact-file"/></svg><div><small>CV</small><b>이력서 PDF</b></div><span class="go cv2"><a href="files/cv-ko.pdf" target="_blank" rel="noopener" aria-label="이력서 국문 PDF 열기"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#contact-file"/></svg><span class="cv-label">국문 CV</span><span class="cv-text">국문 ↗</span></a><a href="files/cv-en.pdf" target="_blank" rel="noopener" aria-label="CV English PDF open"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#contact-file"/></svg><span class="cv-label">English CV</span><span class="cv-text">English ↗</span></a></span></div>
 </div>
@@ -3237,13 +3248,29 @@ document.getElementById('toTop').addEventListener('click',e=>{
 document.querySelectorAll('.logo').forEach(l=>l.addEventListener('pointerdown',()=>{l.classList.remove('nod');void l.offsetWidth;l.classList.add('nod');setTimeout(()=>l.classList.remove('nod'),950)}));
 
 /* copy */
-document.querySelectorAll('.copy').forEach(cb=>cb.addEventListener('click',()=>{
-  const t=cb.dataset.copy, mail=cb.closest('div').querySelector('.mail')||cb.previousElementSibling;
-  const orig=cb.dataset.label||(cb.dataset.label=cb.textContent);
-  const done=()=>{cb.textContent='복사됨';setTimeout(()=>cb.textContent=orig,1600)};
-  const fallback=()=>{const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨'};
-  try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
-}));
+const copyEmail=document.querySelector('#pop .copy');
+let copyTimer;
+copyEmail.addEventListener('click',async()=>{
+  const status=copyEmail.querySelector('[role="status"]');
+  try{
+    await navigator.clipboard.writeText(copyEmail.dataset.copy);
+    copyEmail.classList.add('copied');
+    status.textContent='이메일 주소를 복사했습니다.';
+  }catch{
+    copyEmail.classList.remove('copied');
+    const range=document.createRange();
+    range.selectNodeContents(document.querySelector('#pop .mail'));
+    const selection=getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent='이메일 주소를 선택했습니다. 직접 복사해 주세요.';
+  }
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(()=>{
+    copyEmail.classList.remove('copied');
+    status.textContent='';
+  },1600);
+});
 
 /* theme toggle */
 {const btn=document.getElementById('theme-btn'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
