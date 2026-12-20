@@ -1172,6 +1172,11 @@ body.at-home #toTop{display:none}
   #toTop{width:44px;height:44px;margin:-12px -13px -12px 0}
   .ft-me b{font-size:12.5px;line-height:1.5}
 }
+/* 모바일 홈에서는 하단을 메뉴 바로 위까지 내립니다. */
+@media(max-width:900px) and (min-height:611px){
+  body.at-home{padding-bottom:calc(var(--dock-height) + var(--dock-edge) + 6px)}
+  body.at-home>footer.wrap{padding-block:10px 0}
+}
 @media(max-width:900px) and (max-height:610px){footer.wrap{padding-block:4px}body.at-home .cat-seat use{display:none}}
 
 /* 상단·본문·하단의 좌우 시작선을 프로젝트 목록 폭에 맞춥니다. */
