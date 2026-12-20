@@ -51,7 +51,7 @@ KO = dict(
         "stepnav": ("StepNav · 대학생 지원제도 탐색", "개인 프로젝트 · 기획 및 개발", "2026", [
             "학생의 학기·거주지 등을 공고 조건과 대조해 신청 가능 여부와 추가 확인이 필요한 항목을 근거와 함께 보여 줍니다.",
             "공고에 명시된 선행 조건을 기준으로 위상 정렬을 적용하고, 조건이 서로 맞물려 신청 순서를 정할 수 없는 경우를 탐지했습니다.",
-            "전국 장학 자료 1,944건을 수집했습니다. 2026년 12월 15일 기준 모집 중인 후보 14건을 검토해 13건을 발행하고, 미승인 자료가 섞이면 빌드가 중단되도록 했습니다.",
+            "전국 장학 자료 1,944건을 수집했습니다. 후보 14건을 검토해 13건을 발행하고, 미승인 자료가 섞이면 빌드가 중단되도록 했습니다.",
         ]),
         "tripick": ("TRIPICK · 여행 코스 검증 서비스", "팀 프로젝트 · 앱·웹·백엔드 개발 및 출시 담당", "2026", [
             "GPS 위치 기능을 제외한 앱과 웹, 백엔드를 개발하고 Android 앱을 원스토어에 출시했습니다.",
@@ -102,7 +102,7 @@ EN = dict(
         "stepnav": ("StepNav · Student Support Finder", "Solo project · Product design and development", "2026", [
             "Matched students’ academic and residency details against eligibility rules and explained which conditions required further review.",
             "Ordered applications by verified prerequisites and detected circular dependencies.",
-            "Collected 1,944 scholarship records. Reviewed 14 open opportunities and published 13 as of Dec 15, 2026. Blocked builds containing unapproved entries.",
+            "Collected 1,944 scholarship records. Reviewed 14 candidates and published 13 on Dec 15, 2026. Blocked builds containing unapproved entries.",
         ]),
         "tripick": ("TRIPICK · Travel Route Reviews", "Team project · App, web and backend development", "2026", [
             "Built the mobile app, website and backend, excluding GPS tracking. Released the Android app on ONE store.",
