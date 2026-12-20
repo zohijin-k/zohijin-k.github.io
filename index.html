@@ -321,10 +321,6 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .pr .mono{color:var(--brand);font-size:12px;padding-top:4px}
 .pr h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
 .pr p{color:var(--muted);font-size:14.5px}
-.awards{margin-top:72px;border-top:1px solid var(--fg)}
-.awards div{display:grid;grid-template-columns:6em minmax(0,1fr) 10em;gap:24px;padding-block:18px;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
-.awards .y{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.awards .p{color:var(--muted);text-align:right;font-size:14px}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -456,7 +452,6 @@ footer.wrap{margin-top:120px}
   .skills{grid-template-columns:minmax(0,1fr)}
   .contact{grid-template-columns:minmax(0,1fr);padding:36px 24px}
   .bigcircle{width:72px;height:72px}
-  .awards div{grid-template-columns:minmax(0,1fr);gap:2px}.awards .p{text-align:left}
   .sec{padding-block:80px 24px}
   .next{grid-template-columns:minmax(0,1fr);padding:28px 24px}
 }
@@ -481,7 +476,6 @@ footer.wrap{margin-top:120px}
 </style>
 <style>
 /* ---- v2: 다중 페이지 내비게이션 ---- */
-.awards a.p{text-decoration:none;color:var(--brand)}
 .scrim{position:fixed;inset:0;background:rgba(17,20,19,.32);z-index:15}
 @media (max-width:900px){
   nav{z-index:25}
@@ -489,15 +483,6 @@ footer.wrap{margin-top:120px}
   #v-home .rd-stage{touch-action:pan-y pinch-zoom;margin-inline:-16px;overflow:hidden;overflow:clip visible}
   #v-home .rd-slide{animation:none;will-change:transform}
   #v-home .rd-stage .rd-circle{display:none}
-  /* 화살표는 조작 줄 양 끝에, 점은 지금 위치 주변 다섯 개만 보입니다. */
-  #v-home .rd-ctl{width:100%;max-width:440px}
-  #v-home .rd-step{display:grid}
-  #v-home .rd-step[data-action=prev]{margin-right:auto}
-  #v-home .rd-step[data-action=next]{margin-left:auto}
-  #v-home .rd-dots .far{display:none}
-  #v-home .rd-dots .rd-more{display:grid}
-  #v-home .rd-dots .rd-more:disabled{visibility:hidden}
-  #v-home .rd-dots .rd-more::before{width:3px;height:3px;box-shadow:-5px 0 currentColor,5px 0 currentColor;background:currentColor;color:color-mix(in srgb,var(--fg) 55%,var(--bg))}
 }
 @media (hover:none){
   #v-home .rd-circle:hover{background:var(--surface);border-color:var(--line)}
@@ -710,7 +695,6 @@ header.page-head span.count{font-size:12px;font-weight:500;letter-spacing:.08em;
   .about .intro p+p{font-size:14.5px}
   .pr h3{font-size:16.5px}
   .pr p{font-size:13.5px}
-  .awards div{font-size:14px}
   .rd{font-size:14px}
   .pg h3{font-size:19px}
   .c-rows div{font-size:15px}
@@ -814,10 +798,8 @@ main.view{max-width:960px;margin-inline:auto}
 /* page heads */
 .page-head{padding-block:40px 24px}
 /* projects: awards list as card */
-#awards-list{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px;margin:0 0 24px!important}
-#awards-list div:last-child{border-bottom:0}
-.awards a.p,.htab a.p{color:var(--muted);text-decoration:none;transition:color .2s}
-.awards a.p:hover,.htab a.p:hover{color:var(--brand)}
+.htab a.p{color:var(--muted);text-decoration:none;transition:color .2s}
+.htab a.p:hover{color:var(--brand)}
 
 /* detail */
 .d-head{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 24px}
@@ -836,7 +818,7 @@ main.view{max-width:960px;margin-inline:auto}
 .c-rows a{color:var(--fg);font-weight:600;transition:color .2s}.c-rows a:hover{color:var(--brand)}
 @media (max-width:680px){
  .d-sec.is-card>div{padding:16px 16px 14px}
- .d-meta,#v-contact .c-rows,#awards-list{padding:2px 16px}
+ .d-meta,#v-contact .c-rows{padding:2px 16px}
  .d-cover{padding:20px 16px 0;aspect-ratio:4/3}
 }
 
@@ -857,11 +839,11 @@ main.view{max-width:960px;margin-inline:auto}
 /* cards: no "more" label, accent on press */
 .wc-foot{justify-content:flex-start}
 .wc-tags{text-align:left}
-.wc,.awards a.p,.htab a.p,.d-meta a,.back{-webkit-tap-highlight-color:transparent}
+.wc,.htab a.p,.d-meta a,.back{-webkit-tap-highlight-color:transparent}
 .wc:active,.wc:focus-visible{border-color:var(--brand);background:var(--surface)}
 .wc:active h3,.wc:focus-visible h3{color:var(--brand)}
 .wc:active{transform:translateY(0);box-shadow:var(--card-sh)}
-.awards a.p:active,.htab a.p:active,.d-meta a:active,.back:active{color:var(--brand)}
+.htab a.p:active,.d-meta a:active,.back:active{color:var(--brand)}
 @media (max-width:680px){.wc-tags{display:block}}
 /* detail: back to list */
 .d-end{display:flex;justify-content:flex-start;margin:40px 0 8px}
@@ -1440,11 +1422,11 @@ body:has(#pop:not([hidden])) .detail-list{visibility:hidden}
 }
 /* clean pass: soft borderless cards, an underline for the current page, hairline rules, one pill style */
 :root{--lg-card:0 0 0 1px var(--line);--lg-card-h:var(--control-shadow)}
-.wc,.d-meta,.d-sec.is-card>div,#awards-list,.d-cover{border-color:transparent;border-radius:20px;box-shadow:var(--lg-card)}
+.wc,.d-meta,.d-sec.is-card>div,.d-cover{border-color:transparent;border-radius:20px;box-shadow:var(--lg-card)}
 .wc:hover{border-color:transparent;box-shadow:var(--lg-card-h)}
 .wc:active{box-shadow:var(--lg-card)}
 .wc .cover{border-color:transparent;border-radius:14px}
-@media (max-width:640px){.wc,.d-meta,.d-sec.is-card>div,#awards-list,.d-cover{border-radius:16px}.wc .cover{border-radius:11px}}
+@media (max-width:640px){.wc,.d-meta,.d-sec.is-card>div,.d-cover{border-radius:16px}.wc .cover{border-radius:11px}}
 #v-home .hsec-h{border-top-color:var(--line)}
 .filters button{border-color:transparent;color:var(--fg);background:var(--lg-bg);box-shadow:var(--lg-sh-s)}
 .filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
@@ -1466,7 +1448,7 @@ nav .logo .cats{width:34px;height:22px}
 .logo .lt b{font-size:15px;font-weight:700;letter-spacing:.09em}
 .logo .lt small{font-size:11px;letter-spacing:.05em;font-style:italic;font-weight:400}
 @media(max-width:900px){nav .wrap:first-child,body:not(.at-home) nav .wrap:first-child{padding:9px 0;gap:6px}}
-.wc,.d-meta,.d-sec.is-card>div,#awards-list{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.wc,.d-meta,.d-sec.is-card>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:none}
 .wc:hover,.wc:active{box-shadow:none;transform:none;border-color:var(--muted)}
 .wc-gh,.wc-gh:hover{color:var(--brand);background:none;box-shadow:none}
 .page-head{padding-block:34px 22px}
@@ -1582,6 +1564,35 @@ body:has(#pop:not([hidden])) #navlinks>[aria-current]{color:var(--secondary)}
   #navlinks>a[aria-current],#filters button[aria-pressed="true"]{outline:2px solid Highlight}
 }
 
+/* Awards: 받은 상을 글로 적고 바로 아래에 해당 프로젝트의 작은 카드를 둡니다. */
+#list-projects[hidden],#awards-list[hidden]{display:none}
+body:has(#v-projects:not([hidden]) #awards-list:not([hidden])){background-image:none}
+#awards-list{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
+.aw-set{display:grid;grid-template-columns:minmax(0,1fr);row-gap:14px}
+.aw-set+.aw-set{padding-top:24px;border-top:1px solid var(--line)}
+.aw-set ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.aw-set li{font-size:13.5px;line-height:1.55;color:var(--muted)}
+.aw-set li b{display:block;font-size:16px;font-weight:600;letter-spacing:-.015em;color:var(--fg)}
+.aw-set li time{margin-right:7px}
+.aw-set>p{font-size:13.5px;color:var(--muted)}
+.aw-set>p b{margin-right:7px;font-weight:600;color:var(--fg)}
+.aw-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;align-self:start;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.aw-card img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px}
+.aw-card b,.aw-card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-card b{font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.02em}
+.aw-card small{margin-top:1px;font-size:13px;color:var(--muted)}
+.aw-card .wc-meta{display:block;margin-top:5px;font-size:12.5px}
+.aw-card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media(hover:hover){.aw-card:hover{border-color:var(--brand)}}
+@media(max-width:680px){
+  #awards-list{gap:22px}
+  .aw-set+.aw-set{padding-top:22px}
+  .aw-set{row-gap:12px}
+  .aw-card{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .aw-card b{font-size:15px;letter-spacing:-.035em}
+  .aw-card small{font-size:12.5px}
+  .aw-card .wc-meta{margin-top:3px;font-size:12px}
+}
 /* Project grid and heading margins */
 #v-projects{
   --title-width:1240px;--title-inset:0px;--title-top:clamp(10px,7svh - 40px,42px);
@@ -1764,7 +1775,6 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 .rd-auto svg{width:15px;height:15px;stroke-width:3}
 .rd-auto .i-play{display:none;fill:currentColor;stroke-width:1.5}
 .rd-auto.paused .i-play{display:block}.rd-auto.paused .i-pause{display:none}
-.rd-step,.rd-dots .rd-more{display:none}
 @keyframes rdfade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
 .rd-slide{animation:rdfade .55s cubic-bezier(.32,.72,0,1)}
@@ -1994,7 +2004,7 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
   @keyframes popin{from{opacity:0;translate:-50% 24px}}
 }
 @media (prefers-reduced-transparency:reduce){
-.wc,.d-meta,.d-sec.is-card>div,#awards-list{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+.wc,.d-meta,.d-sec.is-card>div{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
 .nav-theme,.detail-list{background:var(--bg)}
 .nav-links,.nav-theme,.detail-list,.rd-circle{-webkit-backdrop-filter:none;backdrop-filter:none}
 #pop{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -2051,10 +2061,8 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
     <figcaption>
       <a class="rd-cap" href="#projects"></a>
       <div class="rd-ctl">
-        <button type="button" class="rd-circle rd-step" data-action="prev" aria-label="이전 프로젝트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="rd-dots" role="group" aria-label="프로젝트 선택"></div>
         <button type="button" class="rd-circle rd-auto" data-action="autoplay" aria-label="자동 넘김 멈추기"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg></button>
-        <button type="button" class="rd-circle rd-step" data-action="next" aria-label="다음 프로젝트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </figcaption>
   </figure>
@@ -2177,14 +2185,40 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
       <button type="button" data-f="awards" aria-pressed="false">Awards <small></small></button>
     </div>
   </header>
-  <div class="awards" id="awards-list" style="margin:0 0 72px" hidden>
-    <div><span class="y">2026</span><span>전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발)</span><a class="p" href="#docai">OCR·Document AI</a></div>
-    <div><span class="y">2026</span><span>2026학년도 2학기 SW캡스톤디자인 경진대회 장려상</span><a class="p" href="#docai">OCR·Document AI</a></div>
-     <div><span class="y">2026</span><span>2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)</span><a class="p" href="#chaeum">채움</a></div>
-    <div><span class="y">2026</span><span>제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문) 우수상 (한국무역보험공사 사장상)</span><a class="p" href="#eaai">EAAI</a></div>
-    <div><span class="y">2026</span><span>2026 JBNU AI·SW 경진대회 (SW부문) 동상</span><a class="p" href="#speakup">SpeakUp</a></div>
-    <div><span class="y">2026</span><span>제3회 호남권 SW창업 아이디어 경진대회 장려상</span><span class="p">J:ON</span></div>
-    <div><span class="y">2025</span><span>2025 오픈소스 SW 아이디어 해커톤 캠프 우수상</span><span class="p">Toss-Talk</span></div>
+  <div id="awards-list" hidden>
+    <section class="aw-set" data-k="docai">
+      <ul>
+        <li><b>전북특별자치도지사 표창</b><time datetime="2026">2026</time>「전북청년 함께 두배적금 사업」 신청 프로그램 개발</li>
+        <li><b>장려상</b>2026학년도 2학기 SW캡스톤디자인 경진대회</li>
+      </ul>
+    </section>
+    <section class="aw-set" data-k="chaeum">
+      <ul>
+        <li><b>최우수상 · 전북대학교 AI대학장상</b>2026 오픈소스 SW 아이디어 해커톤 캠프</li>
+      </ul>
+    </section>
+    <section class="aw-set" data-k="eaai">
+      <ul>
+        <li><b>우수상 · 한국무역보험공사 사장상</b><time datetime="2026">2026</time>제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문)</li>
+      </ul>
+    </section>
+    <section class="aw-set" data-k="speakup">
+      <ul>
+        <li><b>동상</b>2026 JBNU AI·SW 경진대회 (SW부문)</li>
+      </ul>
+    </section>
+    <section class="aw-set">
+      <ul>
+        <li><b>장려상</b><time datetime="2026">2026</time>제3회 호남권 SW창업 아이디어 경진대회</li>
+      </ul>
+      <p><b>J:ON</b>전북 청년 취업 내비게이션</p>
+    </section>
+    <section class="aw-set">
+      <ul>
+        <li><b>우수상</b>2025 오픈소스 SW 아이디어 해커톤 캠프</li>
+      </ul>
+      <p><b>Toss-Talk</b>AI 감정 케어 서비스</p>
+    </section>
   </div>
   <div class="grid" id="list-projects"></div>
 </main>
@@ -2820,6 +2854,7 @@ function applyFilter(f){
   fbtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===f)));
   list.querySelectorAll('.wc').forEach(c=>{c.hidden=f!=='all'&&!c.dataset.cats.split(' ').includes(f)});
   document.getElementById('awards-list').hidden=f!=='awards';
+  list.hidden=f==='awards';
 }
 const fHash=f=>'#'+(f==='all'?'projects':f);
 fbtns.forEach(b=>b.addEventListener('click',()=>{
@@ -2828,9 +2863,9 @@ fbtns.forEach(b=>b.addEventListener('click',()=>{
   history.replaceState(null,'',fHash(b.dataset.f));
   const list=document.getElementById('list-projects');
   list.querySelectorAll('.wc:not([hidden]) .cover').forEach(window.rdFit);
-  if(!reduceMotion.matches)list.animate([{opacity:.8},{opacity:1}],{duration:160,easing:'ease-out'});
+  if(!reduceMotion.matches)(list.hidden?document.getElementById('awards-list'):list).animate([{opacity:.8},{opacity:1}],{duration:160,easing:'ease-out'});
 }));
-fbtns.forEach(b=>{const f=b.dataset.f;b.querySelector('small').textContent=f==='all'?ALL.length:LISTS[f].length});
+fbtns.forEach(b=>{const f=b.dataset.f;b.querySelector('small').textContent=f==='all'?ALL.length:f==='awards'?document.querySelectorAll('#awards-list li').length:LISTS[f].length});
 
 /* nav */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setPop(false)});
@@ -3516,18 +3551,14 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const L=document.getElementById('list-projects');if(L&&L.childElementCount){L.innerHTML='';applyFilter(curFilter)}
   if(P[location.hash.slice(1)])route();
 })();
+/* Awards: 상 아래에 붙는 작은 프로젝트 카드 */
+document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dataset.k];
+  el.insertAdjacentHTML('beforeend',`<a class="aw-card" href="#${el.dataset.k}"><img src="${(p.cover.whole||p.cover).img}" alt="" loading="lazy" decoding="async"><span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small><span class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span><span>${esc(p.year)}</span></span></span></a>`)});
 /* v3: home slideshow */
 (()=>{const root=document.getElementById('rd-show');if(!root)return;
   const keys=ALL,stage=root.querySelector('.rd-stage'),dots=root.querySelector('.rd-dots'),cap=root.querySelector('.rd-cap'),auto=root.querySelector('[data-action=autoplay]');
   stage.insertAdjacentHTML('afterbegin',keys.map((k,i)=>`<a class="rd-slide" href="#${k}"${i?' hidden':''} aria-label="${esc(P[k].title)} 상세 보기"><div class="d-cover rd-cover" style="${pcs(k)}">${coverHTML(P[k],false,true)}</div></a>`).join(''));
   dots.innerHTML=keys.map((k,i)=>`<button type="button" data-i="${i}" aria-label="${esc(P[k].title)}" aria-current="${i===0}"></button>`).join('');
-  const dot=[...dots.children],more=['afterbegin','beforeend'].map(where=>{dots.insertAdjacentHTML(where,'<button type="button" class="rd-more"></button>');return where==='afterbegin'?dots.firstElementChild:dots.lastElementChild});
-  const SHOWN=5;
-  const mark=()=>{
-    const first=Math.max(0,Math.min(i-(SHOWN>>1),keys.length-SHOWN));
-    dot.forEach((d,j)=>{d.setAttribute('aria-current',String(j===i));d.classList.toggle('far',j<first||j>=first+SHOWN)});
-    more.forEach((b,side)=>{const n=side?first+SHOWN:first-1;b.disabled=!keys[n];b.dataset.i=n;b.setAttribute('aria-label',keys[n]?P[keys[n]].title:'')});
-  };
   stage.querySelectorAll('.rd-slide img[srcset]').forEach(im=>im.sizes='(max-width:700px) 92vw, 800px');
   if(startsOnHome)stage.querySelectorAll('.rd-slide:not([hidden]) img').forEach(im=>{
     im.fetchPriority='high';
@@ -3555,7 +3586,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const show=(n,x)=>{const from=slides[i],dir=Math.sign(n-i);i=(n+keys.length)%keys.length;
     rest();
     if(dir&&narrow.matches&&!reduce)glide(slides[i],from,-dir,(x||0)+dir*stage.clientWidth,x!==undefined);
-    mark();
+    [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===i)));
     const p=P[keys[i]];cap.href='#'+keys[i];cap.innerHTML=`<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>`;
     fit(slides[i])};
   const canAdvance=()=>playing&&!held&&!drag&&!document.hidden&&stage.offsetParent!==null;
