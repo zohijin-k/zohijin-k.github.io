@@ -355,7 +355,8 @@ footer.wrap{margin-top:120px}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-block:28px 22px;border-bottom:1px solid var(--line)}
 .foot-links{display:flex;align-items:center;gap:28px;font-size:14px}
 @media (min-width:901px){.foot-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.foot-top>.logo{justify-self:start}.foot-top>.top-link{justify-self:end}.foot-links{gap:clamp(48px,5.8vw,80px)}}
-.foot-links a{color:var(--brand);text-decoration:none}
+.foot-links a,.home-contact a,.profile-email{color:var(--fg);text-decoration:none}
+.foot-links>a:not(.foot-gh){color:var(--brand)}
 .footer-cv{display:inline-flex;align-items:center;gap:16px;white-space:nowrap}
 .footer-cv a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:901px) and (max-width:1120px){
@@ -1732,8 +1733,8 @@ body:is(.at-home,:has(#v-about:not([hidden]))) .foot-bot{align-items:center;just
 body:is(.at-home,:has(#v-about:not([hidden]))) .foot-bot .sig{color:var(--fg);font-weight:600}
 .home-contact{display:none}
 body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{display:flex;gap:20px;margin-left:auto}
-.home-contact a{color:var(--brand);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;letter-spacing:.02em}
-.home-contact a:hover{text-decoration:underline;color:var(--brand)}
+.home-contact a{display:inline-flex;align-items:center;min-height:44px;letter-spacing:.02em}
+.home-contact a:hover{text-decoration:underline}
 @media(max-width:700px){
  #v-home .rd-hero{padding-top:clamp(17px,3.4svh,32px)}
  #v-home .rd-hero h1{font-size:clamp(18px,4.9vw,21px)}
@@ -1795,15 +1796,14 @@ body:has(#v-about:not([hidden])) > footer{
 }
 body:has(#v-about:not([hidden])) .foot-bot{display:grid;gap:2px;padding:0;font-size:13px;white-space:normal}
 body:has(#v-about:not([hidden])) .foot-school{display:block}
-body:has(#v-about:not([hidden])) .profile-email{display:block;color:var(--brand);text-decoration:none;line-height:2;justify-self:start}
+body:has(#v-about:not([hidden])) .profile-email{display:block;line-height:2;justify-self:start}
 body:has(#v-about:not([hidden])) .profile-email:hover{text-decoration:underline}
 body:has(#v-about:not([hidden])) .sig{font-size:14px}
 body:has(#v-about:not([hidden])) .foot-top{order:1;display:flex;flex-direction:row;align-items:center;
   gap:20px;padding:0;border:0}
 body:has(#v-about:not([hidden])) :is(.foot-top>.logo,.foot-cat,.foot-links>a:not(.foot-gh),.foot-gh[href^="mailto:"],.home-contact,.sig svg){display:none}
-body:has(#v-about:not([hidden])) .foot-links{gap:12px;margin-left:-10px;color:var(--brand)}
+body:has(#v-about:not([hidden])) .foot-links{gap:12px;margin-left:-10px}
 body:has(#v-about:not([hidden])) .foot-gh{width:40px;height:44px;justify-content:center}
-body:has(#v-about:not([hidden])) .foot-gh:hover{color:var(--brand)}
 body:has(#v-about:not([hidden])) .top-link{min-height:44px;gap:8px}
 @media(max-width:700px){
   body:has(#v-about:not([hidden])) .foot-top{width:100%;justify-content:space-between}
