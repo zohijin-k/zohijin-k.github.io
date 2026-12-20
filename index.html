@@ -336,20 +336,8 @@ body:not(.at-home) nav .wrap{border-bottom:1px solid var(--line)}
   .rv.seen{opacity:1;transform:none}
 }
 /* 프로젝트 필터 */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-24px 0 48px}
-.filters button{font:500 14px var(--sans);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.filters button small{font-size:12px;color:var(--muted)}
-.filters button[aria-pressed="true"]{border-color:var(--fg)}
-.filters button[aria-pressed="true"] small{color:var(--bg);opacity:.7}
 [hidden]{display:none!important}
 /* 페이지 제목 */
-.page-head{margin-bottom:24px}
-.page-head h1{order:1}
-.page-head{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 12px!important}
-.page-head .label,.page-head .count{order:2;align-self:flex-end;padding-bottom:5px}
-header.page-head span.count{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.page-head p{color:var(--muted);font-size:17px;max-width:44em}
-.page-head .count{font-family:var(--mono);font-size:12.5px;color:var(--brand)}
 
 /* 화면이 없는 프로젝트의 글자 표지 */
 .mark{width:82%;height:100%;background:var(--surface);border-radius:12px 12px 0 0;box-shadow:0 12px 32px rgba(30,36,34,.08);padding:28px 30px;display:flex;flex-direction:column;gap:18px}
@@ -361,7 +349,6 @@ header.page-head span.count{font-size:12px;font-weight:500;letter-spacing:.08em;
 
 @media (max-width:640px){
   body{font-size:15px}
-  .page-head h1{font-size:26px}
   .d-head h1{font-size:30px}
   .d-head .sub{font-size:16px}
   .d-head .lede{font-size:16.5px}
@@ -369,15 +356,10 @@ header.page-head span.count{font-size:12px;font-weight:500;letter-spacing:.08em;
   .d-sec h2{font-size:21px}
   .d-sec p{font-size:16.5px;line-height:1.8}
   .d-sec li{font-size:16px}
-  .page-head{padding-block:20px 16px;gap:10px;margin-bottom:12px}
   .d-head{padding-block:28px 32px}
   .d-sec{padding-block:32px}
   .d-sec.is-card>div{padding:22px 20px 24px;border-radius:16px;margin-inline:0}
   .d-body{margin-top:40px}
-  .filters{margin:-8px -16px 32px;padding-inline:16px;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
-  .filters::-webkit-scrollbar{display:none}
-  .filters button{flex:none}
-  .filters button{font-size:13.5px;padding:7px 12px;gap:6px;white-space:nowrap}
   .mark{width:92%;padding:22px}
 }
 
@@ -1014,17 +996,15 @@ body:has(#pop:not([hidden])) .detail-list{visibility:hidden}
 .wc .cover{border-color:transparent;border-radius:14px}
 @media (max-width:640px){.wc,.d-meta,.d-sec.is-card>div,.d-cover{border-radius:16px}.wc .cover{border-radius:11px}}
 #v-home .hsec-h{border-top-color:var(--line)}
-.filters button{border-color:transparent;color:var(--fg);background:var(--lg-bg);box-shadow:var(--lg-sh-s)}
-.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);box-shadow:none}
 .d-meta .chips span{border:0;border-radius:999px;padding:1px 11px;background:var(--tint);color:var(--secondary);box-shadow:none}
 .wc-gh{border-color:transparent;border-radius:50%;background:var(--lg-bg);box-shadow:var(--lg-sh-s)}
 .d-end-btn,.d-end-btn:hover,.d-end-btn:active,.d-end-btn:focus-visible{border-color:var(--line);color:var(--brand);background:var(--lg-bg);box-shadow:var(--lg-sh)}
 .d-end-btn:hover,.d-end-btn:active{background:var(--lg-bg-h)}
 @media (prefers-reduced-motion:no-preference){
-.wc-gh,.filters button,.d-end-btn{transition:scale .3s cubic-bezier(.22,1.4,.3,1),background .2s,color .2s}
+.wc-gh,.d-end-btn{transition:scale .3s cubic-bezier(.22,1.4,.3,1),background .2s,color .2s}
 .wc-gh:hover{scale:1.08}
-.filters button:hover,.d-end-btn:hover{scale:1.04}
-.wc-gh:active,.filters button:active,.d-end-btn:active{scale:.94;transition-duration:.09s}
+.d-end-btn:hover{scale:1.04}
+.wc-gh:active,.d-end-btn:active{scale:.94;transition-duration:.09s}
 }
 /* 상단 메뉴 배치 */
 nav .wrap:first-child,body:not(.at-home) nav .wrap:first-child{padding:clamp(12px,2.3svh,23px) 12px;border-bottom:0}
@@ -1037,17 +1017,15 @@ nav .logo .cats{width:34px;height:22px}
 .wc,.d-meta,.d-sec.is-card>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:none}
 .wc:hover,.wc:active{box-shadow:none;transform:none;border-color:var(--muted)}
 .wc-gh,.wc-gh:hover{color:var(--brand);background:none;box-shadow:none}
-.page-head{padding-block:34px 22px}
-.page-head h1{font-size:clamp(26px,2.8vw,34px);font-weight:600;letter-spacing:-.025em}
 /* One set of links, in the header on desktop and within thumb reach on mobile.
    Keep backdrop blur off the fixed dock's ancestors. */
 nav{background:transparent;border-bottom:1px solid var(--line)}
 nav::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);pointer-events:none}
-#navlinks,#filters,nav .nav-theme{
+#navlinks,nav .nav-theme{
   background:var(--glass);border:1px solid var(--edge);
   border-radius:999px;box-shadow:var(--glass-shadow);
 }
-#navlinks,#filters{
+#navlinks{
   --slot:0;position:relative;isolation:isolate;display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:0;
   padding:4px;-webkit-tap-highlight-color:transparent
@@ -1061,29 +1039,34 @@ nav::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg)
   nav .logo{justify-self:start}
   nav .nav-theme{justify-self:end}
 }
-#filters{order:3;width:min(100%,382px);margin:0 0 0 auto;overflow:visible}
-#navlinks:has([data-v="about"][aria-current]),#filters:has([data-f="personal"][aria-pressed="true"]){--slot:1}
-#navlinks:has([data-v="projects"][aria-current]),#filters:has([data-f="team"][aria-pressed="true"]){--slot:2}
-body:has(#pop:not([hidden])) #navlinks,#filters:has([data-f="awards"][aria-pressed="true"]){--slot:3}
-#navlinks::before,#filters::after{
+#navlinks:has([data-v="about"][aria-current]){--slot:1}
+#navlinks:has([data-v="projects"][aria-current]){--slot:2}
+body:has(#pop:not([hidden])) #navlinks{--slot:3}
+#navlinks::before{
   content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/4);
   border-radius:inherit;pointer-events:none;transform:translateX(calc(var(--slot)*100%));
   z-index:-1;background:var(--lens);
   box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px var(--edge),0 2px 5px var(--shade)
 }
-#filters::after{background:var(--fg);box-shadow:0 2px 5px var(--shade)}
-#navlinks>a,#filters button{
+#navlinks>a{
   position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
   gap:7px;height:38px;padding:0;border:0;border-radius:999px;background:none;box-shadow:none;
   font:600 15px/1 var(--sans);white-space:nowrap;color:var(--secondary);text-decoration:none
 }
-#filters button{font-size:14px}
-#navlinks>a:is(:hover,[aria-current]),#filters button:hover,
+#navlinks>a:is(:hover,[aria-current]),
 body:has(#pop:not([hidden])) #navlinks>[data-contact]{color:var(--fg)}
 body:has(#pop:not([hidden])) #navlinks>[aria-current]{color:var(--secondary)}
-#filters button[aria-pressed="true"]{color:var(--bg)}
-#filters button small{font-size:12px;font-variant-numeric:tabular-nums;color:inherit;opacity:1;line-height:1}
-#navlinks>a:focus-visible,#filters button:focus-visible{outline-offset:2px}
+#navlinks>a:focus-visible{outline-offset:2px}
+/* 분류는 글자 탭: 알약은 페이지를 옮기는 메뉴에만 씁니다. */
+#filters{order:3;display:flex;gap:24px}
+#filters button{
+  position:relative;display:flex;align-items:center;gap:6px;height:44px;padding:0;border:0;background:none;
+  font:600 16px/1 var(--sans);white-space:nowrap;color:var(--secondary);cursor:pointer
+}
+#filters button small{font-size:12px;font-variant-numeric:tabular-nums;color:inherit}
+#filters button:is(:hover,[aria-pressed="true"]){color:var(--fg)}
+#filters button[aria-pressed="true"]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+#filters button:focus-visible{outline-offset:2px}
 @media(max-width:900px){
   :root{
     --dock-height:48px;--dock-edge:max(12px,env(safe-area-inset-bottom,0px));
@@ -1127,25 +1110,26 @@ body:has(#pop:not([hidden])) #navlinks>[aria-current]{color:var(--secondary)}
   }
 }
 @media(prefers-reduced-motion:no-preference){
-  #navlinks>a,#filters button{transition:color 160ms,scale 160ms}
-  #navlinks>a:active,#filters button:active{scale:.96}
-  #navlinks::before,#filters::after{transition:transform var(--slide)}
+  #navlinks>a{transition:color 160ms,scale 160ms}
+  #filters button{transition:color 160ms}
+  #navlinks>a:active{scale:.96}
+  #navlinks::before{transition:transform var(--slide)}
   ::view-transition-group(*){animation-duration:160ms;animation-timing-function:ease-out}
   ::view-transition-old(site-menu){display:none}
   ::view-transition-new(site-menu){animation:none}
   ::view-transition{pointer-events:none}
 }
 @media(max-width:700px){
-  #filters button{font-size:13px;gap:5px}
-  #filters button small{font-size:11px}
+  #filters{gap:20px}
+  #filters button{font-size:15px;gap:5px}
 }
-@media(max-width:359px){#filters button{font-size:12px;gap:3px}}
+@media(max-width:359px){#filters{gap:14px} #filters button{font-size:14px;gap:4px}}
 @media(prefers-reduced-transparency:reduce){
-  nav::before,#navlinks,#filters,nav .nav-theme{background:var(--tint);-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav::before,#navlinks,nav .nav-theme{background:var(--tint);-webkit-backdrop-filter:none;backdrop-filter:none}
   #navlinks::before{background:var(--surface)}
 }
 @media(forced-colors:active){
-  #navlinks::before,#filters::after{display:none}
+  #navlinks::before{display:none}
   #navlinks>a[aria-current],#filters button[aria-pressed="true"]{outline:2px solid Highlight}
 }
 
@@ -1189,13 +1173,48 @@ body.at-home #toTop{display:none}
 /* Awards: 받은 상을 글로 적고 바로 아래에 해당 프로젝트의 작은 카드를 둡니다. */
 #list-projects[hidden],#awards-list[hidden]{display:none}
 body:has(#v-projects:not([hidden]) #awards-list:not([hidden])){background-image:none}
-#awards-list{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
-.aw-set{display:grid;grid-template-columns:minmax(0,1fr);row-gap:14px}
-.aw-set+.aw-set{padding-top:24px;border-top:1px solid var(--line)}
+/* 최소 높이: 연도를 골라 목록이 짧아져도 하단이 화면 아래에 머물게 합니다. */
+#awards-list{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start;min-height:calc(100svh - 290px);margin-top:-20px}
+/* 수상 연도 드롭다운: 제목 줄 오른쪽 끝, 화살표가 목록의 오른쪽 선에 맞습니다. */
+#years{position:relative;z-index:5;order:4;align-self:center;margin-left:auto;font-size:15px}
+#years button{
+  position:relative;display:flex;align-items:center;border:0;background:none;
+  font:600 1em/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--secondary);cursor:pointer
+}
+#years>button{gap:5px;height:44px;padding:0}
+#years svg{width:16px;height:16px;margin-right:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#years>button:is(:hover,[aria-expanded="true"]){color:var(--fg)}
+#years>[aria-expanded="true"] svg{rotate:180deg}
+#years>div{
+  position:absolute;top:100%;right:-10px;display:grid;gap:2px;width:148px;padding:6px;transform-origin:100% 0;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  box-shadow:0 1px 2px var(--shade),0 12px 32px -6px color-mix(in srgb,#000 18%,transparent)
+}
+#years>div[hidden]{display:none}
+#years [role] button{justify-content:space-between;height:36px;padding:0 10px;border-radius:9px;font-size:14px;font-weight:500}
+#years small{font-size:12px;font-weight:500;color:var(--muted)}
+#years [role] button:is(:hover,:focus-visible){color:var(--fg);background:color-mix(in srgb,var(--fg) 4%,transparent)}
+#years [aria-checked="true"],#years [aria-checked="true"]:is(:hover,:focus-visible){color:var(--fg);font-weight:600;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+#years button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){
+  #years>button{transition:color 160ms}
+  #years>button svg{transition:rotate 160ms}
+  #years>div{animation:years-in 140ms ease-out}
+  @keyframes years-in{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+}
+@media(max-width:900px){
+  #years{font-size:14px}
+  #years>div{width:132px;padding:5px;border-radius:13px}
+  #years [role] button{height:34px;font-size:13.5px}
+}
+.aw-set{display:grid;grid-template-columns:minmax(0,1fr);row-gap:14px;padding-top:24px}
+.aw-set:not([hidden])~.aw-set{border-top:1px solid var(--line)}
+#awards-list [hidden]{display:none}
 .aw-set ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .aw-set li{font-size:13.5px;line-height:1.55;color:var(--muted)}
 .aw-set li b{display:block;font-size:16px;font-weight:600;letter-spacing:-.015em;color:var(--fg)}
-.aw-set li time{margin-right:7px}
+.aw-set li time{font-variant-numeric:tabular-nums}
+.aw-name{margin-left:8px;font-size:.9em;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
 .aw-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;max-width:640px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .aw-card img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px}
 .aw-card b,.aw-card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1204,64 +1223,76 @@ body:has(#v-projects:not([hidden]) #awards-list:not([hidden])){background-image:
 .aw-card .wc-meta{display:block;margin-top:5px;font-size:12.5px}
 .aw-card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 @media(hover:hover){.aw-card:hover{border-color:var(--brand)}}
-@media(max-width:680px){
-  #awards-list{gap:22px}
-  .aw-set+.aw-set{padding-top:22px}
-  .aw-set{row-gap:12px}
-  .aw-card{grid-template-columns:96px minmax(0,1fr);gap:12px}
-  .aw-card b{font-size:15px;letter-spacing:-.035em}
+/* 모바일: 상과 연도를 한 줄에 두고, 프로젝트는 그 아래 얇은 카드로 붙입니다. */
+@media(max-width:900px){
+  #awards-list{gap:18px}
+  .aw-set{row-gap:11px;padding-top:18px}
+  .aw-set li{position:relative}
+  .aw-set li b{padding-right:48px;line-height:24px}
+  .aw-set li time{position:absolute;top:0;right:0;line-height:24px}
+  .aw-card{grid-template-columns:72px minmax(0,1fr);gap:12px;max-width:none;padding:7px}
+  .aw-card b{font-size:14.5px}
   .aw-card small{font-size:12.5px}
-  .aw-card .wc-meta{margin-top:3px;font-size:12px}
+  .aw-card .wc-meta{display:none}
 }
-/* 프로젝트 목록 간격 */
-#v-projects{
-  --title-width:1240px;--title-inset:0px;--title-top:clamp(10px,7svh - 40px,42px);
-  width:calc(100% - var(--title-inset));max-width:var(--title-width);
+/* 웹: 한 줄에 연도, 상, 프로젝트를 칸에 맞춰 둡니다. */
+@media(min-width:901px){
+  #awards-list{--thumb:132px;gap:0}
+  .aw-set{grid-template-columns:minmax(0,1fr) 44%;column-gap:40px;align-items:center;padding-block:20px}
+  .aw-set ul{gap:20px}
+  .aw-set li{display:grid;grid-template-columns:72px minmax(0,1fr);font-size:14px}
+  .aw-set li time{grid-area:1/1/3;line-height:25px}
+  .aw-set li b{font-size:17px;line-height:25px}
+  .aw-card{grid-template-columns:var(--thumb) minmax(0,1fr);max-width:none}
 }
-#v-projects .page-head{align-items:flex-start;padding:var(--title-top) 0 24px;margin:0}
-#v-projects .page-head .count{display:none}
-@media(max-width:560px){
-  #v-projects #filters{width:100%}
+@media(min-width:901px) and (max-width:1119px){
+  #awards-list{--thumb:104px}
+  .aw-set li{grid-template-columns:56px minmax(0,1fr)}
+  .aw-card :is(b,small){white-space:normal}
 }
-
-@media(min-width:701px){
-  #v-projects{--title-inset:64px}
+/* Profile과 Projects: 본문 폭과 제목의 위치·크기를 함께 정합니다. */
+:is(#v-about,#v-projects){
+  --title-top:clamp(10px,7svh - 40px,42px);--title-row:58px;
+  width:calc(100% - 64px);max-width:1240px;padding-top:var(--title-top)
+}
+:is(#v-about,#v-projects) h1{
+  margin:0;font-size:clamp(26px,2.8vw,34px);font-weight:650;line-height:var(--title-row);letter-spacing:-.03em
 }
 @media(max-width:1119px),(max-height:719px){
-  #v-projects{--title-width:800px;--title-top:clamp(8px,4svh - 18px,24px)}
-}
-@media(max-width:640px) and (max-height:740px),(max-width:359px) and (max-height:800px){
-  #v-projects{--title-top:4px}
-}
-@media(min-width:620px) and (max-height:540px){
-  #v-projects{--title-width:980px;--title-top:6px}
+  :is(#v-about,#v-projects){--title-top:clamp(8px,4svh - 18px,24px);max-width:800px}
 }
 @media(min-width:1120px) and (min-height:720px) and (max-height:760px){
-  #v-projects{--title-top:7px}
-}
-@media(max-width:619px) and (max-height:660px){
-  #v-projects .page-head h1{font-size:20px}
-}
-@media(max-width:700px) and (min-height:541px){
-  #v-projects{--title-top:clamp(10px,min(17svh - 104px,50svh - 43vw - 207px),52px)}
-  #v-projects .page-head{justify-content:flex-start;padding-top:var(--title-top);flex-direction:column}
-  #v-projects #filters{margin-inline:auto}
-  #v-projects .page-head h1{font-size:clamp(20px,5.6vw,24px);line-height:1.2}
+  :is(#v-about,#v-projects){--title-top:7px}
 }
 @media(max-width:900px){
-  #v-projects .page-head{padding-top:calc(var(--title-top) + 8px)}
+  :is(#v-about,#v-projects){--title-top:clamp(12px,4svh - 14px,20px)}
+}
+@media(max-width:700px){
+  :is(#v-about,#v-projects){--title-row:44px;width:100%}
+}
+@media(min-width:620px) and (max-height:540px){
+  :is(#v-about,#v-projects){--title-top:6px;max-width:980px}
+}
+@media(max-width:700px) and (min-height:541px){
+  :is(#v-about,#v-projects){--title-top:20px;--title-row:1.2em}
+  :is(#v-about,#v-projects) h1{font-size:clamp(22px,6.2vw,25px)}
+  #v-projects #filters{width:100%}
+  #years{order:2;margin-block:-10px}
+}
+/* 탭과 연도는 구분선 바로 위에 붙고, 선택한 탭의 밑줄이 그 선에 겹칩니다. */
+.page-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.page-head h1{order:1}
+@media(min-width:701px){
+  .page-head{column-gap:32px}
+  #filters button,#years>button{height:var(--title-row)}
 }
 
 /* Profile */
-body:has(#v-about:not([hidden])){
-  --profile-width:1060px;--profile-size:calc(100% - 64px);background-image:none
-}
+body:has(#v-about:not([hidden])){background-image:none}
 #v-about{
   --section-space:32px;
-  flex:1 0 auto;width:var(--profile-size);max-width:var(--profile-width);
-  padding-block:clamp(24px,3vw,40px) 24px;font-size:15px;line-height:1.65;letter-spacing:-.015em
+  flex:1 0 auto;padding-bottom:24px;font-size:15px;line-height:1.65;letter-spacing:-.015em
 }
-#v-about h1{font-size:clamp(25px,3vw,34px);font-weight:650;letter-spacing:-.035em;margin-bottom:20px}
 #v-about h2{font-size:23px;font-weight:650;letter-spacing:-.025em}
 #v-about h3{font-size:17px;font-weight:600;line-height:1.5;letter-spacing:-.02em}
 #v-about a{color:var(--brand);font-weight:550;text-decoration:underline;
@@ -1299,9 +1330,8 @@ body:has(#v-about:not([hidden])){
 .award-meta a::after{content:" ↗";font-size:.88em}
 .profile-awards h3{grid-column:1;grid-row:1}
 @media(max-width:900px){
-  body:has(#v-about:not([hidden])){--profile-width:620px;--profile-size:min(90vw,100%)}
-  #v-about{font-size:14px;--section-space:20px;padding-block:20px}
-  #v-about h1{margin-bottom:13px}
+  #v-about{font-size:14px;--section-space:20px;padding-bottom:20px}
+  @media(max-width:700px){#v-about h1{margin-bottom:13px}}
   #v-about h2{font-size:19px;margin-bottom:12px}
   #v-about h3{font-size:15.5px}
   #v-about #profile-name{font-size:22px}
@@ -1747,7 +1777,6 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
 <!-- ============ LISTS ============ -->
 <main id="v-projects" class="wrap view" hidden>
   <header class="page-head">
-    <span class="count" id="c-projects"></span>
     <h1>Projects</h1>
     <div class="filters" id="filters" role="group" aria-label="프로젝트 분류">
       <button type="button" data-f="all" aria-pressed="true">All <small></small></button>
@@ -1755,17 +1784,18 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
       <button type="button" data-f="team" aria-pressed="false">Team <small></small></button>
       <button type="button" data-f="awards" aria-pressed="false">Awards <small></small></button>
     </div>
+    <div id="years" hidden></div>
   </header>
   <div id="awards-list" hidden>
     <section class="aw-set" data-k="docai">
       <ul>
         <li><b>전북특별자치도지사 표창</b><time datetime="2026">2026</time>「전북청년 함께 두배적금 사업」 신청 프로그램 개발</li>
-        <li><b>장려상</b>2026학년도 2학기 SW캡스톤디자인 경진대회</li>
+        <li><b>장려상</b><time datetime="2026">2026</time>2026학년도 2학기 SW캡스톤디자인 경진대회</li>
       </ul>
     </section>
     <section class="aw-set" data-k="chaeum">
       <ul>
-        <li><b>최우수상 · 전북대학교 AI대학장상</b>2026 오픈소스 SW 아이디어 해커톤 캠프</li>
+        <li><b>최우수상 · 전북대학교 AI대학장상</b><time datetime="2026">2026</time>2026 오픈소스 SW 아이디어 해커톤 캠프</li>
       </ul>
     </section>
     <section class="aw-set" data-k="eaai">
@@ -1775,17 +1805,17 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
     </section>
     <section class="aw-set" data-k="speakup">
       <ul>
-        <li><b>동상</b>2026 JBNU AI·SW 경진대회 (SW부문)</li>
+        <li><b>동상</b><time datetime="2026">2026</time>2026 JBNU AI·SW 경진대회 (SW부문)</li>
       </ul>
     </section>
     <section class="aw-set">
       <ul>
-        <li><b>장려상</b><time datetime="2026">2026</time>제3회 호남권 SW창업 아이디어 경진대회 · J:ON</li>
+        <li><b>장려상<span class="aw-name">J:ON</span></b><time datetime="2026">2026</time>제3회 호남권 SW창업 아이디어 경진대회</li>
       </ul>
     </section>
     <section class="aw-set">
       <ul>
-        <li><b>우수상</b>2025 오픈소스 SW 아이디어 해커톤 캠프 · Toss-Talk</li>
+        <li><b>우수상<span class="aw-name">Toss-Talk</span></b><time datetime="2025">2025</time>2025 오픈소스 SW 아이디어 해커톤 캠프</li>
       </ul>
     </section>
   </div>
@@ -2398,7 +2428,6 @@ document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#
 
 const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','SW캡스톤디자인 경진대회','장려상','docai'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
 document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${HIDDEN.includes(k)?'':` href="#${k}"`}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k].title)}</span></a></li>`).join('');
-document.getElementById('c-projects').textContent='Portfolio';
 const fbtns=[...document.querySelectorAll('#filters button')];
 let curFilter='all';
 function applyFilter(f){
@@ -2407,7 +2436,7 @@ function applyFilter(f){
   curFilter=f;
   fbtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===f)));
   list.querySelectorAll('.wc').forEach(c=>{c.hidden=f!=='all'&&!c.dataset.cats.split(' ').includes(f)});
-  document.getElementById('awards-list').hidden=f!=='awards';
+  for(const id of ['awards-list','years'])document.getElementById(id).hidden=f!=='awards';
   list.hidden=f==='awards';
 }
 const fHash=f=>'#'+(f==='all'?'projects':f);
@@ -2420,6 +2449,34 @@ fbtns.forEach(b=>b.addEventListener('click',()=>{
   if(!reduceMotion.matches)(list.hidden?document.getElementById('awards-list'):list).animate([{opacity:.8},{opacity:1}],{duration:160,easing:'ease-out'});
 }));
 fbtns.forEach(b=>{const f=b.dataset.f;b.querySelector('small').textContent=f==='all'?ALL.length:f==='awards'?document.querySelectorAll('#awards-list li').length:LISTS[f].length});
+
+/* 수상 연도 필터: 목록의 <time>에서 연도를 모아 항목을 만듭니다. */
+{
+  const box=document.getElementById('years'),rows=[...document.querySelectorAll('.aw-set li')];
+  const yearOf=li=>li.querySelector('time').dateTime;
+  const years=[...new Set(rows.map(yearOf))].sort().reverse();
+  box.innerHTML='<button type="button" aria-haspopup="menu" aria-expanded="false"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div role="menu" aria-label="수상 연도" hidden>'
+    +['All years',...years].map(y=>`<button type="button" role="menuitemradio" tabindex="-1" data-y="${y}">${y}<small>${rows.filter(li=>!years.includes(y)||yearOf(li)===y).length}</small></button>`).join('')+'</div>';
+  const [btn,menu]=box.children,items=[...menu.children];
+  const open=o=>{menu.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o)menu.querySelector('[aria-checked="true"]').focus({preventScroll:true})};
+  const pick=item=>{
+    const y=item.dataset.y;
+    items.forEach(x=>x.setAttribute('aria-checked',String(x===item)));
+    btn.firstChild.textContent=y;btn.setAttribute('aria-label','수상 연도: '+y);
+    rows.forEach(li=>{li.hidden=years.includes(y)&&yearOf(li)!==y});
+    document.querySelectorAll('.aw-set').forEach(set=>{set.hidden=!set.querySelector('li:not([hidden])')});
+  };
+  pick(items[0]);
+  btn.addEventListener('click',()=>open(menu.hidden));
+  menu.addEventListener('click',e=>{const item=e.target.closest('button');if(!item)return;pick(item);open(false);btn.focus({preventScroll:true})});
+  box.addEventListener('keydown',e=>{
+    const step={ArrowDown:1,ArrowUp:-1}[e.key];
+    if(step){e.preventDefault();if(menu.hidden)open(true);else items[(items.indexOf(document.activeElement)+step+items.length)%items.length].focus()}
+    else if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus({preventScroll:true})}
+    else if(e.key==='Tab')open(false);
+  });
+  document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))open(false)});
+}
 
 /* 키보드: Esc로 연락처 창 닫기 */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setPop(false)});
