@@ -485,11 +485,9 @@ footer.wrap{margin-top:120px}
 .scrim{position:fixed;inset:0;background:rgba(17,20,19,.32);z-index:15}
 @media (max-width:900px){
   nav{z-index:25}
-  /* 화면 밖으로 밀린 슬라이드가 페이지 폭을 늘리지 않게 합니다. */
-  html{overflow-x:clip}
-  /* 넘어가는 화면은 좌우 여백까지만 보입니다. */
-  #v-home .rd-stage{touch-action:pan-y pinch-zoom;clip-path:inset(-20px -16px)}
-  #v-home .rd-slide{animation:none}
+  /* 슬라이드는 좌우 여백까지 넓힌 무대 안에서만 움직여 페이지 폭을 건드리지 않습니다. */
+  #v-home .rd-stage{touch-action:pan-y pinch-zoom;margin-inline:-16px;overflow:hidden;overflow:clip visible}
+  #v-home .rd-slide{animation:none;will-change:transform}
   #v-home .rd-stage .rd-circle{display:none}
 }
 
@@ -1809,6 +1807,7 @@ body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{display:flex;gap:20
  #v-home .rd-cap b{font-size:15px}
  #v-home .rd-ctl{max-width:100%}
  #v-home .rd-dots button{width:min(6.2vw,23px)}
+  #v-home .rd-slide{width:calc(100% - 32px)}
   #v-home .rd-slide .rd-cover{
     padding:0 0 2px;container-type:inline-size;grid-template:minmax(0,1fr) / minmax(0,1fr);
     /* AquaDex screenshot (974 × 712), browser bar and border. */
@@ -1828,7 +1827,7 @@ body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{display:flex;gap:20
   #v-home .rd-slide .rd-cover .rd-trio .phone-shot:nth-child(2){align-self:flex-start}
   @media(max-width:359px){
     #v-home .rd-show figcaption{gap:4px;margin-bottom:clamp(6px,16svh - 98px,44px)}
-    #v-home .rd-cap{min-height:60px;align-content:start}
+    #v-home .rd-cap{min-height:72px;align-content:start}
   }
 }
 @media(max-width:900px){
@@ -1857,7 +1856,7 @@ body:is(.at-home,:has(#v-about:not([hidden]))) .home-contact{display:flex;gap:20
   #v-home .rd-hero p{margin-top:6px;font-size:11px;line-height:1.35;letter-spacing:0;text-wrap:balance}
   #v-home .rd-show{display:contents}
   #v-home .rd-stage{grid-area:1/2/3/3;min-height:0}
-  #v-home .rd-slide{inset:0;width:100%;height:100%;aspect-ratio:auto}
+  #v-home .rd-slide{inset:0;width:calc(100% - 32px);height:100%;aspect-ratio:auto}
   #v-home .rd-slide .rd-cover{align-items:center;padding:3px}
   #v-home .rd-show figcaption{align-self:start;gap:3px;margin:0}
   #v-home .rd-cap{line-height:1.35;min-height:0}
@@ -3514,24 +3513,29 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const fit=sl=>window.rdFit(sl.firstElementChild);
   const fitAll=()=>{stage.style.setProperty('--h',stage.clientHeight+'px');slides.forEach(fit)};
   const slides=[...stage.querySelectorAll('.rd-slide')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i=0,timer=0,playing=!reduce,held=false;
-  // 화살표가 없는 좁은 화면에서는 넘기는 방향으로 밀어 전환합니다.
+  let drag=null,i=0,timer=0,playing=!reduce,held=false;
+  // 화살표가 없는 좁은 화면에서는 슬라이드를 옆으로 밀어 전환합니다.
   const narrow=matchMedia('(max-width:900px)');
+  const at=n=>slides[(n+keys.length)%keys.length],shift=x=>`translateX(${x}px)`;
   let moves=[];
-  const push=(from,to,dir)=>{
-    const opt={duration:340,easing:'cubic-bezier(.22,.8,.28,1)'},off=d=>`translateX(calc(${d*100}% + ${d*16}px))`;
-    from.hidden=false;
-    moves=[from.animate({transform:['none',off(-dir)]},opt),to.animate({transform:[off(dir),'none']},opt)];
-    moves[0].onfinish=()=>{if(from!==slides[i])from.hidden=true};
+  const rest=()=>{moves.forEach(m=>m.cancel());moves=[];slides.forEach((el,j)=>{el.style.transform='';el.hidden=el.inert=j!==i})};
+  // cur는 x에서 제자리로, other는 cur의 side쪽(-1 왼쪽, 1 오른쪽)에 붙어 화면 밖으로 나갑니다.
+  const glide=(cur,other,side,x,released)=>{
+    const w=stage.clientWidth,opt=released
+      ?{duration:Math.min(380,Math.max(200,360*Math.abs(x)/w)),easing:'cubic-bezier(.2,.7,.2,1)'}
+      :{duration:460,easing:'cubic-bezier(.45,0,.15,1)'};
+    other.hidden=false;
+    moves=[cur.animate({transform:[shift(x),shift(0)]},opt),other.animate({transform:[shift(x+side*w),shift(side*w)]},opt)];
+    moves[1].onfinish=()=>{if(other!==slides[i])other.hidden=true};
   };
-  const show=n=>{const from=slides[i],dir=Math.sign(n-i);i=(n+keys.length)%keys.length;
-    moves.forEach(m=>m.cancel());moves=[];
-    slides.forEach((el,j)=>{el.hidden=el.inert=j!==i});
-    if(dir&&narrow.matches&&!reduce)push(from,slides[i],dir);
+  // x: 손을 뗀 순간 지금 슬라이드가 밀려 있던 거리
+  const show=(n,x)=>{const from=slides[i],dir=Math.sign(n-i);i=(n+keys.length)%keys.length;
+    rest();
+    if(dir&&narrow.matches&&!reduce)glide(slides[i],from,-dir,(x||0)+dir*stage.clientWidth,x!==undefined);
     [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===i)));
     const p=P[keys[i]];cap.href='#'+keys[i];cap.innerHTML=`<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>`;
     fit(slides[i])};
-  const canAdvance=()=>playing&&!held&&!document.hidden&&stage.offsetParent!==null;
+  const canAdvance=()=>playing&&!held&&!drag&&!document.hidden&&stage.offsetParent!==null;
   const arm=()=>{
     clearTimeout(timer);
     if(!playing)return;
@@ -3554,12 +3558,47 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   root.addEventListener('focusin',()=>held=true);root.addEventListener('focusout',()=>held=false);
   let start=null,swiped=false;
   stage.addEventListener('pointerdown',e=>{
-    start=e.isPrimary&&!e.target.closest('.rd-circle')?e:null;
+    if(!e.isPrimary)return;
+    start=e.target.closest('.rd-circle')?null:e;
     swiped=false;
+    if(start&&narrow.matches)[i-1,i+1].forEach(n=>at(n).querySelectorAll('img').forEach(im=>im.loading='eager'));
   });
-  stage.addEventListener('pointercancel',()=>{start=null});
+  stage.addEventListener('pointermove',e=>{
+    if(!start||start.pointerId!==e.pointerId||!narrow.matches)return;
+    if(!drag){
+      const dx=Math.abs(e.clientX-start.clientX),dy=Math.abs(e.clientY-start.clientY);
+      if(Math.max(dx,dy)<6)return;
+      if(dy>dx){start=null;return}
+      // 넘어가는 중에 잡으면 그 자리에서 이어서 끕니다.
+      const base=new DOMMatrix(getComputedStyle(slides[i]).transform).m41;
+      drag={base,from:e.clientX-base,last:e.clientX,time:e.timeStamp,speed:0,x:0};
+      swiped=true;
+      stage.setPointerCapture(e.pointerId);
+    }
+    const w=stage.clientWidth,x=Math.max(-w,Math.min(w,e.clientX-drag.from)),side=x<0?1:-1,next=at(i+side),dt=e.timeStamp-drag.time;
+    if(dt>0){drag.speed=.6*(e.clientX-drag.last)/dt+.4*drag.speed;drag.last=e.clientX;drag.time=e.timeStamp}
+    drag.x=x;
+    const fresh=next.hidden;
+    if(moves.length||fresh)rest();
+    next.hidden=false;
+    slides[i].style.transform=shift(x);
+    next.style.transform=shift(x+side*w);
+    if(fresh)fit(next);
+  });
+  const release=(e,cancelled)=>{
+    const {x,base,speed,time}=drag,side=x<0?1:-1,v=e.timeStamp-time>90?0:speed,flick=Math.abs(v)>.2;
+    drag=null;start=null;
+    // 앞 카드가 다 들어오기 전에 같은 방향으로 또 넘기면 한 장 더 넘어갑니다.
+    const again=flick&&base&&Math.sign(v)===side&&Math.sign(x-base)===Math.sign(v);
+    const go=x&&(flick?Math.sign(v)===-side:Math.abs(x)>stage.clientWidth*.2);
+    if(!cancelled&&(again||go))show(i+(again?-side:side),x);
+    else{rest();if(x&&!reduce)glide(slides[i],at(i+side),side,x,true)}
+    arm();
+  };
+  stage.addEventListener('pointercancel',e=>{if(drag)release(e,true);start=null});
   stage.addEventListener('pointerup',e=>{
     if(!start||start.pointerId!==e.pointerId)return;
+    if(drag){release(e);return}
     const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
     start=null;
     swiped=Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3;
