@@ -489,6 +489,19 @@ footer.wrap{margin-top:120px}
   #v-home .rd-stage{touch-action:pan-y pinch-zoom;margin-inline:-16px;overflow:hidden;overflow:clip visible}
   #v-home .rd-slide{animation:none;will-change:transform}
   #v-home .rd-stage .rd-circle{display:none}
+  /* 화살표는 조작 줄 양 끝에, 점은 지금 위치 주변 다섯 개만 보입니다. */
+  #v-home .rd-ctl{width:100%;max-width:440px}
+  #v-home .rd-step{display:grid}
+  #v-home .rd-step[data-action=prev]{margin-right:auto}
+  #v-home .rd-step[data-action=next]{margin-left:auto}
+  #v-home .rd-dots .far{display:none}
+  #v-home .rd-dots .rd-more{display:grid}
+  #v-home .rd-dots .rd-more:disabled{visibility:hidden}
+  #v-home .rd-dots .rd-more::before{width:3px;height:3px;box-shadow:-5px 0 currentColor,5px 0 currentColor;background:currentColor;color:color-mix(in srgb,var(--fg) 55%,var(--bg))}
+}
+@media (hover:none){
+  #v-home .rd-circle:hover{background:var(--surface);border-color:var(--line)}
+  #v-home .rd-circle:not(:active):hover{scale:1}
 }
 
 /* hero extras */
@@ -1751,6 +1764,7 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 .rd-auto svg{width:15px;height:15px;stroke-width:3}
 .rd-auto .i-play{display:none;fill:currentColor;stroke-width:1.5}
 .rd-auto.paused .i-play{display:block}.rd-auto.paused .i-pause{display:none}
+.rd-step,.rd-dots .rd-more{display:none}
 @keyframes rdfade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
 .rd-slide{animation:rdfade .55s cubic-bezier(.32,.72,0,1)}
@@ -2037,8 +2051,10 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
     <figcaption>
       <a class="rd-cap" href="#projects"></a>
       <div class="rd-ctl">
+        <button type="button" class="rd-circle rd-step" data-action="prev" aria-label="이전 프로젝트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="rd-dots" role="group" aria-label="프로젝트 선택"></div>
         <button type="button" class="rd-circle rd-auto" data-action="autoplay" aria-label="자동 넘김 멈추기"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg></button>
+        <button type="button" class="rd-circle rd-step" data-action="next" aria-label="다음 프로젝트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </figcaption>
   </figure>
@@ -3505,6 +3521,13 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const keys=ALL,stage=root.querySelector('.rd-stage'),dots=root.querySelector('.rd-dots'),cap=root.querySelector('.rd-cap'),auto=root.querySelector('[data-action=autoplay]');
   stage.insertAdjacentHTML('afterbegin',keys.map((k,i)=>`<a class="rd-slide" href="#${k}"${i?' hidden':''} aria-label="${esc(P[k].title)} 상세 보기"><div class="d-cover rd-cover" style="${pcs(k)}">${coverHTML(P[k],false,true)}</div></a>`).join(''));
   dots.innerHTML=keys.map((k,i)=>`<button type="button" data-i="${i}" aria-label="${esc(P[k].title)}" aria-current="${i===0}"></button>`).join('');
+  const dot=[...dots.children],more=['afterbegin','beforeend'].map(where=>{dots.insertAdjacentHTML(where,'<button type="button" class="rd-more"></button>');return where==='afterbegin'?dots.firstElementChild:dots.lastElementChild});
+  const SHOWN=5;
+  const mark=()=>{
+    const first=Math.max(0,Math.min(i-(SHOWN>>1),keys.length-SHOWN));
+    dot.forEach((d,j)=>{d.setAttribute('aria-current',String(j===i));d.classList.toggle('far',j<first||j>=first+SHOWN)});
+    more.forEach((b,side)=>{const n=side?first+SHOWN:first-1;b.disabled=!keys[n];b.dataset.i=n;b.setAttribute('aria-label',keys[n]?P[keys[n]].title:'')});
+  };
   stage.querySelectorAll('.rd-slide img[srcset]').forEach(im=>im.sizes='(max-width:700px) 92vw, 800px');
   if(startsOnHome)stage.querySelectorAll('.rd-slide:not([hidden]) img').forEach(im=>{
     im.fetchPriority='high';
@@ -3532,7 +3555,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   const show=(n,x)=>{const from=slides[i],dir=Math.sign(n-i);i=(n+keys.length)%keys.length;
     rest();
     if(dir&&narrow.matches&&!reduce)glide(slides[i],from,-dir,(x||0)+dir*stage.clientWidth,x!==undefined);
-    [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===i)));
+    mark();
     const p=P[keys[i]];cap.href='#'+keys[i];cap.innerHTML=`<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>`;
     fit(slides[i])};
   const canAdvance=()=>playing&&!held&&!drag&&!document.hidden&&stage.offsetParent!==null;
@@ -3555,7 +3578,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
     if(b.dataset.action==='prev')show(i-1);else if(b.dataset.action==='next')show(i+1);else if(b.dataset.action==='autoplay'){setPlaying(!playing)}else show(Number(b.dataset.i));arm()});
   root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(i-1);arm()}else if(e.key==='ArrowRight'){show(i+1);arm()}});
   root.addEventListener('pointerenter',()=>held=true);root.addEventListener('pointerleave',()=>held=false);
-  root.addEventListener('focusin',()=>held=true);root.addEventListener('focusout',()=>held=false);
+  root.addEventListener('focusin',e=>held=e.target.matches(':focus-visible'));root.addEventListener('focusout',()=>held=false);
   let start=null,swiped=false;
   stage.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return;
@@ -3568,7 +3591,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
     if(!drag){
       const dx=Math.abs(e.clientX-start.clientX),dy=Math.abs(e.clientY-start.clientY);
       if(Math.max(dx,dy)<6)return;
-      if(dy>dx){start=null;return}
+      if(dy>dx*1.4){start=null;return}
       // 넘어가는 중에 잡으면 그 자리에서 이어서 끕니다.
       const base=new DOMMatrix(getComputedStyle(slides[i]).transform).m41;
       drag={base,from:e.clientX-base,last:e.clientX,time:e.timeStamp,speed:0,x:0};
@@ -3585,12 +3608,14 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
     next.style.transform=shift(x+side*w);
     if(fresh)fit(next);
   });
+  // 옆으로 끄는 동안에는 사파리가 페이지 스크롤로 가로채지 않게 합니다.
+  stage.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
   const release=(e,cancelled)=>{
-    const {x,base,speed,time}=drag,side=x<0?1:-1,v=e.timeStamp-time>90?0:speed,flick=Math.abs(v)>.2;
+    const {x,base,speed,time}=drag,side=x<0?1:-1,v=e.timeStamp-time>120?0:speed,flick=Math.abs(v)>.2;
     drag=null;start=null;
     // 앞 카드가 다 들어오기 전에 같은 방향으로 또 넘기면 한 장 더 넘어갑니다.
     const again=flick&&base&&Math.sign(v)===side&&Math.sign(x-base)===Math.sign(v);
-    const go=x&&(flick?Math.sign(v)===-side:Math.abs(x)>stage.clientWidth*.2);
+    const go=x&&(flick?Math.sign(v)===-side:Math.abs(x)>stage.clientWidth*((x-base)*x>0?.2:.5));
     if(!cancelled&&(again||go))show(i+(again?-side:side),x);
     else{rest();if(x&&!reduce)glide(slides[i],at(i+side),side,x,true)}
     arm();
