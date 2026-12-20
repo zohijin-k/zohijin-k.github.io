@@ -16,4 +16,17 @@
 - 상세 갤러리 이미지의 가로·세로 픽셀 수를 `GALLERY_SIZES`에 적으면 로딩 중에도 이미지 자리가 유지됩니다.
 - 글꼴은 현재 페이지의 문자와 기본 영문·숫자·기호만 포함합니다. 새 문자는 기기의 기본 글꼴로 표시될 수 있습니다. 글꼴을 갱신할 때는 [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr)과 [JetBrains Mono](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)의 가변 글꼴 원본에서 FontTools로 문자를 추출하고 WOFF2로 저장합니다.
 
+### 국문·영문 CV 갱신
+
+`build.py`의 국문·영문 내용을 수정한 뒤 Python 3.10 이상 가상환경에서 실행합니다. 루트의 기존 PDF 주소도 같은 내용을 제공하도록 두 파일을 복사합니다.
+
+```sh
+python3 -m pip install playwright fonttools brotli
+python3 -m playwright install chromium
+python3 build.py files
+cp files/cv-ko.pdf files/cv-en.pdf .
+```
+
+설치된 Chrome을 쓰려면 Chromium 설치를 생략하고 `python3 build.py files --channel chrome`으로 생성합니다. 배포 전에는 각 PDF가 A4 두 쪽에 맞는지, 프로젝트와 저장소 링크가 열리는지 확인합니다.
+
 <sub>Cat icon: [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0)</sub>
