@@ -1129,6 +1129,18 @@ main.view h1[tabindex]:focus-visible{outline:none}
 .cs-bounds ul{margin:6px 0 0!important}
 .cs-bounds li{font-size:16px;padding:6px 0!important}
 .cs-note{font-size:14.5px!important;color:var(--muted);margin-top:10px!important}
+.signal-key{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;
+  margin:16px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5
+}
+.signal-key li{display:flex;align-items:center;gap:9px}
+.signal-key small{display:block;font-size:13px;color:var(--muted)}
+.signal-key svg{width:18px;height:42px;flex:none}
+.signal-key circle{fill:#54545b}
+.signal-key .ok{fill:#59d989}
+.signal-key .bad{fill:#ff6575}
+.signal-key .warn{fill:#ffcb41}
+@media(max-width:800px){.signal-key{grid-template-columns:1fr}}
 .cs-figs.pair2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:20px 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
 .result-metrics>div{padding:18px 14px;background:var(--surface)}
@@ -1451,6 +1463,14 @@ body:has(#pop:not([hidden])) #navlinks>[aria-current]{color:var(--secondary)}
   #navlinks svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
   #navlinks a[aria-current] svg{stroke-width:2.15}
   .detail-list{bottom:var(--dock-space)}
+  body.dock-hidden #navlinks:not(:has(:focus-visible)){
+    translate:0 calc(100% + var(--dock-edge));opacity:0;pointer-events:none
+  }
+  body.dock-hidden .detail-list:not(:focus-visible){opacity:0;pointer-events:none}
+  @media(prefers-reduced-motion:no-preference){
+    #navlinks{transition:translate .24s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+    #navlinks:has(:focus-visible){transition:none}
+  }
   @media(max-height:500px){
     :root{--dock-height:54px;--dock-edge:max(6px,env(safe-area-inset-bottom,0px))}
     #navlinks>a{flex-direction:row;gap:6px}
@@ -2313,12 +2333,18 @@ eaai:{cat:'personal',color:'c-lav',kind:'Multi-Agent · Public Data',year:'2026'
 mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026',scope:'Personal',title:'MAPI',sub:'Map Your API',
  desc:'웹과 API를 따로 점검하고 장애와 복구를 맥에서 알려 주는 모니터링 도구.',
  tags:['Spring Boot','PostgreSQL','Swift'],impl:'중복 호출 방지 · 장애 알림',crole:'1인 개발 · AI 도구 활용',ops:'6개 프로젝트 · 11개 경로',home:{sub:'개인 프로젝트 통합 모니터링 도구',desc:'웹페이지와 API를 따로 점검하고, 브라우저를 닫은 뒤에도 맥 메뉴 막대에서 장애와 복구를 확인합니다.',impl:'자동 관측 · 호출 한도 관리 · macOS 알림'},
- cover:{type:'browser',url:'모니터 · 예시 데이터',img:'img/mapi-v21-monitor.png',full:'img/mapi-v21-monitor.png',alt:'예시 프로젝트 6개의 웹 접근 상태. Atlas는 HTTP 503, Harbor는 620 ms 지연, 나머지 네 곳은 정상입니다.'},
+ cover:{type:'browser',url:'MAPI · 모니터',img:'img/mapi-monitor.png',full:'img/mapi-monitor.png',alt:'웹 접근 탭의 프로젝트 6개. Atlas는 HTTP 오류, Beacon은 본문 오류, Harbor는 응답 지연, 나머지 세 곳은 정상입니다.',
+   caption:'예시 데이터로 웹 접근 상태를 재현했습니다. 각 신호등은 위에서부터 HTTP 상태, 응답 시간(ms), 본문 검사 결과를 따로 표시합니다. 회색은 확인할 수 없는 항목입니다.',
+   signals:[
+     ['Atlas · HTTP 오류','94 ms 만에 503 응답, 본문 검사 생략',['bad','ok','off']],
+     ['Beacon · 본문 오류','200 응답, 48 ms, HTML 검사 실패',['ok','ok','bad']],
+     ['Harbor · 응답 지연','본문은 정상이지만 620 ms로 목표 초과',['ok','warn','ok']]
+   ]},
  lede:'배포한 서비스마다 상태 페이지를 열어 보는 수고를 줄이려고 만들었습니다. 웹과 API를 따로 점검하고, 맥에서 장애 알림을 누르면 해당 경로의 관측 기록이 열립니다.',
  meta:[['역할','1인 기획 · 설계 · 개발'],['실행 환경','Docker Compose · macOS 메뉴 앱'],['관측 범위','6개 프로젝트 · 11개 경로 중 10개 자동 관측 (2026. 12. 16. 기준)'],['기술','Java 21, Spring Boot, PostgreSQL 17, JDBC, JPA, Flyway, React, TypeScript, Swift, AppKit, JUnit, Testcontainers, Docker Compose']],
  links:[['GitHub','https://github.com/zohijin-k/MAPI'],['v2.1.0 릴리스','https://github.com/zohijin-k/MAPI/releases/tag/v2.1.0'],['MIT 라이선스','https://github.com/zohijin-k/MAPI/blob/v2.1.0/LICENSE']],
  summary:[
-  ['경로별 상태 판정','웹페이지가 열려도 API 응답이 느리거나 본문에 오류가 있으면 따로 확인할 수 있습니다.'],
+  ['경로별 상태 판정','웹페이지가 열려도 API 응답이 느리거나 본문에 오류가 있으면 따로 확인할 수 있습니다. 웹·공개 데이터는 500 ms, 상태 API·JSON API는 1초를 넘으면 지연으로 표시합니다.'],
   ['호출 한도 관리','예약 실행과 수동 요청이 같은 주소의 한도를 공유합니다. 재시도도 한 번의 호출로 계산합니다.'],
   ['장애와 복구 알림','같은 장애가 이어지는 동안 한 번만 알리고, 다음 자동 관측이 성공하면 복구를 알립니다.'],
   ['응답 비교','두 실행의 JSON · XML 필드와 타입을 비교해 어떤 값의 형식이 달라졌는지 보여 줍니다.']],
@@ -2331,7 +2357,7 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
     ['img/mapi-v21-macos-menu.png','macOS 메뉴 막대 · 빨간 점과 !1은 한 경로의 실패를 뜻합니다. 경로를 누르면 관측 기록이 열립니다.','맥 메뉴에 자동 관측 6개 중 Atlas는 HTTP 503 실패, Harbor는 620 ms 지연으로 표시된 예시'],
     ['img/mapi-v21-macos-alerts.png','로컬 알림 예시 · Atlas가 실패한 뒤 15분 후 자동 점검에서 87 ms로 응답하면 복구를 알립니다.','정상은 초록, 확인 필요는 노랑, 실패는 빨강으로 표시하며 Atlas의 웹 실패와 응답 복구를 알리는 메시지 예시']]},
    note:'예시 데이터로 실행한 메뉴 앱의 아이콘과 메뉴를 캡처했습니다. 알림은 앱이 생성한 문구로 재구성했으며 실제 배너 모양은 macOS 설정에 따라 달라집니다.',
-   defs:[['장애 확인','같은 장애가 이어지는 동안 한 번만 알립니다. 알림을 누르면 실패한 경로의 관측 기록이 열려 HTTP 상태와 응답 시간을 확인할 수 있습니다.'],['복구 판단','수동 요청이 성공해도 노란색으로 표시합니다. 다음 자동 점검이 성공하면 소리 없이 복구를 알립니다.']]},
+   defs:[['장애 확인','같은 장애가 이어지는 동안 한 번만 알립니다. 알림을 누르면 실패한 경로의 관측 기록이 열려 HTTP 상태와 응답 시간을 확인할 수 있습니다.'],['복구 판단','수동 요청이 성공해도 맥 메뉴 막대에는 재확인 대기로 표시합니다. 다음 자동 점검이 성공하면 소리 없이 복구를 알립니다.']]},
   {l:'Role',h:'담당 역할',p:['관측 경로와 성공 기준, 호출 한도, 장애 알림과 복구 조건을 정하고 서버부터 웹 화면, 맥 메뉴 앱까지 직접 연결했습니다. 코드 구현과 테스트, 기술 문서 작성에 AI 코딩 도구를 활용했습니다.']},
   {l:'Decisions',h:'관측 주기와 호출 한도',p:['같은 주소에서 웹을 30분마다, 상태 API를 15분마다 점검하면 하루에 각각 48회와 96회, 총 144회 호출합니다. 예시 설정의 주소 한도는 하루 160회이므로 수동 확인과 재시도에 쓸 수 있는 여유는 16회입니다. 주기를 정할 때 이 합계를 미리 보여 줍니다.'],
    defs:[['실행 권한','서버에서 허용한 주소와 경로에만 GET 요청을 보냅니다. 서버 시작 시 외부 조회가 발생할 수 있는 EAAI 상태 API는 수동으로만 확인했습니다.'],['테스트와 운영 기록','같은 경로를 API 테스트에서 호출하면 한도는 차감합니다. 모니터의 최근 상태와 다음 예약 시각은 그대로 둡니다.'],['응답 구조','관측 기록에는 원문 대신 허용한 필드 경로와 타입을 저장합니다. 본문 일부만 받았을 때는 빠진 필드를 삭제로 판정하지 않습니다.']]},
@@ -2688,7 +2714,7 @@ const THUMB_WIDTHS={
   'img/chaeum.jpg':[720],
   'img/docai-01-overview-crop.webp':[360,720],
   'img/eaai.jpg':[720],
-  'img/mapi-v21-monitor.png':[360,720],
+  'img/mapi-monitor.png':[360,720],
   'img/simbly-cpu-crop.jpg':[720],
   'img/stepnav-crop.jpg':[360,720],
   'img/syne-home.jpg':[720],
@@ -3009,7 +3035,15 @@ function detailHTML(k){
     return h};
   const sid=(i)=>`sec-${k}-${i}`;
   const secs=order.map((s,i)=>`<section class="d-sec is-card" id="${sid(i)}" aria-labelledby="${sid(i)}-h"><div><h2 id="${sid(i)}-h" tabindex="-1">${esc(s.h)}</h2>${inner(s)}</div></section>`).join('');
-  const cov=`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(p.cover.alt)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기">${zoomHint}</button>`:""}</div>`;
+  const signals=p.cover.signals||[];
+  const key=signals.length?`<ul class="signal-key" aria-label="신호등 표시 기준">${signals.map(([state,label,tones])=>`
+    <li><svg viewBox="0 0 18 42" aria-hidden="true">
+      <rect width="18" height="42" rx="9" fill="#242429" stroke="#777780"/>
+      ${tones.map((tone,i)=>`<circle cx="9" cy="${9+i*12}" r="5" class="${tone}"/>`).join('')}
+    </svg><span><b>${esc(state)}</b><small>${esc(label)}</small></span></li>`).join('')}</ul>`:'';
+  const caption=p.cover.caption||p.cover.alt;
+  const cov=`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(caption)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기">${zoomHint}</button>`:""}</div>
+    ${p.cover.caption?`<p class="cs-note">${esc(p.cover.caption)}</p>`:''}${key}`;
   const sum=p.summary?`<section class="cs-sum" aria-label="핵심 요약"><h2 class="cs-sum-h">핵심 요약</h2><ul>${p.summary.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>`:'';
   const toc=p.toc?`<div class="toc" role="navigation" aria-label="프로젝트 목차"><span class="toc-l">목차</span>${order.map((s,i)=>`<button type="button" class="toc-b" data-jump="${sid(i)}">${esc(s.nav||s.h)}</button>`).join('')}</div>`:'';
   return `
@@ -3139,6 +3173,24 @@ let lastView='',projScroll=0;
 let listObserver;
 const detailView=document.getElementById('v-detail');
 const mobileDetail=matchMedia('(max-width:900px)');
+// Ignore small finger movements and elastic scrolling at the ends of a page.
+let dockAnchor=0;
+function resetDock(){
+  dockAnchor=Math.max(0,scrollY);
+  document.body.classList.remove('dock-hidden');
+}
+function updateDock(){
+  if(!mobileDetail.matches||!pop.hidden||!document.getElementById('lb').hidden)return;
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+  if(y<=12)return resetDock();
+  if(Math.abs(y-dockAnchor)<12)return;
+  document.body.classList.toggle('dock-hidden',y>dockAnchor);
+  dockAnchor=y;
+}
+window.addEventListener('scroll',updateDock,{passive:true});
+window.addEventListener('portfolio-view',resetDock);
+mobileDetail.addEventListener('change',resetDock);
+document.getElementById('navlinks').addEventListener('focusin',resetDock);
 let hideLinkTimer;
 detailView.addEventListener('touchstart',()=>{
   if(!mobileDetail.matches)return;
@@ -3305,7 +3357,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
 (()=>{const W={
   docai:{img:'img/docai-01-overview.webp'},
   stepnav:{img:'img/stepnav-desktop.jpg'},
-  mapi:{img:'img/mapi-v21-monitor.png'},
+  mapi:{img:'img/mapi-monitor.png'},
   simbly:{url:'simbly · GPU 체험',img:'img/simbly-gpu-landscape.jpg',alt:'숲길을 움직이며 화면의 부드러움을 비교하는 Simbly GPU 체험',keepHero:true},
   aquadex:{url:'aquadex · 해수 수조',img:'img/aquadex-v3-marine.jpg',alt:'산호와 바위 사이에서 여러 해양 생물이 움직이는 3D 해수 수조 전경',keepHero:true},
   eaai:{img:'img/eaai-countries.jpg',alt:'EAAI의 수출 지원 소개와 미국·베트남·아랍에미리트 시장 예시',duo:true},
