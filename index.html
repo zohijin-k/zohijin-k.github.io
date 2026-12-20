@@ -387,6 +387,11 @@ footer.wrap{margin-top:120px}
 .d-meta dd a{margin-right:0;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:359px){.d-meta div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.d-meta div{gap:8px}.d-meta .chips span{max-width:100%;overflow-wrap:anywhere}}
+/* GitHub, release and license on one line on phones (MAPI) */
+@media(max-width:480px){
+ .d-meta dd:has(>a[href*="/releases/tag/"]){gap:5px;font-size:clamp(13px,3.6vw,15px);line-height:26px;letter-spacing:-.025em}
+ .d-meta dd:has(>a[href*="/releases/tag/"]) .gh-ico{width:18px;height:18px}
+}
 .d-meta a{color:var(--brand);text-decoration:none}
 .d-meta a:hover{text-decoration:underline}
 .d-meta .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1726,8 +1731,9 @@ body:is(.at-home,:has(#v-about:not([hidden]))) .foot-top{display:none}
 .rd-circle svg{position:relative;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .rd-stage .rd-circle{position:absolute;top:50%;translate:0 -50%;z-index:1}
 body:has(#pop:not([hidden])) nav{z-index:10}
-.rd-stage [data-action=prev]{left:max(0px,calc(50% - var(--h) * 8 / 9 - 66px))}
-.rd-stage [data-action=next]{right:max(0px,calc(50% - var(--h) * 8 / 9 - 66px))}
+/* 36px outside the widest preview (about 89% of the slide) */
+.rd-stage [data-action=prev]{left:max(0px,calc(50% - min(var(--h) * .79,(100% - 132px) * .445) - 80px))}
+.rd-stage [data-action=next]{right:max(0px,calc(50% - min(var(--h) * .79,(100% - 132px) * .445) - 80px))}
 .rd-show figcaption{flex:none;display:grid;justify-items:center;gap:2px;margin-top:clamp(8px,1.6svh,14px)}
 .rd-cap{display:grid;justify-items:center;gap:2px;text-align:center;text-decoration:none;color:var(--fg);min-height:44px}
 .rd-cap b{font-size:16px;font-weight:600;letter-spacing:-.015em}
@@ -1780,8 +1786,6 @@ body:has(#pop:not([hidden])) nav{z-index:10}
  :is(#v-home .rd-slide,#list-projects .wc .cover) .browser .bar span{inset-inline:36px}
 }
 #v-home .rd-circle:hover{background:var(--tint);border-color:var(--brand)}
-#v-home .rd-stage .rd-circle[data-action=prev]{left:0}
-#v-home .rd-stage .rd-circle[data-action=next]{right:0}
 .rd-show figcaption{gap:10px;margin-bottom:clamp(18px,4.5svh,54px)}
 .rd-cap b{font-size:16px;font-weight:500}
 .rd-cap span{font-weight:400}
