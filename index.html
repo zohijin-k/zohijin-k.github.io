@@ -325,10 +325,11 @@ body{overflow-x:clip}
 :root[data-theme="dark"] .cover,:root[data-theme="dark"] .d-cover{background:var(--cd)}
 
 body:not(.at-home) nav .wrap{border-bottom:1px solid var(--line)}
-/* 하단 구분선 위 고양이 */
-.foot-cat{position:absolute;left:50%;top:-23.3px;width:200px;height:26px;margin-left:-100px;overflow:visible;pointer-events:none}
-.foot-cat .gap{fill:var(--bg)}
-.foot-cat .ln{fill:none;stroke:var(--line);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+/* 하단 구분선과 고양이를 한 그림으로 그려 선이 고양이 윤곽으로 이어집니다.
+   웹에서는 고양이가 화면 오른쪽 아래에 머물고, 구분선은 페이지 끝에서만 보입니다. */
+.cat-seat{position:sticky;bottom:0;z-index:5;flex:none;height:0;margin-top:80px;pointer-events:none}
+.cat-seat svg{position:absolute;right:calc(50% - 50vw + 32px);bottom:-2px;width:116px;height:42px;overflow:visible}
+.cat-seat :is(use,.seat-line){fill:var(--bg);stroke:var(--line);stroke-linejoin:round;stroke-linecap:round}
 /* 스크롤할 때 나타나는 효과 */
 @media (prefers-reduced-motion:no-preference){
   .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -1148,32 +1149,36 @@ body:has(#pop:not([hidden])) #navlinks>[aria-current]{color:var(--secondary)}
   #navlinks>a[aria-current],#filters button[aria-pressed="true"]{outline:2px solid Highlight}
 }
 
-/* 하단: 왼쪽에 이름과 학교, 오른쪽에 이메일과 링크를 한 줄로 둡니다. */
-footer.wrap{position:relative;display:flex;align-items:center;gap:12px 44px;margin-top:80px;padding-block:22px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--muted)}
-body:is(.at-home,:has(#v-about:not([hidden])))>footer{flex:none;margin-top:0}
+/* 하단: 화면 끝까지 닿는 구분선 아래 왼쪽에 이름과 학교, 오른쪽에 이메일과 링크를 한 줄로 둡니다. */
+footer.wrap{position:relative;display:flex;align-items:center;gap:12px 36px;padding-block:22px;font-size:13px;line-height:1.6;color:var(--muted)}
+body:is(.at-home,:has(#v-about:not([hidden])))>.cat-seat{margin-top:0}
+body>footer{flex:none}
 .ft-me{margin-right:auto}
 .ft-me b{display:block;font-size:14px;font-weight:650;color:var(--fg)}
 footer.wrap a{color:var(--fg);text-decoration:none}
 footer.wrap a:hover{text-decoration:underline;text-underline-offset:.25em}
-.ft-mail a{margin-left:14px}
+.ft-id a{margin-left:12px}
 .ft-links{display:flex;gap:24px}
 #toTop{display:grid;place-items:center;width:32px;height:32px;margin:0 -7px 0 -20px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
 #toTop:hover{color:var(--fg)}
 #toTop svg{width:18px;height:18px}
-body.at-home #toTop,body:is(.at-home,:has(#v-about:not([hidden]))) .foot-cat{display:none}
-/* 모바일 하단에는 이름만 남깁니다. 연락처와 CV는 아래 메뉴의 Contact에 있습니다. */
+body.at-home #toTop{display:none}
+/* 모바일 하단: 구분선 오른쪽에 작은 고양이, 아래에 이름과 맨 위로 버튼만 둡니다. 연락처와 CV는 아래 메뉴의 Contact에 있습니다. */
 @media(max-width:900px){
-  footer.wrap{margin-top:36px;padding-block:12px}
-  footer.wrap>:not(.ft-me),.ft-me span{display:none!important}
+  .cat-seat{position:relative;width:100%;margin-top:44px}
+  .cat-seat svg{right:0;width:58px;height:21px;bottom:-1px}
+  footer.wrap{width:100%;padding-block:12px}
+  footer.wrap>:not(.ft-me,#toTop),.ft-me span{display:none!important}
+  #toTop{width:44px;height:44px;margin:-12px -13px -12px 0}
   .ft-me b{font-size:12.5px;line-height:1.5}
 }
-@media(max-width:900px) and (max-height:610px){footer.wrap{padding-block:4px}}
+@media(max-width:900px) and (max-height:610px){footer.wrap{padding-block:4px}body.at-home .cat-seat use{display:none}}
 
 /* 상단·본문·하단의 좌우 시작선을 프로젝트 목록 폭에 맞춥니다. */
 @media(min-width:901px){
   nav{padding-inline:calc(50vw - 50%)}
   nav .wrap:first-child,body:not(.at-home) nav .wrap:first-child{width:calc(100% - 64px);max-width:1240px;padding-inline:0}
-  footer.wrap{width:calc(100% - 64px);max-width:1240px}
+  :is(.cat-seat,footer).wrap{width:calc(100% - 64px);max-width:1240px}
 }
 
 /* Awards: 받은 상을 글로 적고 바로 아래에 해당 프로젝트의 작은 카드를 둡니다. */
@@ -1810,11 +1815,12 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기" hidden><button type="button" class="lb-x lb-close" aria-label="닫기">×</button>
 <button type="button" class="lb-x lb-scale" aria-label="사진 확대" hidden>+</button>
 <figure><div class="lb-stage"><div class="lb-photo"><img alt="" draggable="false" decoding="async"></div></div><figcaption></figcaption></figure></div>
+<div class="cat-seat wrap" aria-hidden="true"><svg viewBox="35 -17.5 116 42"><defs><g id="cat-tail"><path stroke="none" d="M29.6 20.5H37V25.5H29.6z"/><path vector-effect="non-scaling-stroke" d="M29.6 23L29.43 22.74 28.93 21.96 28.45 21.16 28.01 20.33 27.61 19.48 27.24 18.62 26.90 17.74 26.60 16.85 26.34 15.95 26.11 15.05 25.93 14.14 25.78 13.22 25.68 12.31 25.61 11.40 25.59 10.50 25.62 9.61 25.70 8.72 25.82 7.85 26.00 7.00 26.23 6.16 26.52 5.35 26.88 4.56 27.29 3.80 27.77 3.08 28.32 2.41 28.94 1.78 29.63 1.21 30.38 0.71 31.27 0.25 32.10 -0.01 32.81 -0.15 33.50 -0.23 34.19 -0.25 34.86 -0.20 35.52 -0.09 36.15 0.09 36.76 0.32 37.33 0.62 37.86 0.98 38.36 1.39 38.80 1.86 39.19 2.37 39.52 2.93 39.79 3.52 40.00 4.14 40.14 4.79 40.22 5.46 40.24 6.15 40.20 6.76 A 1.90 1.90 0 0 1 36.40 6.48 L36.44 6.04 36.43 5.72 36.40 5.42 36.34 5.15 36.26 4.91 36.16 4.69 36.04 4.50 35.91 4.32 35.75 4.16 35.59 4.02 35.40 3.89 35.19 3.78 34.95 3.69 34.70 3.62 34.41 3.58 34.11 3.55 33.77 3.56 33.41 3.60 33.02 3.68 32.73 3.75 32.33 3.97 31.90 4.26 31.51 4.59 31.15 4.94 30.83 5.34 30.54 5.78 30.28 6.25 30.05 6.76 29.86 7.31 29.69 7.89 29.57 8.51 29.47 9.15 29.42 9.83 29.39 10.52 29.41 11.23 29.46 11.96 29.55 12.70 29.67 13.45 29.82 14.21 30.01 14.96 30.23 15.71 30.48 16.46 30.76 17.19 31.07 17.91 31.41 18.62 31.77 19.31 32.16 19.97 32.57 20.60 33.01 21.21 33.49 21.82Q34.5 23 37 23"/></g><g id="cat-sit"><path stroke="none" d="M52.4 20.5H89.6V25.5H52.4z"/><path vector-effect="non-scaling-stroke" d="M52.4 23Q55.4 23 55.4 20C55.4 14 57.2 9.3 60.6 6.2C57.6 3 57-1.6 58.8-5.6L58.9-15Q59.2-16.6 60.7-15.6L66.5-10.2Q71-11.3 75.5-10.2L81.3-15.6Q82.8-16.6 83.1-15L83.2-5.6C85-1.6 84.4 3 81.4 6.2C84.8 9.3 86.6 14 86.6 20Q86.6 23 89.6 23"/></g></defs><path class="seat-line" vector-effect="non-scaling-stroke" d="M-4000 23H4000"/><use href="#cat-tail" x="10"/><use href="#cat-sit" x="1"/><use href="#cat-sit" transform="translate(65 5.5) scale(.76)"/><use href="#cat-tail" transform="translate(171 4.6) scale(-.8 .8)"/></svg></div>
 <footer class="wrap">
-  <svg class="foot-cat" viewBox="0 0 200 26" aria-hidden="true"><g transform="translate(1 0)"><rect class="gap" x="30.91" y="21.3" width="2.18" height="3.4"/><path class="ln" d="M30.51 24.18 L29.97 23.50 29.43 22.74 28.93 21.96 28.45 21.16 28.01 20.33 27.61 19.48 27.24 18.62 26.90 17.74 26.60 16.85 26.34 15.95 26.11 15.05 25.93 14.14 25.78 13.22 25.68 12.31 25.61 11.40 25.59 10.50 25.62 9.61 25.70 8.72 25.82 7.85 26.00 7.00 26.23 6.16 26.52 5.35 26.88 4.56 27.29 3.80 27.77 3.08 28.32 2.41 28.94 1.78 29.63 1.21 30.38 0.71 31.27 0.25 32.10 -0.01 32.81 -0.15 33.50 -0.23 34.19 -0.25 34.86 -0.20 35.52 -0.09 36.15 0.09 36.76 0.32 37.33 0.62 37.86 0.98 38.36 1.39 38.80 1.86 39.19 2.37 39.52 2.93 39.79 3.52 40.00 4.14 40.14 4.79 40.22 5.46 40.24 6.15 40.20 6.76 A 1.90 1.90 0 0 1 36.40 6.48 L36.44 6.04 36.43 5.72 36.40 5.42 36.34 5.15 36.26 4.91 36.16 4.69 36.04 4.50 35.91 4.32 35.75 4.16 35.59 4.02 35.40 3.89 35.19 3.78 34.95 3.69 34.70 3.62 34.41 3.58 34.11 3.55 33.77 3.56 33.41 3.60 33.02 3.68 32.73 3.75 32.33 3.97 31.90 4.26 31.51 4.59 31.15 4.94 30.83 5.34 30.54 5.78 30.28 6.25 30.05 6.76 29.86 7.31 29.69 7.89 29.57 8.51 29.47 9.15 29.42 9.83 29.39 10.52 29.41 11.23 29.46 11.96 29.55 12.70 29.67 13.45 29.82 14.21 30.01 14.96 30.23 15.71 30.48 16.46 30.76 17.19 31.07 17.91 31.41 18.62 31.77 19.31 32.16 19.97 32.57 20.60 33.01 21.21 33.49 21.82"/></g><rect class="gap" x="48.60" y="21.3" width="44.80" height="3.4"/><path class="ln" d="M48.00 23 C 48.92 15.80 49.84 11.16 53.06 8.92 L 55.82 -1.00 Q 57.43 -2.92 59.50 -1.00 L 64.56 6.68 C 68.70 5.88 73.30 5.88 77.44 6.68 L 82.50 -1.00 Q 84.57 -2.92 86.18 -1.00 L 88.94 8.92 C 92.16 11.16 93.08 15.80 94.00 23.00"/><rect class="gap" x="114.60" y="21.3" width="33.80" height="3.4"/><path class="ln" d="M114.00 23 C 114.70 17.38 115.40 13.75 117.85 12.00 L 119.95 4.25 Q 121.17 2.75 122.75 4.25 L 126.60 10.25 C 129.75 9.62 133.25 9.62 136.40 10.25 L 140.25 4.25 Q 141.82 2.75 143.05 4.25 L 145.15 12.00 C 147.60 13.75 148.30 17.38 149.00 23.00"/><g transform="translate(-1 0)"><rect class="gap" x="166.91" y="21.3" width="2.18" height="3.4"/><path class="ln" d="M169.49 24.18 L169.93 23.62 170.38 23.00 170.80 22.35 171.19 21.69 171.55 21.00 171.88 20.30 172.19 19.59 172.47 18.87 172.71 18.13 172.93 17.39 173.12 16.64 173.27 15.89 173.39 15.14 173.48 14.38 173.53 13.63 173.55 12.88 173.52 12.14 173.46 11.40 173.36 10.68 173.21 9.96 173.01 9.26 172.77 8.57 172.47 7.91 172.12 7.27 171.71 6.66 171.24 6.09 170.72 5.56 170.14 5.07 169.50 4.65 168.73 4.25 168.00 4.02 167.40 3.90 166.81 3.83 166.22 3.82 165.64 3.86 165.08 3.96 164.53 4.11 164.00 4.31 163.50 4.57 163.04 4.88 162.61 5.24 162.22 5.65 161.88 6.10 161.59 6.58 161.36 7.10 161.17 7.64 161.05 8.20 160.98 8.78 160.97 9.37 161.00 9.88 A 1.90 1.90 0 0 0 164.80 9.60 L164.77 9.26 164.77 9.03 164.80 8.83 164.84 8.65 164.89 8.49 164.96 8.35 165.03 8.22 165.11 8.11 165.21 8.01 165.31 7.92 165.43 7.84 165.57 7.77 165.72 7.71 165.89 7.67 166.09 7.63 166.30 7.62 166.54 7.63 166.81 7.66 167.09 7.71 167.27 7.75 167.55 7.91 167.87 8.12 168.15 8.36 168.42 8.63 168.66 8.92 168.87 9.24 169.07 9.60 169.24 9.99 169.39 10.41 169.52 10.85 169.61 11.33 169.69 11.83 169.73 12.36 169.75 12.90 169.74 13.46 169.70 14.03 169.63 14.61 169.53 15.21 169.41 15.80 169.26 16.40 169.09 16.99 168.89 17.58 168.67 18.16 168.42 18.73 168.16 19.29 167.87 19.83 167.56 20.36 167.24 20.86 166.90 21.33 166.51 21.82"/></g></svg>
   <p class="ft-me"><b>조이진 ©2026<span lang="en"> Ijin Jo</span></b><span>전북대학교 컴퓨터인공지능학부</span></p>
-  <p class="ft-mail">Email<a href="mailto:se1106@jbnu.ac.kr">se1106@jbnu.ac.kr</a></p>
-  <p class="ft-links"><a href="https://github.com/zohijin-k" target="_blank" rel="noopener">GitHub</a><a href="files/cv-ko.pdf" hreflang="ko" target="_blank" rel="noopener" aria-label="국문 CV PDF 새 탭에서 열기">국문 CV</a><a href="files/cv-en.pdf" hreflang="en" target="_blank" rel="noopener" aria-label="English CV PDF 새 탭에서 열기">English CV</a></p>
+  <p class="ft-id">Email<a href="mailto:se1106@jbnu.ac.kr">se1106@jbnu.ac.kr</a></p>
+  <p class="ft-id">GitHub<a href="https://github.com/zohijin-k" target="_blank" rel="noopener">zohijin-k</a></p>
+  <p class="ft-links"><a href="files/cv-ko.pdf" hreflang="ko" target="_blank" rel="noopener" aria-label="국문 CV PDF 새 탭에서 열기">국문 CV</a><a href="files/cv-en.pdf" hreflang="en" target="_blank" rel="noopener" aria-label="English CV PDF 새 탭에서 열기">English CV</a></p>
   <button type="button" id="toTop" aria-label="맨 위로" title="맨 위로"><svg viewBox="-9 -9 18 22" fill="currentColor" aria-hidden="true"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></svg></button>
 </footer>
 
