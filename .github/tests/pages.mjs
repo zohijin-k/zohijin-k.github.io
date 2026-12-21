@@ -47,16 +47,22 @@ try{
         assert.equal(await switches.count(),2);
         const startsDark=colorScheme==='dark';
         const darkImages=detail.locator('.cs-tour img[src^="img/dark/"]');
-        assert.equal(await darkImages.count(),startsDark?9:0);
+        assert.equal(await darkImages.count(),startsDark?10:0);
         await switches.first().click();
-        assert.equal(await darkImages.count(),startsDark?0:9);
-        for(const [selector,counts] of [['.grouped-tour',[3,2]],['.policy-tour',[1,1,1,1]]]){
+        assert.equal(await darkImages.count(),startsDark?0:10);
+        for(const [selector,counts] of [['.grouped-tour',[3,3]],['.policy-tour',[1,1,1,1]]]){
           const tour=detail.locator(selector);
+          let firstSize;
+          const sizeOf=locator=>locator.evaluate(el=>{
+            const {width,height}=el.getBoundingClientRect();
+            return [Math.round(width),Math.round(height)];
+          });
           for(const [i,count] of counts.entries()){
             await tour.locator('[data-slide]').nth(i).click();
             const zoom=tour.locator('figure:not([hidden]) .zoom');
             assert.equal(await zoom.count(),1);
             assert.equal(await zoom.locator('img').count(),count);
+            const preview=await sizeOf(zoom.locator('img').first());
             await zoom.click();
             const photos=page.locator('#lb:not([hidden]) .lb-photo img');
             assert.equal(await photos.count(),count);
@@ -68,12 +74,19 @@ try{
                 return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1;
               });
             }));
+            if(selector==='.grouped-tour'){
+              const size={preview,expanded:await sizeOf(photos.first())};
+              assert.ok(size.preview.every(n=>n>0));
+              firstSize??=size;
+              assert.deepEqual(size,firstSize,'StepNav phone scale changed at '+width);
+              console.log(width,i,size);
+            }
             await page.keyboard.press('Escape');
             assert.ok(await zoom.evaluate(el=>el===document.activeElement));
           }
         }
         await switches.last().click();
-        assert.equal(await darkImages.count(),startsDark?9:0);
+        assert.equal(await darkImages.count(),startsDark?10:0);
       }
       if(id==='syne'){
         const button=detail.getByRole('button',{name:'SYNE 데모 영상 재생'});
