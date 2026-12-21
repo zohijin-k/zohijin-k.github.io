@@ -1392,8 +1392,8 @@ body:is(.at-home,:has(#v-about:not([hidden])))>nav{flex:none}
 .rd-slide{position:absolute;inset:auto 0 0;margin:auto;width:min(calc(100% - 132px),calc(var(--h) * 16 / 9));aspect-ratio:16/9;height:auto;display:block;border-radius:22px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .rd-slide[hidden]{display:none}
 .rd-slide .rd-cover{display:grid;place-items:center;width:100%;height:100%;aspect-ratio:auto;max-height:none;margin:0;padding:4% 5%;border:0;border-radius:22px;overflow:hidden;box-shadow:none}
-:is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover)>*:not(.zoom){visibility:hidden;flex:none;margin:0;transform:none!important;max-width:none}
-:is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover).fit>*:not(.zoom){visibility:visible}
+:is(#list-projects .wc .cover,#v-detail .d-cover)>*:not(.zoom){visibility:hidden;flex:none;margin:0;transform:none!important;max-width:none}
+:is(#list-projects .wc .cover,#v-detail .d-cover).fit>*:not(.zoom){visibility:visible}
 #v-detail .d-cover{display:grid;place-items:center;background:var(--tint);aspect-ratio:16/9;height:auto;max-height:none;padding:clamp(14px,3.2%,34px)}
 #v-detail .d-cover:has(.screen){padding-bottom:9%}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .browser{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 14px 34px -14px rgba(30,36,34,.3)}
@@ -1458,14 +1458,35 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 
 }
 /* 홈 슬라이드 표지 */
-#v-home .rd-slide .rd-cover{background:transparent;box-shadow:none;border-radius:0}
 #list-projects .wc .cover{background:var(--tint);border:0;border-radius:7px;box-shadow:none}
-#v-home .rd-slide .rd-cover{align-items:end;padding:3.5% 0 2px}
-#v-home .rd-cover .rd-trio{translate:0 -5%}
+#v-home .rd-slide .rd-cover{
+  background:transparent;box-shadow:none;border-radius:0;align-items:end;padding:3.5% 0 2px;
+  container-type:size;grid-template:minmax(0,1fr) / minmax(0,1fr);
+  --bar-height:clamp(26px,3.6svh,34px);--shot-ratio:1.6
+}
+/* 브라우저 막대와 테두리를 포함한 같은 크기의 틀 안에 각 화면 전체를 표시합니다. */
+#v-home .rd-slide .rd-cover > :is(.browser,.screen,.rd-trio){
+  --frame:calc(var(--bar-height) + 2px);
+  --preview-width:min(100cqw,calc((100cqh - var(--frame)) * var(--shot-ratio) + 2px));
+  width:var(--preview-width);height:calc((var(--preview-width) - 2px) / var(--shot-ratio) + var(--frame));
+  max-width:none;margin:0
+}
+#v-home .rd-slide .rd-cover .browser{display:grid;grid-template-rows:var(--bar-height) minmax(0,1fr);background:#fff}
+#v-home .rd-slide .rd-cover :is(.browser,.screen) img{height:100%;min-height:0;object-fit:contain}
+#v-home .rd-slide .rd-cover .screen img{background:#0c0d0f}
+#v-home [href="#mapi"] .browser img{background:#f6f8fa}
+#v-home [href="#eaai"] .browser img{background:#102c4d;object-position:center bottom}
+#v-home [href="#stepnav"] .browser img{background:#edf2ea}
+#v-home [href="#speakup"] .browser img{background:#f6f7fc}
+#v-home .rd-slide .rd-cover .rd-trio{align-items:flex-end;justify-content:space-between;gap:0;translate:none}
+#v-home .rd-slide .rd-cover .phones.rd-trio .phone-shot{translate:none;width:auto;height:min(90%,calc(var(--preview-width) * .635))}
+#v-home .rd-slide .rd-cover .rd-trio .phone-shot:nth-child(2){align-self:flex-start}
+#v-home .rd-slide .rd-cover .rd-trio .phone-shot img{height:100%;width:auto}
+#v-home .rd-slide .rd-cover .browser picture{display:contents}
 #v-home .rd-hero h1{font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:var(--fg);font-size:clamp(23px,2.75vw,36px)}
 #v-home .rd-hero p{font-weight:400;letter-spacing:.036em}
 :is(#v-home .rd-slide .rd-cover,#list-projects .wc .cover) .browser{border-radius:10px;border:1px solid color-mix(in srgb,var(--fg) 16%,var(--bg));box-shadow:0 4px 14px #00000009}
-:is(#v-home .rd-slide,#list-projects .wc .cover) .browser .bar{position:relative;height:clamp(26px,3.6svh,34px);gap:5px;padding:0 12px;background:var(--tint);color:var(--secondary);font-size:11px;line-height:1.25}
+:is(#v-home .rd-slide,#list-projects .wc .cover) .browser .bar{position:relative;height:var(--bar-height,clamp(26px,3.6svh,34px));gap:5px;padding:0 12px;background:var(--tint);color:var(--secondary);font-size:11px;line-height:1.25}
 :is(#v-home .rd-slide,#list-projects .wc .cover) .browser .bar i{width:7px;height:7px;background:color-mix(in srgb,var(--fg) 22%,var(--bg))}
 :is(#v-home .rd-slide,#list-projects .wc .cover) .browser .bar span{position:absolute;inset-inline:52px;margin:0;text-align:center}
 @media(max-width:700px){
@@ -1487,22 +1508,7 @@ body:has(#pop:not([hidden])) nav{z-index:10}
  #v-home .rd-ctl{max-width:100%}
  #v-home .rd-dots button{width:min(6.2vw,23px)}
   #v-home .rd-slide{width:calc(100% - 32px)}
-  #v-home .rd-slide .rd-cover{
-    padding:0 0 2px;container-type:inline-size;grid-template:minmax(0,1fr) / minmax(0,1fr);
-    /* AquaDex 화면(974 × 712)에 브라우저 막대와 테두리를 더한 높이 */
-    --preview-height:min(100%,calc((100cqw - 2px) * 712 / 974 + 27px))
-  }
-  #v-home .rd-slide .rd-cover > :is(.browser,.screen,.rd-trio){height:var(--preview-height)}
-  #v-home .rd-slide .rd-cover .browser{display:grid;grid-template-rows:25px minmax(0,1fr);background:#fff}
-  #v-home .rd-slide .rd-cover :is(.browser,.screen) img{height:100%;min-height:0;object-fit:contain}
-  #v-home .rd-slide .rd-cover .screen img{background:#0c0d0f}
-  #v-home [href="#mapi"] .browser img{background:#f6f8fa}
-  #v-home [href="#eaai"] .browser img{background:#102c4d;object-position:center bottom}
-  #v-home [href="#stepnav"] .browser img{background:#edf2ea}
-  #v-home [href="#speakup"] .browser img{background:#f6f7fc}
-  #v-home .rd-slide .rd-cover .rd-trio{align-items:flex-end;translate:none}
-  #v-home .rd-slide .rd-cover .phones.rd-trio .phone-shot{translate:none}
-  #v-home .rd-slide .rd-cover .rd-trio .phone-shot:nth-child(2){align-self:flex-start}
+  #v-home .rd-slide .rd-cover{padding:0 0 2px;--bar-height:25px;--shot-ratio:calc(974 / 712)}
   @media(max-width:359px){
     #v-home .rd-show figcaption{gap:4px;margin-bottom:clamp(6px,16svh - 98px,44px)}
     #v-home .rd-cap{min-height:72px;align-content:start}
@@ -2441,7 +2447,11 @@ function coverImage(src,alt,hero,list){
 }
 function coverHTML(p,hero,list){
   const c=p.cover;
-  if(c.type==='browser') return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div>${coverImage((hero&&c.hero)||(list&&c.list)||c.img,c.alt,hero,list)}</div>`;
+  if(c.type==='browser'){
+    const img=coverImage((hero&&c.hero)||(list&&c.list)||c.img,c.alt,hero,list);
+    const shot=c.mobile?`<picture><source media="(max-width:700px)" srcset="${esc(c.mobile)}">${img}</picture>`:img;
+    return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div>${shot}</div>`;
+  }
   if(c.type==='screen') return `<div class="screen">${coverImage(c.img,c.alt,hero,list)}</div>`;
   if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>'<span class="phone-shot">'+coverImage(s,a,hero,list)+'</span>').join('')}</div>`;
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
@@ -3197,7 +3207,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
   stepnav:{img:'img/stepnav-desktop.jpg'},
   mapi:{img:'img/mapi-monitor.png'},
   simbly:{url:'simbly · GPU 체험',img:'img/simbly-gpu-landscape.jpg',alt:'숲길을 움직이며 화면의 부드러움을 비교하는 Simbly GPU 체험',keepHero:true},
-  aquadex:{url:'aquadex · 해수 수조',img:'img/aquadex-v3-marine.jpg',alt:'산호와 바위 사이에서 여러 해양 생물이 움직이는 3D 해수 수조 전경',keepHero:true},
+  aquadex:{url:'aquadex · 실제 운영 담수 수조',img:'img/aquadex-live-freshwater.webp',mobile:'img/aquadex-live-freshwater-mobile.webp',alt:'실제 운영 중인 Aquadex 담수 수조에서 수초와 바위 사이를 움직이는 게, 가재와 새우',keepHero:true},
   eaai:{img:'img/eaai-countries.jpg',alt:'EAAI의 수출 지원 소개와 미국·베트남·아랍에미리트 시장 예시',duo:true},
   tripick:{trio:true,imgs:[['img/tripick-phone.jpg','TRIPICK 홈 화면'],['img/tripick-detail-phone.jpg','TRIPICK 코스 상세 화면'],['img/tripick-trace-phone.jpg','TRIPICK 코스 수행 화면']]}};
   Object.keys(W).forEach(k=>{if(P[k])P[k].cover.whole=W[k]});
@@ -3206,7 +3216,7 @@ window.rdFit=c=>{const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||
     if(!w||(!hero&&!list)||(hero&&w.keepHero))return base(p,hero,list);
     if(hero&&w.duo)return `<div class="rd-duo" data-ar="1.45"><div class="browser rd-dark"><div class="bar"><i></i><i></i><i></i><span>${esc(p.cover.url)}</span></div><div class="rd-shot"><img src="img/eaai-landing.jpg" alt="EAAI 시작 화면" decoding="async"></div></div><div class="rd-float" role="img" aria-label="EAAI 분석 결과 보고서 카드: 추천 시장 Vietnam, 수출 적합도 73점"></div></div>`;
     if(w.imgs){const h=base({...p,cover:{...p.cover,imgs:w.imgs}},hero,list);return w.trio?h.replace('class="phones"','class="phones rd-trio"'):h}
-    const c={...p.cover,img:w.img,list:w.img,hero:w.img};if(w.url)c.url=w.url;if(w.alt)c.alt=w.alt;
+    const c={...p.cover,img:w.img,list:w.img,hero:w.img,mobile:w.mobile};if(w.url)c.url=w.url;if(w.alt)c.alt=w.alt;
     return base({...p,cover:c},hero,list)};
   const L=document.getElementById('list-projects');if(L&&L.childElementCount){L.innerHTML='';applyFilter(curFilter)}
   if(P[location.hash.slice(1)])route();
@@ -3224,8 +3234,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
     im.fetchPriority='high';
     im.loading='eager';
   });
-  const fit=sl=>window.rdFit(sl.firstElementChild);
-  const fitAll=()=>{stage.style.setProperty('--h',stage.clientHeight+'px');slides.forEach(fit)};
+  const fitStage=()=>stage.style.setProperty('--h',stage.clientHeight+'px');
   const slides=[...stage.querySelectorAll('.rd-slide')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let drag=null,i=0,timer=0,playing=!reduce,held=false;
   // 화살표가 없는 좁은 화면에서는 슬라이드를 옆으로 밀어 전환합니다.
@@ -3248,7 +3257,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
     if(dir&&narrow.matches&&!reduce)glide(slides[i],from,-dir,(x||0)+dir*stage.clientWidth,x!==undefined);
     [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(j===i)));
     const p=P[keys[i]];cap.href='#'+keys[i];cap.innerHTML=`<b>${esc(p.title)}</b><span>${esc(p.sub)}</span>`;
-    fit(slides[i])};
+  };
   const canAdvance=()=>playing&&!held&&!drag&&!document.hidden&&stage.offsetParent!==null;
   const arm=()=>{
     clearTimeout(timer);
@@ -3292,12 +3301,10 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
     const w=stage.clientWidth,x=Math.max(-w,Math.min(w,e.clientX-drag.from)),side=x<0?1:-1,next=at(i+side),dt=e.timeStamp-drag.time;
     if(dt>0){drag.speed=.6*(e.clientX-drag.last)/dt+.4*drag.speed;drag.last=e.clientX;drag.time=e.timeStamp}
     drag.x=x;
-    const fresh=next.hidden;
-    if(moves.length||fresh)rest();
+    if(moves.length||next.hidden)rest();
     next.hidden=false;
     slides[i].style.transform=shift(x);
     next.style.transform=shift(x+side*w);
-    if(fresh)fit(next);
   });
   // 옆으로 끄는 동안에는 사파리가 페이지 스크롤로 가로채지 않게 합니다.
   stage.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
@@ -3322,10 +3329,9 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   });
   stage.addEventListener('click',e=>{if(swiped&&e.target.closest('.rd-slide')){e.preventDefault();swiped=false}},true);
   stage.addEventListener('dragstart',e=>e.preventDefault());
-  stage.querySelectorAll('.rd-slide img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>fit(im.closest('.rd-slide')))});
-  if('ResizeObserver' in window)new ResizeObserver(fitAll).observe(stage);
-  window.addEventListener('portfolio-view',()=>requestAnimationFrame(fitAll));
-  setPlaying(playing);show(0);fitAll();arm();
+  if('ResizeObserver' in window)new ResizeObserver(fitStage).observe(stage);
+  window.addEventListener('portfolio-view',()=>requestAnimationFrame(fitStage));
+  setPlaying(playing);show(0);fitStage();arm();
 })();
 /* 프로젝트 목록 표지 */
 (()=>{const list=document.getElementById('list-projects');if(!list)return;
