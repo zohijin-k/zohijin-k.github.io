@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
 const browser=await chromium.launch({channel:'chrome'});
 const pages={
-  stepnav:'모바일에서 지역 선택과 경로 저장',
+  stepnav:'웹에서 정책 찾기',
   aquadex:'표본 정보와 사진을 함께 저장하는 방법',
   syne:'재생 중단과 복구',
   speakup:'근삿값',
@@ -12,7 +12,7 @@ const pages={
 };
 try{
   for(const width of [390,1280]){
-    const page=await browser.newPage({viewport:{width,height:844}});
+    const page=await browser.newPage({viewport:{width,height:844},colorScheme:'light'});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     // Avoid analytics, external fonts and actual media playback in CI.
@@ -30,6 +30,10 @@ try{
         assert.equal(await links.count(),1);
         assert.equal(await links.getAttribute('href'),'https://stepnav-public-sources.vercel.app/');
         assert.match(await links.innerText(),/^StepNav\b/);
+        const switches=detail.locator('.preview-theme');
+        assert.equal(await switches.count(),2);
+        await switches.first().click();
+        assert.equal(await detail.locator('.cs-tour img[src^="img/dark/"]').count(),9);
         for(const [selector,counts] of [['.grouped-tour',[3,2]],['.policy-tour',[1,1,1,1]]]){
           const tour=detail.locator(selector);
           for(const [i,count] of counts.entries()){
@@ -40,6 +44,7 @@ try{
             await zoom.click();
             const photos=page.locator('#lb:not([hidden]) .lb-photo img');
             assert.equal(await photos.count(),count);
+            assert.equal(await photos.evaluateAll(list=>list.every(img=>img.src.includes('/img/dark/'))),true);
             assert.ok(await photos.evaluateAll(async images=>{
               await Promise.all(images.map(img=>img.decode()));
               return images.every(img=>{
@@ -51,6 +56,8 @@ try{
             assert.ok(await zoom.evaluate(el=>el===document.activeElement));
           }
         }
+        await switches.last().click();
+        assert.equal(await detail.locator('.cs-tour img[src^="img/dark/"]').count(),0);
       }
       if(id==='syne'){
         const button=detail.getByRole('button',{name:'SYNE 데모 영상 재생'});

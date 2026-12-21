@@ -919,6 +919,14 @@ img,.zoom,.lb-photo{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-us
 .lb figcaption{line-height:1.5;max-height:20svh;overflow:auto;max-width:60ch}
 .lb.doc-view .lb-stage{touch-action:none}
 .cs-tour.grouped-tour figure>.zoom{container-type:size;aspect-ratio:1.46}
+.preview-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.d-sec.is-card .preview-heading h2{margin:0}
+.preview-heading+.cs-tour{margin-top:14px}
+.preview-theme{display:inline-flex;gap:6px;align-items:center;min-height:40px;flex:none;padding:0 13px;border:1px solid var(--line);border-radius:99px;font:600 14px/1.3 var(--sans);color:var(--fg);background:var(--bg);cursor:pointer}
+.preview-theme svg{width:17px;height:17px}
+.preview-theme:hover{background:var(--tint)}
+.preview-theme:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media(max-width:480px){.preview-theme{min-height:38px;padding:0 10px;font-size:13px}}
 .shot-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);width:min(95cqw,calc(92cqh * var(--ratio)));aspect-ratio:var(--ratio)}
 .lb-photo .shot-strip{width:min(100cqw,calc(100cqh * var(--ratio)))}
 .cs-tour .shot-strip img,.lb .lb-photo .shot-strip img{display:block;width:100%;height:auto;min-width:0;max-height:none;border-radius:clamp(5px,1.4cqw,14px)}
@@ -2372,12 +2380,12 @@ stepnav:{cat:'personal',color:'c-mint',kind:'Public Data · Web App',year:'2026'
   ['중복을 묶는 기준','기관과 사업명이 같더라도 기간이나 지역이 다르면 따로 남깁니다. 두 공고를 묶을 때는 양쪽 원문 링크를 보존합니다.'],
   ['신청 준비와 실제 접수','대상·기간·서류·방법 중 확인할 수 있는 항목을 경로로 만듭니다. 기관에 직접 신청한 뒤 접수와 결과를 기록할 수 있습니다.']],
  secs:[
-  {l:'Web',h:'웹에서 전주 면접 정장 대여 찾기',tourClass:'photo-tour policy-tour',tour:[
+  {l:'Web',h:'웹에서 정책 찾기',tourClass:'photo-tour policy-tour',tour:[
    {label:'지역 선택',src:'img/stepnav-region.webp',title:'전국 청년에서 전북특별자치도와 전주시를 선택합니다.',cap:'시·군·구를 고르면 해당 지역과 도 공통 정책을 함께 확인할 수 있습니다.'},
    {label:'전북 지도',src:'img/stepnav-regional.webp',title:'전북 청년정책 140건을 다섯 분야로 나눴습니다.',cap:'지도에서 일자리, 교육·직업훈련, 주거 등 원하는 분야를 고르면 해당 정책만 볼 수 있습니다.'},
    {label:'검색 결과',src:'img/stepnav-results.webp',title:'전주시에서 ‘면접 정장’을 검색한 결과입니다.',cap:'온통청년과 복지로에 비슷한 공고가 있지만 같은 회차인지 확인할 수 없어 따로 보여 줍니다.'},
    {label:'경로 저장',src:'img/stepnav-saved.webp',title:'나의 경로에서 다음 할 일을 확인합니다.',cap:'지원 대상 확인을 마친 뒤에는 제출 서류부터 이어서 준비할 수 있습니다.'}]},
-  {l:'Mobile',h:'모바일에서 지역 선택과 경로 저장',tourClass:'photo-tour grouped-tour',tour:[
+  {l:'Mobile',h:'모바일 화면',tourClass:'photo-tour grouped-tour',tour:[
    {label:'지역 선택',group:[['img/stepnav-youth-phone.webp','전국 청년정책 2,961건을 분야별로 탐색하는 화면'],['img/stepnav-region-phone.webp','전북특별자치도에서 전주시를 고르는 지역 선택창'],['img/stepnav-results-phone.webp','면접 정장 검색 결과에 온통청년과 복지로의 두 기록이 보이는 화면']],title:'전북특별자치도에서 전주시를 고르고 ‘면접 정장’을 검색합니다.',cap:'두 출처의 사업명이 비슷하지만 같은 회차라고 확정할 수 없어 각각 표시했습니다.'},
    {label:'경로 저장',group:[['img/stepnav-docs-phone.webp','지원 대상 확인을 마치고 제출 서류 단계에 도착한 지도'],['img/stepnav-saved-phone.webp','나의 경로에 다음 할 일로 제출 서류 확인이 표시된 화면']],title:'다음에 돌아오면 서류 확인부터 이어갑니다.',cap:'개인 상황과 진행 기록은 현재 브라우저에 저장합니다. 다른 기기와 자동으로 동기화되지는 않습니다.'}]},
   {l:'Data',h:'원자료 20,162건에서 검색 항목 16,983건까지',p:['정부24, 복지로 중앙·지자체, 온통청년의 네 API를 연결했습니다. 각 기관이 쓰는 정책 번호와 날짜 형식이 달라 원문을 추적할 식별자와 검색용 공통 항목을 분리했습니다.'],
@@ -2468,6 +2476,7 @@ const THUMB_WIDTHS={
   'img/tripick-trace-phone.jpg':[360]
 };
 function coverImage(src,alt,hero,list){
+  if(hero&&src==='img/stepnav-guide.webp')return `<img src="${src}" width="1920" height="1200" style="height:auto" alt="${esc(alt)}" loading="eager" decoding="async">`;
   const widths=!hero && THUMB_WIDTHS[src];
   const variants=widths && widths.map(w=>src.replace('img/','img/thumbs/').replace(/\.\w+$/, '-'+w+'.webp')+' '+w+'w');
   const sizes=list?'(max-width:680px) 75vw, min(70vw, 690px)':'(max-width:680px) 28vw, min(36vw, 332px)';
@@ -2815,7 +2824,32 @@ function tourHTML(items,name,cls=''){
    <div class="tour-labels" role="group" aria-label="화면 선택">${labels}</div>
    <div aria-live="polite" aria-atomic="true">${slides}</div></div>`;
 }
+// 포트폴리오 테마를 기본값으로 사용하고, 상세 화면에서는 미리보기만 전환합니다.
+function showStepNavTheme(dark,scope=document){
+  const base=dark?'img/dark/':'img/';
+  scope.querySelectorAll('img[src*="stepnav-"],button[data-src*="stepnav-"]').forEach(el=>{
+    for(const name of ['srcset','src','data-src']){
+      const file=el.getAttribute(name);
+      if(!file)continue;
+      const next=file.replace(/img\/(?:dark\/)?(?=(?:thumbs\/)?stepnav-)/g,base);
+      if(file!==next)el.setAttribute(name,next);
+    }
+  });
+  scope.querySelectorAll('.preview-theme').forEach(button=>{
+    const text=dark?'라이트 모드':'다크 모드';
+    const icon=document.querySelector(dark?'#theme-btn .i-sun':'#theme-btn .i-moon');
+    button.replaceChildren(icon.cloneNode(true),text);
+    button.setAttribute('aria-label','StepNav 미리보기를 '+text+'로 전환');
+    button.onclick=()=>showStepNavTheme(!dark,detailView);
+  });
+}
 function bindTour(tour){
+  if(tour.matches('.policy-tour,.grouped-tour')){
+    const title=tour.previousElementSibling;
+    const heading=document.createElement('div'),button=document.createElement('button');
+    heading.className='preview-heading';button.className='preview-theme';button.type='button';
+    title.before(heading);heading.append(title,button);
+  }
   const labels=[...tour.querySelectorAll('[data-slide]')],slides=tour.querySelectorAll('figure');
   const pill=tour.querySelector('.tour-pill');
   let index=0,start,swiped=false,motion;
@@ -3033,7 +3067,7 @@ for(const action of ['contextmenu','dragstart']){
    const z=e.target.closest('.zoom');if(!z)return;
    last=z;setInert(true,lb);
    const strip=z.querySelector('.shot-strip');
-   const doc=!!strip||/^img\/(docai-|mapi-|speakup-|stepnav-)/.test(z.dataset.src);
+   const doc=!!strip||/^img\/(docai-|mapi-|speakup-|(?:dark\/)?stepnav-)/.test(z.dataset.src);
    photo.querySelector('.shot-notes')?.remove();
    const notes=z.querySelector('.shot-notes');
    if(notes) photo.append(notes.cloneNode(true));
@@ -3183,6 +3217,7 @@ function route(){
     if(a.dataset.v===current)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
+  showStepNavTheme(document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches));
   window.dispatchEvent(new Event('portfolio-view'));
 }
 // 화면이 바뀌는 동안에도 상단과 하단 메뉴는 그대로 둡니다.
@@ -3251,7 +3286,7 @@ copyEmail.addEventListener('click',async()=>{
 /* 테마 전환 */
 {const btn=document.getElementById('theme-btn'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
  const isDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches};
- const sync=()=>{const d=isDark();btn.classList.toggle('is-dark',d);btn.setAttribute('aria-label',d?'라이트 모드로 바꾸기':'다크 모드로 바꾸기');btn.title=d?'라이트 모드':'다크 모드'};
+ const sync=()=>{const d=isDark();btn.classList.toggle('is-dark',d);btn.setAttribute('aria-label',d?'라이트 모드로 바꾸기':'다크 모드로 바꾸기');btn.title=d?'라이트 모드':'다크 모드';showStepNavTheme(d)};
  btn.addEventListener('click',()=>switchView(()=>{
    const next=isDark()?'light':'dark';
    root.setAttribute('data-theme',next);
@@ -3302,6 +3337,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   const keys=ALL,stage=root.querySelector('.rd-stage'),dots=root.querySelector('.rd-dots'),cap=root.querySelector('.rd-cap'),auto=root.querySelector('[data-action=autoplay]');
   stage.insertAdjacentHTML('afterbegin',keys.map((k,i)=>`<a class="rd-slide" href="#${k}"${i?' hidden':''} aria-label="${esc(P[k].title)} 상세 보기"><div class="d-cover rd-cover" style="${pcs(k)}">${coverHTML(P[k],false,true)}</div></a>`).join(''));
   dots.innerHTML=keys.map((k,i)=>`<button type="button" data-i="${i}" aria-label="${esc(P[k].title)}" aria-current="${i===0}"></button>`).join('');
+  showStepNavTheme(document.getElementById('theme-btn').classList.contains('is-dark'),stage);
   stage.querySelectorAll('.rd-slide img[srcset]').forEach(im=>im.sizes='(max-width:700px) 92vw, 800px');
   if(startsOnHome)stage.querySelectorAll('.rd-slide:not([hidden]) img').forEach(im=>{
     im.fetchPriority='high';
