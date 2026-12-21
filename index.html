@@ -1485,7 +1485,6 @@ body:has(#pop:not([hidden])) nav{z-index:10}
   #v-home [href="#mapi"] .browser img{background:#f6f8fa}
   #v-home [href="#eaai"] .browser img{background:#102c4d;object-position:center bottom}
   #v-home [href="#stepnav"] .browser img{background:#edf2ea}
-  #v-home [href="#chaeum"] .browser img{background:#f6f7f8}
   #v-home [href="#speakup"] .browser img{background:#f6f7fc}
   #v-home .rd-slide .rd-cover .rd-trio{align-items:flex-end;translate:none}
   #v-home .rd-slide .rd-cover .phones.rd-trio .phone-shot{translate:none}
@@ -1745,7 +1744,7 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
           <p>2026학년도 2학기 SW캡스톤디자인 경진대회</p>
         </li>
         <li>
-          <div class="award-meta"><time class="profile-date" datetime="2026">2026</time><a class="work" href="#chaeum">채움</a></div>
+          <div class="award-meta"><time class="profile-date" datetime="2026">2026</time><span class="work">채움</span></div>
           <h3>최우수상 · 전북대학교 AI대학장상</h3>
           <p>2026 오픈소스 SW 아이디어 해커톤 캠프</p>
         </li>
@@ -1793,9 +1792,9 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
         <li><b>장려상</b><time datetime="2026">2026</time>2026학년도 2학기 SW캡스톤디자인 경진대회</li>
       </ul>
     </section>
-    <section class="aw-set" data-k="chaeum">
+    <section class="aw-set">
       <ul>
-        <li><b>최우수상 · 전북대학교 AI대학장상</b><time datetime="2026">2026</time>2026 오픈소스 SW 아이디어 해커톤 캠프</li>
+        <li><b>최우수상 · 전북대학교 AI대학장상<span class="aw-name">채움</span></b><time datetime="2026">2026</time>2026 오픈소스 SW 아이디어 해커톤 캠프</li>
       </ul>
     </section>
     <section class="aw-set" data-k="eaai">
@@ -2237,30 +2236,6 @@ gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',sco
    list:['메시지를 위험 · 주의 · 안전으로 판정하고 Claude로 근거 문장 생성','AI 응답 실패 시 규칙 엔진 설명으로 대체','은행이 보는 정보, 실제 상황, 대포통장 패턴의 3열 비교','은행 8곳의 통과 가능성과 요건, 서류 체크리스트 제공','자체 신용점수 미생성, 수수료 미수취 원칙']},
   {l:'Screens',h:'주요 화면',gallery:{type:'phone',items:[['img/gsb-0.jpg','프로필 선택'],['img/gsb-4.jpg','체류자격별 금융 정보'],['img/gsb-1.jpg','진단'],['img/gsb-2.jpg','은행별 경로'],['img/gsb-6.jpg','서류 체크리스트'],['img/gsb-3.jpg','메시지 판별']]}}
  ]},
-chaeum:{cat:'team',color:'c-mint',kind:'Urban Data · AI',year:'2026',scope:'Team',title:'채움',sub:'원도심 공실 상가 진단 · 매칭 플랫폼',
- award:'오픈소스 SW 아이디어 해커톤 캠프 최우수상',
- desc:'원도심 공실 상가의 업종 적합도를 분석하고 예비 창업자와 매물을 연결하는 해커톤 프로젝트.',
- tags:['Next.js','FastAPI','LangGraph'],impl:'전체 파이프라인 · 6개 화면 UI · 멀티 에이전트 설계',crole:'기획 · 초기 개발 · 전체 파이프라인 · UI · 멀티 에이전트 설계 · 발표',
- cover:{type:'browser',url:'채움 · 매물 매칭 결과',img:'img/chaeum.jpg',alt:'채움 매물 상세 화면: 지도와 종합 매칭 점수 73점'},
- lede:'전북 원도심 공실 상가의 업종 적합도를 분석하고, 예비 창업자와 매물을 조건 기반으로 매칭하며, 주변 유동인구를 지도로 제공하는 해커톤 MVP입니다.',
- meta:[['역할','기획, 초기 개발, 전체 파이프라인 개발, 서비스 전체 UI 설계 · 구현, 멀티 에이전트 설계, 발표'],['유형','팀 프로젝트 · 2026 오픈소스 SW 아이디어 해커톤 캠프'],['핵심 성과 및 검증','2026 오픈소스 SW 아이디어 해커톤 캠프 최우수상 (전북대학교 AI대학장상)'],['데이터','예시 데이터 · 공공데이터포털 상가정보와 건축물대장으로 공실 추정 (서비스 키가 있을 때)'],['기술','Next.js, TypeScript, Tailwind CSS, FastAPI, LangGraph, SK open API']],
- links:[['GitHub','https://github.com/zohijin-k/CHAEUM']],
- summary:[
-  ['기획과 전체 파이프라인','서비스를 기획하고 초기 개발과 전체 파이프라인 개발을 맡았으며, 해커톤 발표를 했습니다.'],
-  ['역할별 화면 구조','건물주 · 예비 창업자 · 팝업 브랜드 · 지자체 담당자가 각자 필요한 화면으로 바로 들어가도록 6개 화면을 설계했습니다.'],
-  ['멀티 에이전트 설계','LangGraph 기반 멀티 에이전트 구조를 설계했습니다.'],
-  ['해커톤 최우수상','2026 오픈소스 SW 아이디어 해커톤 캠프에서 최우수상을 받았습니다.']],
- secs:[
-  {l:'Problem',h:'문제 정의',p:['건물주, 창업자, 지자체가 서로 다른 정보로 판단해 원도심 공실이 장기화됩니다.']},
-  {l:'Planning',h:'서비스 기획',defsH:'화면 구조',p:['같은 공실을 두고 사람마다 알고 싶은 것이 달라서, 첫 화면에서 역할을 고르면 그 역할에 필요한 화면으로 바로 들어가게 했습니다.'],
-   defs:[['역할별 진입','건물주는 매물 입력, 예비 창업자와 팝업 브랜드는 매칭 조건 입력, 지자체 담당자는 입력 없이 공실 현황 대시보드로 들어갑니다.'],['한 페이지 분석','진단, 업종 순위, 리스크, 인허가, 전략, 유동인구, 리포트를 한 페이지의 일곱 섹션으로 이어 보여 주고, 상단 메뉴로 섹션을 오가도 다시 불러오지 않게 했습니다.'],['같은 흐름 재사용','팝업 브랜드는 예비 창업자와 같은 화면과 매칭 계산을 쓰고, 역할 차이는 문구와 선택 입력으로만 둡니다.'],['지도 중심 매칭 결과','상위 3개 매물을 지도에 표시하고, 마커나 카드를 누르면 예산 · 상권 적합도 · 건물 컨디션 점수와 추천 이유를 함께 보여 줍니다.'],['추정값 표시','공실 여부와 유동인구처럼 추정한 값은 화면에 ‘추정’으로 표시해 실데이터와 구분합니다.']]},
-  {l:'Role',h:'담당 역할 및 협업',p:['서비스를 기획하고 초기 개발을 맡았습니다. 전체 파이프라인을 개발하고, 서비스 전체 6개 화면의 UI를 설계 · 구현했으며, LangGraph 기반 멀티 에이전트 구조를 설계했습니다. 해커톤 발표도 맡았습니다.']},
-  {l:'Engineering',h:'시스템 설계 및 구현',p:['데이터 계층을 인터페이스로 분리해 예시 데이터를 실제 데이터로 교체할 수 있도록 설계했습니다.'],
-   list:['서비스 키가 있으면 공공데이터포털의 상가정보(영업 점포)와 건축물대장(층별 용도)을 건물 단위로 이어, 상업용도로 등재됐는데 등록 점포가 없는 층을 공실 후보로 추정','매칭은 조건으로 후보를 좁힌 뒤 상위 40건을 4개 에이전트로 채점해 12건을 돌려줌','건축물대장 응답은 디스크에 90일, 검색 결과는 메모리에 15분 캐시해, 같은 지역의 다음 검색을 빠르게 함','매물 반경 1.5km 시간대별 유동인구 지도와 평일 · 주말 비교, 지자체용 공실 현황 대시보드']},
-  {l:'Shots',h:'주요 화면',gallery:{type:'wide',items:[['img/chaeum.jpg','매물 상세 · 위치 지도, 판정 근거, 예산 · 상권 적합도']]}},
-  {l:'Validation',h:'성과 및 검증',p:['2026 오픈소스 SW 아이디어 해커톤 캠프에서 최우수상(전북대학교 AI대학장상)을 받았습니다.']},
-  {l:'Limits',h:'한계 및 후속 과제',list:['공실은 두 공공 API에 없는 정보라 추정값이며, 표본 지역의 건물만 조사합니다.','지자체 대시보드의 집계와 추천 업종, 대부분의 유동인구 수치는 시연용 가상 데이터입니다.','임대 시세와 일조 데이터는 API에 없어 가정값을 씁니다.']}
- ]},
 speakup:{cat:'team',color:'c-lav',kind:'Realtime AI · Coaching',year:'2026',scope:'Team',title:'SpeakUp',sub:'AI Agent Communication Coach',
  award:'JBNU AI·SW 경진대회 동상',
  desc:'음성, 시선, 자세 등을 분석하여 발표와 면접 연습을 지원하는 AI 코칭 서비스.',
@@ -2378,14 +2353,14 @@ spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Pe
  ]}
 };
 const PC={docai:['#DBF2F2','#1E2F2E'],eaai:['#DBE2F2','#1E232F'],tripick:['#E6F2DB','#262F1E'],jon:['#E0EAF5','#1D2734'],gsb:['#F3E3E6','#33242A'],
-  chaeum:['#F2E4DB','#2F251E'],speakup:['#F2DBE1','#2F1E22'],tosstalk:['#F5ECCB','#332E1C'],haenggan:['#E3E9DA','#262E22'],
+  speakup:['#F2DBE1','#2F1E22'],tosstalk:['#F5ECCB','#332E1C'],haenggan:['#E3E9DA','#262E22'],
   vine:['#D9ECE8','#1D2E2B'],prism:['#E2E5F5','#222638'],spark:['#F6E0D6','#36261F'],syne:['#E4E6E9','#212327'],aquadex:['#CFE9E6','#1C2C2A'],simbly:['#F2EEDB','#2F2B1E'],mapi:['#E4D9F2','#251E2F'],stepnav:['#DBF2E5','#1E2F25']};
 const pcs=k=>`--cl:${PC[k][0]};--cd:${PC[k][1]}`;
-const LISTS={personal:['stepnav','mapi','simbly','aquadex','syne','eaai','haenggan','prism','spark','vine','gsb'],team:['docai','chaeum','tripick','speakup','jon','tosstalk'],awards:['docai','chaeum','eaai','speakup','jon','tosstalk']};
+const LISTS={personal:['stepnav','mapi','simbly','aquadex','syne','eaai','haenggan','prism','spark','vine','gsb'],team:['docai','tripick','speakup','jon','tosstalk'],awards:['docai','eaai','speakup','jon','tosstalk']};
 // 목록에서 숨긴 프로젝트 (데이터는 유지, 다시 올리려면 여기서 빼면 됨)
 const HIDDEN=['gsb','vine','haenggan','tosstalk','spark','prism','jon'];
 for(const L in LISTS) LISTS[L]=LISTS[L].filter(k=>!HIDDEN.includes(k));
-const ALL=['docai','stepnav','mapi','simbly','aquadex','syne','chaeum','eaai','tripick','speakup','haenggan','prism','spark','vine','jon','tosstalk','gsb'].filter(k=>!HIDDEN.includes(k));
+const ALL=['docai','stepnav','mapi','simbly','aquadex','syne','eaai','tripick','speakup','haenggan','prism','spark','vine','jon','tosstalk','gsb'].filter(k=>!HIDDEN.includes(k));
 const VIEWS=['home','about','projects'];
 const FILTERS=['projects','personal','team','awards'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -2393,7 +2368,6 @@ const pad=n=>String(n).padStart(2,'0');
 
 // 썸네일이 없는 카드와 프로젝트 상세에서는 원본을 사용합니다.
 const THUMB_WIDTHS={
-  'img/chaeum.jpg':[720],
   'img/docai-01-overview-crop.webp':[360,720],
   'img/eaai.jpg':[720],
   'img/mapi-monitor.png':[360,720],
@@ -2426,8 +2400,8 @@ const HOME_WORK=['docai','stepnav','mapi'];
 document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k,'',false,true)).join('');
 document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
 
-const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','SW캡스톤디자인 경진대회','장려상','docai'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','chaeum'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
-document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${HIDDEN.includes(k)?'':` href="#${k}"`}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k].title)}</span></a></li>`).join('');
+const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','SW캡스톤디자인 경진대회','장려상','docai'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','채움'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
+document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${P[k]&&!HIDDEN.includes(k)?` href="#${k}"`:''}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k]?.title??k)}</span></a></li>`).join('');
 const fbtns=[...document.querySelectorAll('#filters button')];
 let curFilter='all';
 function applyFilter(f){
@@ -2593,7 +2567,6 @@ const GALLERY_SIZES={
   'img/aquadex-v3-marine.jpg':[974,712],
   'img/aquadex-v3-popup.jpg':[974,712],
   'img/aquadex-v3-registration.jpg':[1160,826],
-  'img/chaeum.jpg':[1300,721],
   'img/eaai-landing.jpg':[1300,677],
   'img/eaai.jpg':[1000,585],
   'img/gsb-0.jpg':[356,710],

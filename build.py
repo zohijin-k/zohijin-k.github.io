@@ -68,7 +68,6 @@ KO = dict(
     other=[
         ("Aquadex", "표본 사진 배경 제거 시간을 약 9초에서 3.2초로 단축했습니다(로컬 측정)."),
         ("SYNE", "차량 신호로 음악을 합성하는 엔진을 차량용 안드로이드 에뮬레이터에서 검증했습니다."),
-        ("채움", "상권 분석 데이터 처리와 웹 화면 6개를 구현했습니다."),
         ("SpeakUp", "발표 연습과 실시간 코칭 화면, 세션 리포트와 성장 대시보드를 개발했습니다."),
     ],
 )
@@ -119,7 +118,6 @@ EN = dict(
     other=[
         ("Aquadex", "Reduced background removal time for specimen photos from about 9 to 3.2 seconds in local tests."),
         ("SYNE", "Built a music engine driven by vehicle signals and tested it in an Android Automotive emulator."),
-        ("CHAEUM", "Built the data pipeline and six web screens for a retail district analysis tool."),
         ("SpeakUp", "Built the live speaking practice interface, session reports and progress dashboard."),
     ],
 )
@@ -250,7 +248,7 @@ def render(lang, data, font_css):
     other_list = "".join(
         f'<p>{anchor(SITE + "#" + key, label)}<span>{escape(note)}</span></p>'
         for key, (label, note) in zip(
-            ("aquadex", "syne", "chaeum", "speakup"), data["other"], strict=True
+            ("aquadex", "syne", "speakup"), data["other"], strict=True
         )
     )
     return f"""<!doctype html>
