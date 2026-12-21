@@ -3,6 +3,9 @@ import {pathToFileURL} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
 const browser=await chromium.launch({channel:'chrome'});
 const pages={
+  docai:'신청·심사 지원 시스템',
+  mapi:'HTTP 200만으로',
+  tripick:'TRIPICK Score',
   stepnav:'웹에서 정책 찾기',
   aquadex:'표본 정보와 사진을 함께 저장하는 방법',
   syne:'재생 중단과 복구',
@@ -18,6 +21,16 @@ try{
     // Avoid analytics, external fonts and actual media playback in CI.
     await page.route(/^https?:/,route=>route.fulfill({status:204}));
     const base=pathToFileURL('index.html').href;
+    for(const view of ['home','about','projects']){
+      await page.goto(base+'#'+view);
+      const root=page.locator('#v-'+view);
+      await root.waitFor({timeout:5000});
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),view+' overflow at '+width);
+      if(view==='projects'){
+        const routes=await root.locator('.wc-link').evaluateAll(links=>links.map(a=>a.hash.slice(1)));
+        assert.deepEqual(new Set(routes),new Set(Object.keys(pages)));
+      }
+    }
     for(const [id,copy] of Object.entries(pages)){
       await page.goto(base+'#'+id);
       const detail=page.locator('#v-detail');

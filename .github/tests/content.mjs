@@ -4,9 +4,17 @@ import vm from 'node:vm';
 
 const html=readFileSync('index.html','utf8');
 for(const [,source] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(source);
-const data=html.slice(html.indexOf('const STEPNAV_CODE='),html.indexOf('\nconst PC='));
-const projects=vm.runInNewContext(data+'\nP',{}, {timeout:2000});
-for(const id of ['aquadex','speakup','syne','simbly','eaai']){
+const data=html.slice(html.indexOf('const STEPNAV_CODE='),html.indexOf('\nconst VIEWS='));
+const {P:projects,ALL:ids}=vm.runInNewContext(data+'\n;({P,ALL})',{}, {timeout:2000});
+for(const lang of ['ko','en']){
+  const file='cv-'+lang+'.pdf';
+  const pdf=readFileSync(file);
+  assert(pdf.equals(readFileSync('files/'+file)),file+' link aliases differ');
+  for(const id of ids) assert(pdf.includes('https://zohijin-k.github.io/#'+id),file+' missing link to '+id);
+}
+const cv=readFileSync('build.py','utf8');
+for(const id of ids){
+  assert(cv.includes('"'+id+'"'),id+' missing from CV');
   const p=projects[id];
   for(const [,path] of JSON.stringify(p).matchAll(/"(img\/[^"]+)"/g)){
     assert(existsSync(path),id+' missing '+path);
