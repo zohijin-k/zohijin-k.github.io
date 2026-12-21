@@ -38,6 +38,23 @@ try{
       await detail.getByText(copy,{exact:false}).first().waitFor({state:'attached',timeout:4000});
       assert.equal(await detail.locator('iframe').count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow at '+width);
+      if(id==='eaai'){
+        const tour=detail.locator('.report-tour');
+        const buttons=tour.locator('[data-slide]');
+        assert.deepEqual(await buttons.allTextContents(),['분석 요약','무역 통계','PDF 보고서']);
+        let firstSize;
+        for(const button of await buttons.all()){
+          await button.click();
+          const image=tour.locator('figure:not([hidden]) img');
+          await image.evaluate(el=>el.decode());
+          const box=await image.boundingBox();
+          assert(box && box.width>0 && box.x>=-1 && box.x+box.width<=width+1);
+          const size=[box.width,box.height].map(Math.round);
+          firstSize??=size;
+          assert.deepEqual(size,firstSize,'EAAI thumbnail changed size at '+width);
+        }
+        assert.equal(await tour.locator('.report-preview').getAttribute('href'),'files/eaai-kimchi-report.pdf');
+      }
       if(id==='stepnav'){
         const links=detail.locator('.d-meta a');
         assert.equal(await links.count(),1);

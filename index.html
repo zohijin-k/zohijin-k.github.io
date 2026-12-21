@@ -604,10 +604,6 @@ main.view{max-width:960px;margin-inline:auto}
  .gallery .error-list{font-size:14px}
  .cs-tour .tour-set .d-cover-hint{width:22px;height:22px}
 }
-@media(max-width:600px){
- .cs-tour .tour-set{aspect-ratio:auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;justify-content:start;gap:12px;padding:2px 2px 6px}
- .cs-tour .tour-set .zoom{flex:0 0 min(75%,248px);height:auto;scroll-snap-align:start;touch-action:auto}
-}
 @media(max-width:540px){
  .tour-labels{gap:0;padding:3px;margin-bottom:12px}
  .tour-labels button{font-size:14px;letter-spacing:-.035em}
@@ -1649,6 +1645,43 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
 .demo-player button img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.78}
 .demo-player button span{position:relative;display:flex;align-items:center;gap:10px;padding:13px 19px;background:rgba(9,16,25,.9);border-radius:100px;border:1px solid #ffffff70;font-size:clamp(14px,2vw,18px);font-weight:650}
 .demo-player button:is(:hover,:focus-visible) span{background:#fff;color:#10151b}
+
+.cs-tour.report-tour figure>.zoom,.report-preview img{aspect-ratio:16/10}
+.report-preview{display:block;color:var(--brand);touch-action:pan-y pinch-zoom;text-decoration:none}
+.report-preview img{display:block;height:auto;object-fit:cover;object-position:top}
+.report-preview strong{display:inline-block;margin-top:15px;font-size:16px;line-height:1.7}
+.report-preview:hover strong{text-decoration:underline;text-underline-offset:4px}
+.report-slide figcaption{margin-top:5px}
+
+/* 모바일에서는 미리보기 영역만 자르고, 확대 화면은 원본 비율을 유지합니다. */
+@media(max-width:700px){
+ #v-home .rd-slide .rd-cover :is(.browser,.screen) img{object-fit:cover;object-position:center top}
+ :is(#list-projects .wc .cover,#v-detail .d-cover):has(>.browser){
+   grid-template:minmax(0,1fr)/minmax(0,1fr);min-width:0;aspect-ratio:3/2
+ }
+ :is(#list-projects .wc .cover,#v-detail .d-cover)>.browser{
+   width:100%!important;height:100%;min-height:0;min-width:0;
+   display:grid;grid-template:25px minmax(0,1fr)/minmax(0,1fr)
+ }
+ :is(#list-projects .wc .cover,#v-detail .d-cover)>.browser .bar{height:25px;padding-block:0}
+ :is(#list-projects .wc .cover,#v-detail .d-cover)>.browser picture{display:contents}
+ :is(#list-projects .wc .cover,#v-detail .d-cover)>.browser img{
+   width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top
+ }
+ #v-detail :is(.d-body,.d-sec,.d-sec>div,.cs-figs,.gallery,.cs-tour,.cs-tour figure,.zoom){min-width:0;max-width:100%}
+ #v-detail :is(.cs-tour figure>.zoom,.tour-set,.cs-figs .zoom,.gallery:not(.phone) .zoom){
+   width:100%;aspect-ratio:16/10;overflow:hidden;grid-template-columns:minmax(0,1fr)
+ }
+ #v-detail :is(.cs-tour,.cs-figs,.gallery:not(.phone)) .zoom>img{
+   display:block;width:100%;height:100%;object-fit:cover;object-position:center top
+ }
+ #v-detail .cs-tour .tour-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2%}
+ #v-detail .tour-set .zoom{width:100%;height:100%;aspect-ratio:auto}
+ #v-detail .gallery.phone{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #v-detail .gallery.phone img{aspect-ratio:9/19;object-fit:cover;object-position:top}
+ #v-detail .cs-figs:is(.pair,.pair2){grid-auto-rows:auto}
+ #v-detail .cs-tour .zoom:has(.shot-canvas){align-items:start}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2042,7 +2075,7 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
  cover:{type:'browser',url:'eaai-one.vercel.app',img:'img/eaai-landing.jpg',full:'img/eaai-landing.jpg',top:true,alt:'EAAI 수출 시장 분석 메인 화면. 김치의 품목 코드와 기업 조건을 입력하는 화면'},
  lede:'중소기업이 품목별 무역 통계와 거래 위험을 한곳에서 비교할 수 있도록 EAAI를 만들었습니다. 같은 기업이 수출 품목만 김치에서 라면으로 바꾸면 베트남의 점수는 13점 오르고 독일은 4점 내려갑니다. 각 나라의 점수가 달라진 이유를 보고서에서 확인할 수 있습니다.',
  meta:[['역할','개인 프로젝트 · 기획, 디자인, 프론트엔드, 백엔드'],['수상','제14회 산업통상부 공공데이터 활용 아이디어 공모전 우수상 · 한국무역보험공사 사장상'],['배포','Vercel · Railway'],['기술','Python, FastAPI, React, TypeScript, Vite, pytest']],
- links:[['웹 데모','https://eaai-one.vercel.app/'],['GitHub','https://github.com/zohijin-k/EAAI'],['점수 검증 기록','https://github.com/zohijin-k/EAAI/blob/main/docs/report_checks.md']],
+ links:[['웹 데모','https://eaai-one.vercel.app/'],['GitHub','https://github.com/zohijin-k/EAAI'],['PDF 보고서','files/eaai-kimchi-report.pdf'],['점수 검증 기록','https://github.com/zohijin-k/EAAI/blob/main/docs/report_checks.md']],
  summary:[
   ['품목별 비교','관세청 수출액과 UN Comtrade 수입액을 품목 코드로 조회해 성장성과 시장 규모를 계산했습니다.'],
   ['운영 검증','공개 데모에서 김치와 라면을 비교했습니다. 후보 5개국 모두 두 지표가 달라졌고, 화면과 PDF의 통계가 일치했습니다.'],
@@ -2052,10 +2085,10 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
   {l:'Comparison',h:'김치에서 라면으로 바꾸자 베트남은 13점 올랐습니다',p:['수출 경험이 없는 전북 식품 소기업을 가정하고 목표국을 미국으로 고정했습니다. 두 품목 모두 1위는 아랍에미리트였습니다. 점수가 가장 크게 달라진 곳은 베트남이었습니다.','베트남의 시장 규모는 66점에서 76점으로, 성장성은 40점에서 95점으로 올랐습니다. 두 항목의 가중치가 각각 20%여서 시장 규모가 2점, 성장성이 11점을 더했습니다.'],
    tables:[{t:'품목별 수출 적합도',tag:'2026년 12월 21일 공개 데모 · 기본 후보 5개국',head:['후보국','김치','라면'],rows:[['아랍에미리트','76점','77점'],['일본','69점','70점'],['미국','69점','73점'],['독일','69점','65점'],['베트남','57점','70점']]}],
    srcNote:{t:'5개국의 항목별 점수와 재현 방법 보기',link:'항목별 점수와 재현 방법',url:'https://github.com/zohijin-k/EAAI/blob/main/docs/report_checks.md'}},
-  {l:'Screens',h:'추천 결과를 다시 확인하는 방법',tourClass:'photo-tour',tour:[
+  {l:'Screens',h:'추천 결과를 다시 확인하는 방법',tourClass:'photo-tour report-tour',tour:[
    {label:'분석 요약',src:'img/eaai.jpg',title:'1위와 2위의 점수 차이',cap:'상위 3개국을 비교하고 어떤 항목이 순위를 갈랐는지 확인합니다. 목표국은 3위 밖이어도 보고서에 남습니다.'},
    {label:'무역 통계',src:'img/eaai-trade.jpg',title:'비교에 쓴 품목 코드와 기준 연도',cap:'수입액과 한국 수출액을 나란히 보여줍니다. 화면의 점수 변화는 같은 품목에서 예시값을 실제 통계로 대체한 효과입니다.'},
-   {label:'모바일',group:[['img/eaai-mobile-summary.jpg','모바일 분석 요약'],['img/eaai-mobile-compare.jpg','모바일 국가 비교'],['img/eaai-mobile-risk.jpg','모바일 위험·인증']],title:'후보국별 위험등급과 인증 요건',cap:'휴대폰에서 후보국을 바꿔 가며 업종별 위험등급과 준비할 인증을 확인합니다.'}]},
+   {label:'PDF 보고서',src:'img/eaai-report.webp',pdf:'files/eaai-kimchi-report.pdf',title:'김치 수출 시장 분석 보고서 열기',cap:'아랍에미리트가 1위에 오른 근거와 5개국 무역 통계, 단계별 진출 계획을 담았습니다. PDF · 3쪽'}]},
   {l:'Design',h:'통계마다 다른 범위와 기준 연도',defs:[
    ['시장 규모 20%','다섯 나라의 수입액을 같은 연도로 비교하려고 UN Comtrade에서 공통으로 조회되는 2023년 자료를 사용했습니다. 김치는 HS 200599에 속하는 다른 가공 채소도 포함되므로 품목군 수입액으로 표기했습니다.'],
    ['성장성 20%','관세청의 2024년과 2025년 수출액을 비교했습니다. 김치는 HSK 2005991000으로 조회했습니다. 이 증감률은 한국에서 해당 국가로 수출한 금액의 변화이며, 현지 시장 전체의 성장률과는 차이가 있습니다.'],
@@ -2063,7 +2096,7 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
    ['나머지 40%','수출 적합성 25%와 경쟁 여건 10%에는 예시 자료가 포함됩니다. 기업 준비도 5%는 한 번만 계산해 모든 후보국에 동일하게 반영합니다. KOTRA 추천정보와 상품DB는 참고 자료로 분리했습니다.']],
    srcNote:{t:'기관별 조회 기준과 데이터가 없을 때의 처리 방식',link:'기관별 조회 기준',url:'https://github.com/zohijin-k/EAAI/blob/main/docs/data_sources.md'}},
   {l:'Troubleshooting',h:'공개 데모에서 발견한 데이터 누락',p:['무역 통계를 연결한 뒤 공개 데모에서 김치와 라면을 번갈아 조회했습니다. 다섯 나라 중 시장 규모나 성장성 점수가 바뀐 곳은 한 곳도 없었습니다. API 응답은 모두 HTTP 200이었습니다.','로컬과 운영의 응답을 출처별로 대조하니 운영 서버에 관세청·UN Comtrade·KOTRA 인증 설정이 빠져 예시 자료를 쓰고 있었습니다. 설정을 보완하고 같은 버전을 다시 배포했습니다.'],
-   defs:[['운영과 로컬 대조','김치, 라면, 라면 코드를 직접 지정한 김치, 처음과 같은 김치 순으로 네 번 요청했습니다. 네 번 모두 두 환경에서 5개국 점수와 무역 자료 지문이 일치했습니다. 직접 지정한 코드는 품목명보다 우선했습니다.'],['화면과 PDF 대조','공개 데모에서 김치 보고서를 내려받아 PDF 5쪽의 수입액, 수출액, 증감률과 점수 변화를 화면과 비교했습니다. 다섯 나라의 값이 모두 일치했습니다.']]},
+   defs:[['운영과 로컬 대조','김치, 라면, 라면 코드를 직접 지정한 김치, 처음과 같은 김치 순으로 네 번 요청했습니다. 네 번 모두 두 환경에서 5개국 점수와 무역 자료 지문이 일치했습니다. 직접 지정한 코드는 품목명보다 우선했습니다.'],['화면과 PDF 대조','공개 데모에서 김치 보고서를 내려받아 수입액, 수출액, 증감률과 점수 변화를 화면과 비교했습니다. 다섯 나라의 값이 모두 일치했습니다.']]},
   {l:'Reliability',h:'한 번의 분석에 같은 시점의 위험등급 적용',p:['국가마다 위험 자료를 다시 읽으면 분석 도중 캐시가 갱신될 때 한 순위표에 서로 다른 시점의 등급이 섞였습니다. 첫 조회에서 받은 자료와 시각을 모든 후보국이 공유하고 갱신된 자료는 다음 분석부터 쓰도록 바꿨습니다.'],
    defs:[['갱신 시점 재현','첫 조회 직후 등급을 RI2에서 RI5로 바꾸는 모의 실험에서 수정 전에는 미국이 1위가 됐습니다. 수정 후에는 RI2를 유지한 대조군과 같은 베트남 79점이 나왔습니다.'],['외부 호출 제한','모의 서버가 HTTP 500을 반환해도 다음 페이지를 계속 조회하던 동작을 고쳤습니다. 같은 장애에서 외부 호출은 119회에서 3회로 줄었고, 재시도로 해결할 수 없는 인증 오류는 한 번만 호출합니다.'],['동점 처리','유통 성숙도에 중복으로 주던 점수를 제거했습니다. 산식을 개편한 뒤 모의 입력 420건에서 반올림 후 1·2위가 동점인 사례가 209건에서 25건으로 줄었습니다.']]},
   {l:'Grounding',h:'AI가 제안한 가격에 근거가 있는지 검사',p:['국가별 순위는 서버에서 계산합니다. 언어 모델은 순위가 정해진 뒤 진출 전략을 쓰고 검토하는 단계에서만 사용합니다. 공개 데모는 미리 작성한 문장으로 전략을 구성합니다.','로컬에서 Qwen3 4B로 생성한 응답 30건을 검토했습니다. 기존 검사기는 단계 번호로 허용한 5와 10을 가격 인하율 5%와 10%로 써도 통과시켰습니다. 단위까지 대조하도록 고쳐 같은 응답에서 근거가 없는 가격 문장 25건만 교체했습니다. 숫자가 없는 문장의 사실관계까지 판별하지는 못합니다.']},
@@ -2682,9 +2715,7 @@ const GALLERY_SIZES={
   'img/eaai-landing.jpg':[1280,800],
   'img/eaai.jpg':[1280,800],
   'img/eaai-trade.jpg':[1280,800],
-  'img/eaai-mobile-summary.jpg':[390,844],
-  'img/eaai-mobile-compare.jpg':[390,844],
-  'img/eaai-mobile-risk.jpg':[390,844],
+  'img/eaai-report.webp':[1280,800],
   'img/gsb-0.jpg':[356,710],
   'img/gsb-1.jpg':[345,713],
   'img/gsb-2.jpg':[350,712],
@@ -2814,7 +2845,13 @@ function groupedShots(group,title){
 function tourHTML(items,name,cls=''){
  const pill='<span class="tour-pill" aria-hidden="true"></span>';
  const labels=items.map(({label},i)=>`<button type="button" data-slide="${i}" aria-current="${i===0}">${i===0?pill:''}<span class="tour-text">${esc(label)}</span></button>`).join('');
- const slides=items.map(({src,title,cap,group,layout},i)=>{
+ const slides=items.map(({src,title,cap,group,layout,pdf},i)=>{
+   if(pdf)return `<figure class="report-slide"${i?' hidden':''}>
+     <a class="report-preview" href="${esc(pdf)}" target="_blank" rel="noopener" aria-label="${esc(title)} (PDF, 새 탭)">
+       <img src="${esc(src)}" ${gallerySize(src)} loading="lazy" decoding="async" draggable="false" alt="">
+       <strong>${esc(title)} ↗</strong>
+     </a>
+     <figcaption><span>${esc(cap)}</span></figcaption></figure>`;
    const content=group&&cls.includes('grouped-tour')?groupedShots(group,title):group?`<div class="tour-set">${group.map(([url,desc])=>shotButton(url,desc)).join('')}</div>`:shotButton(src,title);
    return `<figure class="${layout||''}"${i?' hidden':''}>${content}
      <figcaption><strong>${esc(title)}</strong>${cap?`<span>${esc(cap)}</span>`:''}</figcaption></figure>`;
@@ -2879,8 +2916,8 @@ function bindTour(tour){
     ],{duration:420});
   }
   tour.addEventListener('click',e=>{
-    if(swiped&&e.detail&&e.target.closest('.zoom')){
-      e.stopPropagation();
+    if(swiped&&e.detail&&e.target.closest('.zoom,.report-preview')){
+      e.preventDefault();e.stopPropagation();
       return;
     }
     const btn=e.target.closest('[data-slide]');
@@ -2891,13 +2928,13 @@ function bindTour(tour){
     e.preventDefault();
     select(e.key==='Home'?0:e.key==='End'?slides.length-1:index+(e.key==='ArrowLeft'?-1:1));
     if(e.target.matches('[data-slide]'))labels[index].focus();
-    if(e.target.matches('.zoom'))slides[index].querySelector('.zoom').focus({preventScroll:true});
+    if(e.target.matches('.zoom,.report-preview'))slides[index].querySelector('.zoom,.report-preview').focus({preventScroll:true});
   });
   tour.addEventListener('pointerdown',e=>{
     swiped=false;
     const strip=e.target.closest('.tour-set');
     const scrolling=strip&&strip.scrollWidth>strip.clientWidth+1;
-    start=e.isPrimary&&e.target.closest('.zoom')&&!scrolling?e:null;
+    start=e.isPrimary&&e.target.closest('.zoom,.report-preview')&&!scrolling?e:null;
   });
   tour.addEventListener('pointercancel',()=>{start=null});
   tour.addEventListener('pointerup',e=>{

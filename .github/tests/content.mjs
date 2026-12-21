@@ -24,6 +24,9 @@ for(const id of ids){
     for(const table of s.tables||[])assert(table.rows.every(row=>row.length===table.head.length));
   }
 }
+const report=readFileSync('files/eaai-kimchi-report.pdf');
+assert.equal(report.subarray(0,5).toString(),'%PDF-');
+assert(projects.eaai.links.some(([,url])=>url==='files/eaai-kimchi-report.pdf'));
 assert.equal(projects.syne.video,'pSx3Z_whBS0');
 assert(projects.syne.links.some(([,url])=>url==='https://youtu.be/'+projects.syne.video));
 assert(projects.aquadex.secs.some(s=>s.l==='Storage' && s.tables[0].rows.length>=3));
