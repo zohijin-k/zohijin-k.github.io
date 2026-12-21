@@ -18,7 +18,7 @@ PROJECTS = {
     "docai": ("26-2-capstone", "Python · FastAPI · PP-OCRv5 · ONNX Runtime · PyMuPDF · React"),
     "mapi": ("MAPI", "Java 21 · Spring Boot · PostgreSQL · Testcontainers · Docker Compose"),
     "eaai": ("EAAI", "Python · FastAPI · React · TypeScript · OpenRouter"),
-    "stepnav": ("StepNav", "Node.js · Python · FastAPI · SQLite · Playwright"),
+    "stepnav": ("StepNav", "Python · Node.js · JavaScript · Playwright"),
     "tripick": ("tripick", "React Native · NestJS · PostgreSQL · Prisma · TourAPI"),
 }
 
@@ -44,19 +44,19 @@ KO = dict(
             "Testcontainers로 PostgreSQL 통합 테스트를 구성하고 GitHub Actions에서 동시 실행, 호출 한도, 재시도 정책을 검증했습니다.",
         ]),
         "eaai": ("EAAI · 수출 후보국 분석", "개인 프로젝트 · 설계 및 개발", "2026", [
-            "한국무역보험공사 위험지수를 반영한 점수로 수출 후보국 순위를 정했습니다. LLM은 선정된 국가의 수출 전략을 작성하는 데만 사용했습니다.",
-            "생성한 문장에 근거가 없는 수치나 후보에 없는 국가가 나오면 해당 부분만 검증된 데이터로 대체했습니다.",
+            "수출 후보국의 순위를 계산할 때 분석별로 K-SURE 자료를 고정해 캐시 갱신 중에도 국가별 점수에 같은 시점의 등급을 적용했습니다.",
+            "화면과 PDF에 국가별 출처를 표시하고, LLM이 근거 없는 숫자나 후보 밖 국가를 제시하면 해당 문구를 교체했습니다.",
             "실패한 페이지에서 조회를 멈추고 재시도를 제한했습니다. 모의 서버의 HTTP 500 상황에서 분석 요청당 외부 호출이 119회에서 3회로 줄었습니다.",
         ]),
-        "stepnav": ("StepNav · 대학생 지원제도 탐색", "개인 프로젝트 · 기획 및 개발", "2026", [
-            "학생의 학기·거주지 등을 공고 조건과 대조해 신청 가능 여부와 추가 확인이 필요한 항목을 근거와 함께 보여 줍니다.",
-            "공고에 명시된 선행 조건을 기준으로 위상 정렬을 적용하고, 조건이 서로 맞물려 신청 순서를 정할 수 없는 경우를 탐지했습니다.",
-            "전국 장학 자료 1,944건을 수집했습니다. 후보 14건을 검토해 13건을 발행하고, 미승인 자료가 섞이면 빌드가 중단되도록 했습니다.",
+        "stepnav": ("StepNav · 전국 복지·청년정책 탐색", "개인 프로젝트 · 기획 및 개발", "2026", [
+            "공공 API 4곳에서 수집한 원자료 20,162건의 날짜와 기관명을 표준화하고, 원문을 추적할 수 있도록 출처와 정책 번호를 함께 저장했습니다.",
+            "공개 대상 17,491건에서 같은 사업으로 확인한 508쌍을 묶어 검색 항목 16,983건을 만들었습니다. 기간이나 지역이 다르면 각각 유지했습니다.",
+            "거주 지역과 필요한 지원으로 검색하고 대상·기간·제출 서류·신청 방법을 순서대로 확인할 수 있게 했습니다.",
         ]),
         "tripick": ("TRIPICK · 여행 코스 검증 서비스", "팀 프로젝트 · 앱·웹·백엔드 개발 및 출시 담당", "2026", [
             "GPS 위치 기능을 제외한 앱과 웹, 백엔드를 개발하고 Android 앱을 원스토어에 출시했습니다.",
             "TourAPI 요청을 백엔드로 모아 앱과 웹에 인증 키를 노출하지 않고, 서버 연결이 끊기면 내장 데이터를 표시하도록 했습니다.",
-            "코스 완주율·만족도·참여자 수를 추천 점수에 반영하고, 완주율이 낮은 리뷰에는 가중치를 3분의 1만 적용했습니다.",
+            "코스 완주율·만족도·참여자 수를 추천 점수에 반영하고, 체험 체크인만 있는 리뷰는 평점 계산에서 제외했습니다.",
         ]),
     },
     awards=[
@@ -66,9 +66,10 @@ KO = dict(
         ("장려상 · 전북 청년정책", "SW캡스톤디자인 경진대회"),
     ],
     other=[
-        ("Aquadex", "표본 사진 배경 제거 시간을 약 9초에서 3.2초로 단축했습니다(로컬 측정)."),
-        ("SYNE", "차량 신호로 음악을 합성하는 엔진을 차량용 안드로이드 에뮬레이터에서 검증했습니다."),
-        ("SpeakUp", "발표 연습과 실시간 코칭 화면, 세션 리포트와 성장 대시보드를 개발했습니다."),
+        ("Aquadex", "등록 응답이 끊겨도 표본을 중복 저장하지 않고 수정한 내용을 확인하도록 했습니다."),
+        ("SYNE", "차량 신호로 음악을 합성하고, 출력 지연 중 재생을 다시 눌러도 두 곡이 겹치지 않게 했습니다."),
+        ("SpeakUp", "영어 교정에서 근삿값을 지우는 문제를 수정하고 수량 표현 50건을 회귀 검사에 추가했습니다."),
+        ("Simbly", "화면 갱신 간격을 확인해 30Hz 모의 화면에서 60fps가 저장되던 문제를 해결했습니다."),
     ],
 )
 
@@ -94,19 +95,19 @@ EN = dict(
             "Ran PostgreSQL integration tests with Testcontainers in GitHub Actions to verify concurrency controls, request limits and retry behavior.",
         ]),
         "eaai": ("EAAI · Export Market Analysis", "Solo project · Design and development", "2026", [
-            "Ranked markets in code using K-SURE risk data and limited the language model to writing a strategy for the selected country.",
-            "Replaced generated claims containing unsupported numbers or countries outside the candidate list with text based on verified inputs.",
+            "Used one K-SURE snapshot per analysis so a cache refresh could not mix risk grades from different dates in the same ranking.",
+            "Showed sources for each country in the dashboard and PDF. Replaced AI claims that cited unsupported numbers or countries outside the shortlist.",
             "Stopped pagination on failure and capped retries, cutting external calls per analysis from 119 to 3 in a simulated HTTP 500 outage.",
         ]),
-        "stepnav": ("StepNav · Student Support Finder", "Solo project · Product design and development", "2026", [
-            "Matched students’ academic and residency details against eligibility rules and explained which conditions required further review.",
-            "Ordered applications by verified prerequisites and detected circular dependencies.",
-            "Collected 1,944 scholarship records. Reviewed 14 candidates and published 13 on Dec 15, 2026. Blocked builds containing unapproved entries.",
+        "stepnav": ("StepNav · Public Benefits Finder", "Solo project · Product design and development", "2026", [
+            "Normalized dates and agency names across 20,162 records from four public APIs. Preserved source IDs so users could trace each listing to its notice.",
+            "Merged 508 confirmed duplicate pairs among 17,491 eligible records into 16,983 listings. Kept programs with different dates or regions separate.",
+            "Built location and keyword search with a checklist for eligibility, deadlines, documents and application steps.",
         ]),
         "tripick": ("TRIPICK · Travel Route Reviews", "Team project · App, web and backend development", "2026", [
             "Built the mobile app, website and backend, excluding GPS tracking. Released the Android app on ONE store.",
             "Routed TourAPI requests through the backend to keep credentials off clients. Added a fallback to bundled data when the server was unavailable.",
-            "Ranked routes by completion rate, satisfaction and participation. Gave reviews from low-completion trips one-third of the usual weight.",
+            "Ranked routes by completion rate, satisfaction and participation. Excluded demo-only reviews from weighted ratings.",
         ]),
     },
     awards=[
@@ -116,9 +117,10 @@ EN = dict(
         ("Encouragement Award", "JBNU SW Capstone Design Competition", "Youth benefits application system"),
     ],
     other=[
-        ("Aquadex", "Reduced background removal time for specimen photos from about 9 to 3.2 seconds in local tests."),
-        ("SYNE", "Built a music engine driven by vehicle signals and tested it in an Android Automotive emulator."),
-        ("SpeakUp", "Built the live speaking practice interface, session reports and progress dashboard."),
+        ("Aquadex", "Prevented duplicate records and lost edits on retries after a lost response."),
+        ("SYNE", "Serialized audio restarts to prevent overlapping tracks during output stalls."),
+        ("SpeakUp", "Preserved approximate quantities in English corrections across 50 test cases."),
+        ("Simbly", "Used refresh samples to prevent saving 60 fps on a simulated 30 Hz display."),
     ],
 )
 
@@ -176,7 +178,7 @@ li+li{margin-top:2.1mm}
 li::marker{color:var(--brand)}
 li strong{font-weight:650}
 .second main{font-size:10pt;line-height:1.56}
-.second article+article{margin-top:5mm;padding-top:5mm}
+.second article+article{margin-top:4mm;padding-top:4mm}
 .second ul{margin-top:2mm}
 .second li+li{margin-top:1.6mm}
 .other{margin-top:5mm;border-top:1px solid var(--line);padding-top:4mm}
@@ -200,9 +202,9 @@ def bullet(text):
     value = escape(text)
     for phrase in (
         "실제 서류 148건", "잘못된 자동 통과는 0건", "369ms와 3,117ms", "119회에서 3회",
-        "13건을 발행", "Android 앱을 원스토어에 출시", "148 real documents",
+        "검색 항목 16,983건", "Android 앱을 원스토어에 출시", "148 real documents",
         "no incorrect automatic approvals", "369 ms", "3,117 ms", "119 to 3",
-        "published 13", "Released the Android app on ONE store",
+        "16,983 listings", "Released the Android app on ONE store",
     ):
         value = value.replace(phrase, f"<strong>{phrase}</strong>")
     return f"<li>{value}</li>"
@@ -248,7 +250,7 @@ def render(lang, data, font_css):
     other_list = "".join(
         f'<p>{anchor(SITE + "#" + key, label)}<span>{escape(note)}</span></p>'
         for key, (label, note) in zip(
-            ("aquadex", "syne", "speakup"), data["other"], strict=True
+            ("aquadex", "syne", "speakup", "simbly"), data["other"], strict=True
         )
     )
     return f"""<!doctype html>
