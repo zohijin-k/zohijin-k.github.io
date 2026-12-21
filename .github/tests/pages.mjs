@@ -55,6 +55,32 @@ try{
         }
         assert.equal(await tour.locator('.report-preview').getAttribute('href'),'files/eaai-kimchi-report.pdf');
       }
+      if(id==='tripick'){
+        assert.equal(await detail.locator('.d-meta a[href="https://tripick-retour.vercel.app/"]').count(),1);
+        assert.doesNotMatch(await detail.locator('.lede').innerText(),/[?？]/);
+        assert.equal(await detail.locator('[data-slide]').count(),0);
+        const cover=detail.locator('.d-cover');
+        const zoom=cover.locator('.zoom');
+        const sources=['home','detail','save'].map(name=>'img/tripick-app-preview-'+name+'.webp');
+        assert.equal(await zoom.count(),1);
+        assert.equal(await cover.locator('.d-cover-hint').count(),1);
+        assert.equal(await cover.locator('.phone-shot .phone-display').count(),3);
+        assert.deepEqual(await detail.locator('img').evaluateAll(images=>images.map(img=>img.getAttribute('src'))),sources);
+        await cover.scrollIntoViewIfNeeded();
+        await detail.locator('.d-cover.fit').waitFor();
+        await zoom.click();
+        const photos=page.locator('#lb:not([hidden]) .lb-photo .phone-shot img');
+        assert.deepEqual(await photos.evaluateAll(images=>images.map(img=>img.getAttribute('src'))),sources);
+        assert.ok(await photos.evaluateAll(async images=>{
+          await Promise.all(images.map(img=>img.decode()));
+          return images.every(img=>{
+            const r=img.getBoundingClientRect();
+            return r.width>0 && r.height>0 && r.left>=-1 && r.right<=innerWidth+1 && r.top>=-1 && r.bottom<=innerHeight+1;
+          });
+        }));
+        await page.keyboard.press('Escape');
+        assert.ok(await zoom.evaluate(el=>el===document.activeElement));
+      }
       if(id==='stepnav'){
         const links=detail.locator('.d-meta a');
         assert.equal(await links.count(),1);

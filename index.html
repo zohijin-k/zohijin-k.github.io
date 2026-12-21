@@ -220,10 +220,10 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .d-meta dd a{margin-right:0;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:359px){.d-meta div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.d-meta div{gap:8px}.d-meta .chips span{max-width:100%;overflow-wrap:anywhere}}
-/* MAPI: 모바일에서 GitHub·릴리스·라이선스를 한 줄로 */
+/* MAPI와 TRIPICK의 외부 링크를 모바일에서도 한 줄로 표시 */
 @media(max-width:480px){
- .d-meta dd:has(>a[href*="/releases/tag/"]){gap:5px;font-size:clamp(13px,3.6vw,15px);line-height:26px;letter-spacing:-.025em}
- .d-meta dd:has(>a[href*="/releases/tag/"]) .gh-ico{width:18px;height:18px}
+ .d-meta dd:has(>a[href*="/releases/tag/"],>a[href*="tripick-retour.vercel.app"]){gap:5px;font-size:clamp(13px,3.6vw,15px);line-height:26px;letter-spacing:-.025em}
+ .d-meta dd:has(>a[href*="/releases/tag/"],>a[href*="tripick-retour.vercel.app"]) .gh-ico{width:18px;height:18px}
 }
 .d-meta a{text-decoration:none}
 .d-meta a:hover{text-decoration:underline}
@@ -1418,7 +1418,35 @@ body:is(.at-home,:has(#v-about:not([hidden])))>nav{flex:none}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .browser .bar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .phones{width:auto;gap:16px}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .phone-shot{flex:none}
-/* TRIPICK 휴대폰 세 대 */
+/* 화면 390 × 844에 사방 15씩 테두리를 더한 휴대폰 프레임 */
+.rd-trio .phone-shot{
+  aspect-ratio:420/874;border-radius:14.5% / 7%;
+  background:linear-gradient(115deg,#60636b,#d2d4db 12%,#62636a 28%,#26282c 58%,#b4b6bd 85%,#5c5c61);
+  box-shadow:0 1px 2px #0003,0 8px 20px -7px #0005
+}
+.rd-trio .phone-shot::before{
+  content:"";position:absolute;inset:.5% 1%;border-radius:14% / 6.75%;background:#101114
+}
+.rd-trio .phone-display{
+  position:absolute;inset:1.716% 3.571%;overflow:hidden;border-radius:12% / 5.55%;background:white
+}
+.rd-trio .phone-shot::after{
+  content:"";position:absolute;top:2.75%;left:38%;width:24%;height:3.2%;border-radius:99px;
+  background:radial-gradient(circle at 86% 50%,#34425a 0%,#141821 5%,transparent 8%),#09090b
+}
+.d-cover-zoom[data-phones]{z-index:1}
+.d-cover-zoom[data-phones]:focus-visible{outline-offset:-4px}
+@media(max-width:700px){
+  #v-detail .d-cover:has(.rd-trio){padding-bottom:32px}
+  .d-cover-zoom[data-phones] .d-cover-hint{width:25px;height:25px;right:7px;bottom:6px}
+  .d-cover-zoom[data-phones] svg{width:14px;height:14px}
+}
+.lb-photo .rd-trio{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;
+  width:min(98cqw,calc(98cqh * 3 * 420 / 874 / .96))
+}
+.lb-photo .rd-trio .phone-shot{width:100%}
+.lb .lb-photo .phone-display img{width:100%;height:auto;max-height:none;border-radius:0}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .rd-trio{align-items:center}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .rd-trio .phone-shot{translate:0 5%}
 :is(.rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover) .rd-trio .phone-shot:nth-child(2){translate:0 -5%}
@@ -1489,7 +1517,6 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 #v-home .rd-slide .rd-cover .rd-trio{align-items:flex-end;justify-content:space-between;gap:0;translate:none}
 #v-home .rd-slide .rd-cover .phones.rd-trio .phone-shot{translate:none;width:auto;height:min(90%,calc(var(--preview-width) * .635))}
 #v-home .rd-slide .rd-cover .rd-trio .phone-shot:nth-child(2){align-self:flex-start}
-#v-home .rd-slide .rd-cover .rd-trio .phone-shot img{height:100%;width:auto}
 #v-home .rd-slide .rd-cover .browser picture{display:contents}
 #v-home .rd-hero h1{font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:var(--fg);font-size:clamp(23px,2.75vw,36px)}
 #v-home .rd-hero p{font-weight:400;letter-spacing:.036em}
@@ -1669,13 +1696,13 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
    width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top
  }
  #v-detail :is(.d-body,.d-sec,.d-sec>div,.cs-figs,.gallery,.cs-tour,.cs-tour figure,.zoom){min-width:0;max-width:100%}
- #v-detail :is(.cs-tour figure>.zoom,.tour-set,.cs-figs .zoom,.gallery:not(.phone) .zoom){
+ #v-detail :is(.cs-tour figure>.zoom,.cs-figs .zoom,.gallery:not(.phone) .zoom){
    width:100%;aspect-ratio:16/10;overflow:hidden;grid-template-columns:minmax(0,1fr)
  }
  #v-detail :is(.cs-tour,.cs-figs,.gallery:not(.phone)) .zoom>img{
    display:block;width:100%;height:100%;object-fit:cover;object-position:center top
  }
- #v-detail .cs-tour .tour-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2%}
+ #v-detail .cs-tour .tour-set{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2%}
  #v-detail .tour-set .zoom{width:100%;height:100%;aspect-ratio:auto}
  #v-detail .gallery.phone{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  #v-detail .gallery.phone img{aspect-ratio:9/19;object-fit:cover;object-position:top}
@@ -2154,34 +2181,51 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
   {l:'Limits',h:'운영 범위와 한계',list:['맥이 잠들거나 로컬 서버가 꺼진 시간은 미관측으로 남깁니다. 이 구간은 가동률 계산에 사용할 수 없습니다.','메뉴 앱이 꺼져도 서버는 관측을 계속하지만 즉시 알림은 받을 수 없습니다.','외부 요청 직후 서버가 강제 종료되면 호출 횟수만 차감되고 결과가 저장되지 않을 수 있습니다.']},
   {l:'Retrospective',h:'회고',p:['직접 사용하면서 가장 고민한 것은 언제 복구를 알릴지였습니다. 수동 확인 한 번으로 장애가 해소됐다고 알리면 다음 예약에서 같은 장애가 다시 발생할 수 있습니다. 복구 알림이 늦어지는 대신, 처음 실패를 감지했던 자동 관측이 다시 성공할 때까지 기다리도록 정했습니다.']}
  ]},
-tripick:{cat:'team',color:'c-butter',kind:'Location · Travel',year:'2026',scope:'Team',title:'TRIPICK',sub:'GPS 기반 여행 코스 검증 플랫폼',
- desc:'사용자의 GPS 이동 기록을 활용하여 여행 코스를 검증하고 추천하는 참여형 관광 플랫폼.',
- tags:['React Native','Expo','TourAPI'],impl:'서비스 구조 기획 · TRIPICK Score 설계 · 백엔드 프록시 · Android 앱 출시',crole:'기획 · 설계 · 개발 · 출시 전반 (GPS 위치 기능 제외)',
- cover:{type:'phones',imgs:[['img/tripick-phone.jpg','TRIPICK 홈 화면'],['img/tripick-trace-phone.jpg','TRIPICK 코스 수행 화면']]},
- lede:'별점이 높은 여행 코스라도 끝까지 걸은 사람이 얼마나 되는지는 알기 어렵습니다. GPS 체크인 기록으로 완주율을 계산해 추천 점수에 반영했습니다. 여행자는 참여 인원과 만족도도 함께 보고 코스를 고를 수 있습니다.',
- meta:[['역할','서비스 기획, 앱·웹·백엔드 설계와 개발, Android 앱 출시 · GPS 위치 기능은 팀원 담당'],['유형','팀 프로젝트 · 2026 관광데이터 활용 공모전 · Team Retour'],['운영·배포 상태','웹 · 공개 베타 API · Android 앱 출시'],['데이터','TourAPI 4.0 실데이터 · 서버 미연결 시 내장 데이터'],['기술','React Native, Expo 54, React 18, NestJS, Prisma, PostgreSQL, TourAPI 4.0']],
- links:[['Android 앱 (원스토어)','https://onesto.re/0001008195'],['API 문서','https://tripick-api.onrender.com/api-docs'],['GitHub','https://github.com/zohijin-k/tripick']],
+tripick:{cat:'team',color:'c-butter',kind:'Location · Travel',year:'2026',scope:'Team',title:'TRIPICK',sub:'직접 걸어 검증하는 전주 여행 코스',
+ desc:'GPS로 확인한 완주율과 별점으로 전주 여행 코스를 비교합니다.',
+ tags:['React Native','NestJS','TourAPI'],impl:'코스 자동 생성 · 추천 점수 설계',crole:'서비스 기획 · UI 설계 · 앱·웹·서버 개발',ops:'원스토어 출시 · 웹 공개',
+ cover:{type:'phones',zoomable:true,imgs:[['img/tripick-app-preview-home.webp','사진과 테마로 전주 코스를 찾는 홈'],['img/tripick-app-preview-detail.webp','전주 야경 산책로의 완주율과 방문 순서'],['img/tripick-app-preview-save.webp','자동 생성한 야경 코스의 이름을 정하고 저장하는 화면']],
+   caption:'코스 탐색, 경로 확인, 저장 화면입니다. 참여 인원과 평점, 완주율은 예시입니다.'},
+ lede:'블로그에 소개된 여행 코스가 광고인지, 직접 걸어 본 사람들도 추천하는지 알기 어려웠습니다. 여행자가 직접 코스를 올리고, 다른 여행자가 그 길을 따라 걸으며 별점을 남기는 트리픽을 만들었습니다.',
+ meta:[['역할','서비스 기획과 UI 설계, 앱·웹 개발, 추천 점수 설계, TourAPI 연동과 서버 개발, Android 앱 출시'],['팀','Team Retour · 2026 관광데이터 활용 공모전 웹·앱 개발 부문'],['운영','원스토어 · 웹(Vercel) · 공개 베타 API(Render) · PostgreSQL(Neon)'],['기술','React Native, Expo 54, React, TypeScript, NestJS, Prisma, PostgreSQL, TourAPI 4.0, 카카오맵']],
+ links:[['웹 체험','https://tripick-retour.vercel.app/'],['원스토어','https://onesto.re/0001008195'],['API 문서','https://tripick-api.onrender.com/api-docs'],['GitHub','https://github.com/zohijin-k/tripick']],
  summary:[
-  ['팀 내 역할','저는 서비스 기획, 앱·웹·백엔드 개발과 출시를 맡았습니다. 팀원은 GPS 체크인 판정과 위치 조작 탐지를 담당했습니다.'],
-  ['코스 추천 기준','기본 점수에는 완주율 50%, 만족도 30%, 참여 점수 20%를 반영합니다. 참여자가 적은 신규 코스도 비교할 수 있도록 참여 인원에 로그를 적용했습니다.'],
-  ['관광 정보 연동','앱과 웹의 TourAPI 요청을 백엔드로 모아 인증 키를 서버에서만 관리합니다. 서버에 연결할 수 없을 때는 내장 데이터를 보여 줍니다.'],
-  ['서비스 출시','웹과 공개 베타 API를 배포하고 Android 앱을 원스토어에 출시했습니다.']],
+  ['리뷰와 완주율','각 여행자가 들른 지점의 비율로 리뷰 가중치를 정합니다. 코스에는 참여자 중 모든 지점을 방문한 사람의 비율을 표시합니다.'],
+  ['숨은 장소 추천','한옥마을 밖으로 여행지를 넓힐 수 있도록 중심권을 벗어난 코스와 다른 여행자가 방문을 확인한 숨은 장소에 가산점을 줍니다.'],
+  ['코스 자동 생성','여행 스타일과 시간, 이동 수단을 고르면 한국관광공사 TourAPI에서 장소를 골라 이동 거리가 짧아지도록 방문 순서를 조정합니다.'],
+  ['방문 기록 보존','제작자가 코스의 이름이나 방문 순서를 바꿔도 다른 여행자가 남긴 체크인 기록은 유지합니다.']],
  secs:[
-  {l:'Problem',h:'문제 정의',p:['코스의 일부만 걸은 사람과 모든 지점을 방문한 사람이 같은 별점을 남길 수 있습니다. 두 기록을 추천 순위에 어떻게 반영할지 기준이 필요했습니다.']},
-  {l:'Planning',h:'서비스 기획',defsH:'설계 판단',p:['여행자는 코스를 고를 때 평균 별점과 전체 지점을 방문한 사람의 비율을 함께 확인합니다. 여행을 마친 뒤에는 방문 기록과 리뷰가 다음 추천에 반영됩니다.'],
-   defs:[['리뷰와 검증 랭킹','GPS로 확인한 지점이 70% 미만이면 리뷰 가중치를 1/3로 낮춥니다. 앱의 검증 랭킹에는 수행자가 5명 이상이고 평균 별점이 0보다 큰 코스가 올라갑니다.'],['신생 코스의 불이익 줄이기','수행자 수는 로그 척도로 반영해, 수행자가 적은 새 코스가 지나치게 밀리지 않게 했습니다.'],['관광 수요 분산','좌표가 있는 지점의 과반이 한옥마을 중심 반경 600m 안에 있으면 핵심권으로 분류합니다. 핵심권 밖 코스에는 20%, GPS 체크인이 2건 이상인 숨은 지점에는 한 곳당 10%씩 최대 20%를 더합니다.'],['전주 밖에서도 체험','전주에 가지 않고도 가상 체크인과 리뷰 작성을 체험할 수 있습니다. 체험 체크인만 있는 기록은 수행자 수에서 제외하고 리뷰 가중치를 0으로 둡니다.'],['조건만 고르면 코스 생성','여행 스타일 · 시간 · 이동 수단만 고르면 TourAPI 관광지로 코스를 자동으로 만듭니다.']]},
-  {l:'Role',h:'담당 역할 및 협업',p:['팀원은 GPS 체크인 판정과 위치 조작 탐지를 구현했습니다. 저는 여행자가 코스를 고르고 직접 걸은 뒤 그 기록이 다음 추천에 반영되기까지의 과정을 설계했습니다.'],list:['추천 → 수행 → 검증 → 재추천으로 이어지는 서비스 구조와 전체 사용자 흐름 기획','앱 · 웹 전체 화면 UI 설계','앱(React Native) · 웹(React) · 백엔드(NestJS) 구조 설계와 개발, TourAPI 백엔드 프록시','TRIPICK Score 산정 로직','안정성 개선과 Android 앱 스토어 등록 · 출시']},
-  {l:'Engineering',h:'시스템 설계 및 구현',p:['앱(React Native · Expo), 웹(React · Vite), 백엔드(NestJS · Prisma · PostgreSQL)로 나누고, TourAPI는 백엔드에서만 호출합니다.'],
-   formula:'기본 점수 = 완주율 × 0.5 + 만족도 × 0.3 + 참여 점수 × 0.2\n최종 점수 = min(100, 기본 점수 × (1 + 분산 가산율 + 발굴 가산율))',
-   ps:['만족도는 가중 평균 별점을 100점으로 환산하고, 참여 점수는 수행자 수에 로그를 적용해 최대 100점으로 제한합니다. 기본 70점인 핵심권 밖 코스에 검증된 숨은 지점이 한 곳 있으면 70 × 1.3 = 91점입니다.'],
-   srcNote:{t:'리뷰와 가산율을 적용하는 서버 계산 코드',link:'서버 계산 코드',url:'https://github.com/zohijin-k/tripick/blob/de1fedc14808f776136f6ec2c8eafc3fcfad78ce/backend/src/courses/courses.service.ts#L513-L555'},
-   list:['지점 50m 이내 진입 시 자동 체크인, 이동 속도 기반 위치 조작 탐지(팀원 담당)','서버 미연결 시 앱 · 웹이 내장 데이터로 자동 전환','TourAPI 키가 없어도 서버는 기동하고, 관광지 API만 503으로 응답 · 상태 확인 API는 정상 동작','API 문서를 Swagger로 공개']},
-  {l:'Shots',h:'주요 화면',gallery:{type:'phone',items:[['img/tripick-phone.jpg','홈'],['img/tripick-detail-phone.jpg','코스 상세'],['img/tripick-trace-phone.jpg','코스 수행']]}},
+  {l:'Role',h:'담당 역할과 협업',p:['저는 여행자가 코스를 만들고 공유하는 과정부터 다른 여행자의 평가를 다음 추천에 반영하는 과정까지 설계했습니다. 팀원이 맡은 GPS 체크인 판정과 위치 조작 탐지 기능을 앱의 코스 진행 화면에 연결했습니다.'],
+   defs:[['앱과 화면 설계','React Native로 홈, 코스 상세, 걷기, 리뷰 화면을 만들었습니다. 사진 카드와 하단 메뉴를 앱과 웹에 공통으로 적용하고, 장소와 테마로 코스를 검색해 내 코스에 저장하는 흐름을 다듬었습니다.'],
+         ['경로와 추천 점수','여행 스타일과 시간, 이동 수단에 맞춰 장소를 고르고 방문 순서를 정하는 기능을 구현했습니다. 완주율과 리뷰 가중치, 숨은 장소 발굴 점수를 반영한 TRIPICK Score를 설계했습니다.'],
+         ['웹과 지도','React로 코스를 직접 만들고 평가하는 화면을 개발했습니다. 서버에 등록된 코스를 로그인 없이 열 수 있게 하고, 카카오맵에 방문 순서와 이동 경로를 표시했습니다.'],
+         ['체크인과 동기화','앱에서 같은 장소의 체크인 요청이 중복 전송되지 않도록 했습니다. 서버가 체크인을 거부하면 방문 처리하지 않고, 10초 뒤에도 조건을 충족할 때 다시 시도합니다. 로그인 토큰이 만료되면 같은 기기 ID로 다시 로그인해 요청을 한 번 더 보냅니다.'],
+         ['백엔드','NestJS로 관광지와 축제 정보를 조회하는 TourAPI 프록시를 만들었습니다. 코스 수정 권한을 제작자로 제한하고, 코스를 편집해도 남아 있는 장소의 방문 기록은 유지되도록 저장 방식을 고쳤습니다.'],
+         ['출시와 테스트','Android 앱을 원스토어에 출시했습니다. GitHub Actions에서 앱과 웹의 테스트를 실행하고, PostgreSQL에 연결한 서버에서 코스 수정과 리뷰 집계를 검사하도록 구성했습니다.']],
+   srcNote:{t:'앱·웹·서버 개선 내역과 테스트 결과는 GitHub PR #3에 정리했습니다.',link:'GitHub PR #3',url:'https://github.com/zohijin-k/Tripick/pull/3'}},
+  {l:'Problem',h:'방문 비율에 따른 리뷰 가중치',p:['서버 테스트에서 세 곳을 모두 방문한 여행자는 5점, 첫 장소만 들른 여행자는 1점을 남겼습니다. 코스 전체를 걸어 본 사람의 평가에 더 무게를 두기 위해 두 리뷰를 3 대 1로 반영했습니다.'],
+   stats:[['3.0점','두 리뷰의 단순 평균'],['4.0점','방문 비율을 반영한 평점']],
+   ps:['전체 지점의 70% 이상을 방문하면 가중치 1을, 한 곳 이상 방문했지만 70%에 못 미치면 1/3을 줍니다. 두 사람 중 한 사람만 세 곳을 모두 걸었으므로 코스 완주율은 50%입니다.'],
+   srcNote:{t:'평점과 완주율을 함께 확인하는 API 통합 테스트',link:'API 통합 테스트',url:'https://github.com/zohijin-k/tripick/blob/b44959c88ea72a11f25bff49a3eecd442de01822/backend/test/api.test.mjs#L155-L169'}},
+  {l:'Planning',h:'전주 밖에서도 코스를 체험할 수 있도록',p:['전주에 오기 전에도 체크인부터 완주와 리뷰 작성까지 해 볼 수 있도록 체험 모드를 만들었습니다. 체험 중에 남긴 별점이 실제 방문자의 평가에 섞이지 않도록 체크인 방식을 구분해 저장합니다.'],
+   defs:[['장소 별점','해당 지점에서 50m 이내로 접근해 GPS 체크인을 한 여행자의 별점만 집계합니다.'],['코스 평가','GPS 체크인이 한 건도 없거나 제작자가 직접 남긴 리뷰의 가중치는 0입니다. 제작자 본인의 방문 기록도 공개 완주율에서 제외합니다.'],['검증 랭킹','GPS로 한 곳 이상 방문한 참여자가 5명 이상이고 평점이 있는 코스만 올립니다. 점수가 같으면 참여자 수, 고유 조회자 수 순으로 정렬합니다.']]},
+  {l:'Decisions',h:'TRIPICK Score에 지역과 방문 기록을 반영한 방법',p:['완주율에 가장 큰 비중을 두고, 가중 평균 별점을 100점 만점으로 환산해 만족도로 썼습니다. 참여자가 많은 코스에만 유리해지지 않도록 인원수에 로그를 적용하고 참여 점수는 99명부터 100점으로 제한했습니다.'],
+   formula:'기본 점수 = 완주율 × 0.5 + 만족도 × 0.3 + 참여 점수 × 0.2\n최종 점수 = 기본 점수 × (1 + 분산 가산율 + 발굴 가산율)\n최대 100점',
+   defs:[['분산 가산점','좌표가 있는 지점의 과반이 한옥마을 중심 반경 600m 안에 있으면 중심권 코스로 분류합니다. 그 밖의 코스에는 20%를 더합니다.'],['발굴 가산점','제작자가 추가한 숨은 장소에 다른 여행자 두 명 이상이 GPS 체크인을 하면 한 곳당 10%씩, 최대 20%를 더합니다.']],
+   after:['예를 들어 기본 점수 70점인 코스가 중심권 밖에 있고 검증된 숨은 장소가 한 곳이라면, 최종 점수는 70 × (1 + 0.2 + 0.1) = 91점입니다.'],
+   srcNote:{t:'서버에서 참여 점수와 가산점을 적용하는 추천 점수 계산 코드',link:'추천 점수 계산 코드',url:'https://github.com/zohijin-k/tripick/blob/b44959c88ea72a11f25bff49a3eecd442de01822/backend/src/courses/courses.service.ts#L706-L749'}},
+  {l:'Architecture',h:'전주 관광지에서 내 코스까지',p:['NestJS 서버에서 TourAPI를 호출하고 인증 키를 관리합니다. 앱과 웹에서 같은 조건으로 동시에 조회하면 한 번만 요청하고 결과를 공유합니다. 장소는 6시간, 축제는 1시간 동안 캐시합니다.'],
+   defs:[['장소 선택','앱은 야경이나 미식 등 여행 스타일에 맞는 장소를 먼저 고릅니다. 가까운 곳부터 연결한 뒤, 구간을 뒤집었을 때 이동 거리가 줄어들면 순서를 바꿉니다(2-opt).'],['일부 응답 누락','관광지나 문화시설 중 일부만 조회되면 이전에 온전히 받은 목록을 우선 사용합니다. 이전 목록이 없으면 받은 장소만 보여 주고 부분 결과는 캐시하지 않습니다.'],['웹에서 경로 확인','카카오맵에 지점 순서와 경로를 표시합니다. 지도를 불러오지 못하면 지점 사이를 선으로 이은 경로를 보여 줍니다.']]},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
-   {t:'TourAPI 인증 실패와 CORS',prob:'웹과 앱의 TourAPI 호출 방식이 달랐고, 웹에서는 호출이 막히거나 인증에 실패했습니다.',cause:'브라우저에서 TourAPI를 직접 호출할 때는 CORS 정책에 막혔습니다. 이미 인코딩한 인증 키를 요청 과정에서 다시 인코딩하는 문제도 있었습니다.',fix:'앱과 웹이 같은 NestJS 프록시를 거치도록 통합했습니다. 서버 환경변수에 디코딩한 키를 저장해 요청할 때 한 번만 인코딩하도록 했습니다.'}
-  ]},
-  {l:'Validation',h:'성과 및 검증',p:['웹 · 공개 베타 API(Swagger 문서 포함)를 배포하고, Android 앱을 원스토어에 출시했습니다.']},
-  {l:'Limits',h:'한계 및 후속 과제',list:['실제 이용자 수와 수행 기록 규모는 확인하지 않았습니다.','공개 베타 API는 무료 인스턴스라 쉬고 있다가 첫 요청에 1분 정도 걸릴 수 있습니다.','GPS 체크인 판정과 위치 조작 탐지는 제 담당이 아니어서 설명 범위에서 뺐습니다.']}
+   {t:'전주에서 코스에 넣을 장소가 두 곳만 나왔을 때',prob:'자동 코스를 만들 때 선택할 수 있는 장소가 두 곳뿐이었고, 전주 축제는 한 건도 나오지 않았습니다.',cause:'TourAPI에 예전 지역코드로 전주를 요청하면 일부 장소만 조회됐습니다.',fix:'법정동 코드로 완산구와 덕진구의 관광지·문화시설을 각각 조회하고 콘텐츠 ID로 중복을 제거했습니다. 축제는 전북 전체에서 주소나 제목에 전주가 들어간 행사를 골랐습니다.',verify:'두 구와 두 유형의 조합으로 네 번 요청하고 예전 코드를 섞지 않는지 회귀 테스트를 추가했습니다. 배포된 API에서 장소 125곳과 행사 1건(전주제야축제)을 확인했습니다.'},
+   {t:'코스 이름만 바꿔도 다른 사람의 체크인이 사라지는 문제',prob:'제작자가 코스를 수정하면 다른 여행자가 이미 방문한 장소까지 미방문으로 바뀔 수 있었습니다.',cause:'모든 장소를 지운 뒤 다시 저장하면서 기존 장소에 연결된 체크인도 함께 삭제됐습니다.',fix:'같은 장소는 기존 ID로 수정하고 빠진 장소만 삭제합니다. 장소 변경과 여행자별 완주율 재계산을 한 트랜잭션에서 처리합니다.',verify:'API 통합 테스트에 제목만 바꾸면 완주 시각이 유지되고, 세 곳을 다 걸은 코스에 한 곳을 추가하면 진행률이 75%가 되는 사례를 넣었습니다.'}
+  ],srcNote:{t:'코스 수정 전후의 방문 기록을 비교하는 통합 테스트',link:'통합 테스트',url:'https://github.com/zohijin-k/tripick/blob/b44959c88ea72a11f25bff49a3eecd442de01822/backend/test/api.test.mjs#L89-L137'}},
+  {l:'Validation',h:'검증 결과',p:['2026년 12월 21일, 배포된 API에 웹의 자동 코스 생성 화면과 같은 조건으로 요청했습니다. 완산구 88곳과 덕진구 37곳, 총 125곳의 콘텐츠 ID가 모두 달랐습니다.'],
+   stats:[['73곳','관광지'],['52곳','문화시설']],
+   srcNote:{t:'웹에서 사용하는 전주 장소 조회 API의 첫 페이지 결과입니다. 구·유형별로 최대 100건을 요청하며 조회 시점에 따라 달라집니다.',link:'전주 장소 조회 API',url:'https://tripick-api.onrender.com/api/tour/spots/jeonju?contentTypes=12,14&page=1&pageSize=100'},
+   defs:[['앱 32건 통과','추천 점수와 경로 생성, 검색 결과를 검사했습니다.'],['웹 69건 통과','서버에서 받은 코스를 화면에 표시하는 과정과 서버 오류 시 예시 코스로 전환하는 동작을 검사했습니다.'],['서버 13건 통과','단위 테스트로 TourAPI 요청에 쓰는 지역코드와 한국 시간 기준 행사 날짜, 동점 코스의 정렬 순서를 검사했습니다.']]},
+  {l:'Limits',h:'검증 범위와 한계',p:['조회한 125곳은 웹에서 코스를 만들 때 쓰는 후보지입니다. 실제 방문자 수나 코스 완주 건수는 집계하지 않았습니다. 한옥마을 밖 코스에 가산점을 주는 방식이 실제 관광객의 동선을 바꿨는지도 아직 확인하지 못했습니다.']},
+  {l:'Retrospective',h:'회고',p:['장소가 두 곳만 나와도 사진이 뜨고 코스가 만들어져서 누락을 알아채기 어려웠습니다. 그렇다고 결과가 늘 125곳이어야 한다고 정하면 관광 정보가 바뀔 때마다 테스트가 실패합니다. 그래서 장소 수가 달라져도 지켜야 할 조건인 두 구와 두 시설 유형의 조합을 검사하도록 했습니다.'],srcNote:{t:'관광지와 축제의 요청 조건을 검사하는 TourAPI 회귀 테스트',link:'TourAPI 회귀 테스트',url:'https://github.com/zohijin-k/tripick/blob/b44959c88ea72a11f25bff49a3eecd442de01822/backend/test/unit.test.mjs#L152-L183'}}
  ]},
 jon:{cat:'team',color:'c-mint',kind:'Public Data · Career',year:'2026',scope:'Team',title:'J:ON',sub:'전북 청년 취업 내비게이션',
  award:'호남권 SW창업 아이디어 경진대회 장려상',
@@ -2498,9 +2542,7 @@ const THUMB_WIDTHS={
   'img/simbly-cpu-crop.jpg':[720],
   'img/speakup-home.webp':[360,720],
   'img/stepnav-national.webp':[360,720],
-  'img/syne-home.jpg':[720],
-  'img/tripick-phone.jpg':[360],
-  'img/tripick-trace-phone.jpg':[360]
+  'img/syne-home.jpg':[720]
 };
 function coverImage(src,alt,hero,list){
   if(hero&&src==='img/stepnav-guide.webp')return `<img src="${src}" width="1920" height="1200" style="height:auto" alt="${esc(alt)}" loading="eager" decoding="async">`;
@@ -2518,7 +2560,13 @@ function coverHTML(p,hero,list){
     return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div>${shot}</div>`;
   }
   if(c.type==='screen') return `<div class="screen">${coverImage(c.img,c.alt,hero,list)}</div>`;
-  if(c.type==='phones') return `<div class="phones">${c.imgs.map(([s,a])=>'<span class="phone-shot">'+coverImage(s,a,hero,list)+'</span>').join('')}</div>`;
+  if(c.type==='phones'){
+    const shots=c.imgs.map(([src,alt])=>{
+      const image=coverImage(src,alt,hero,list);
+      return `<span class="phone-shot">${c.imgs.length===3?`<span class="phone-display">${image}</span>`:image}</span>`;
+    });
+    return `<div class="phones${c.imgs.length===3?' rd-trio':''}">${shots.join('')}</div>`;
+  }
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
 function wcHTML(k,extra='',pad=false,home=false){const p0=P[k];const p=home&&p0.home?{...p0,...p0.home}:p0;const gh=(p.links||[]).find(l=>l[0]==='GitHub');
@@ -2775,9 +2823,9 @@ const GALLERY_SIZES={
   'img/syne-home.jpg':[1276,918],
   'img/syne-library.jpg':[1276,918],
   'img/syne-track.jpg':[1276,918],
-  'img/tripick-detail-phone.jpg':[583,1215],
-  'img/tripick-phone.jpg':[562,1170],
-  'img/tripick-trace-phone.jpg':[562,1170]
+  'img/tripick-app-preview-home.webp':[390,844],
+  'img/tripick-app-preview-detail.webp':[390,844],
+  'img/tripick-app-preview-save.webp':[390,844]
 };
 const zoomHint = `<span class="d-cover-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>`;
 function gallerySize(src){
@@ -3019,12 +3067,15 @@ function detailHTML(k){
   const key=signals.length?`<ul class="signal-key" aria-label="신호등 표시 기준">${signals.map(([state,label,type])=>`
     <li>${signalLamp(type)}<span><b>${esc(state)}</b><small>${esc(label)}</small></span></li>`).join('')}</ul>`:'';
   const caption=p.cover.caption||p.cover.alt;
+  const coverZoom=p.cover.zoomable
+    ?`<button type="button" class="zoom d-cover-zoom" data-phones data-cap="${esc(caption)}" aria-label="${esc(p.title)} 앱 화면 세 장 함께 크게 보기">${zoomHint}</button>`
+    :p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(caption)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기">${zoomHint}</button>`:'';
   const cov=p.video?`<div class="d-cover demo-player fit">
     <button type="button" data-video="${esc(p.video)}" aria-label="${esc(p.title)} 데모 영상 재생">
       <img src="${esc(p.cover.img)}" alt="">
       <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg>데모 영상 재생</span>
     </button>
-  </div>`:`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${p.cover.full?`<button type="button" class="zoom d-cover-zoom" data-src="${p.cover.full}" data-cap="${esc(caption)}" aria-label="${esc(p.cover.alt)} 전체 화면 보기">${zoomHint}</button>`:""}</div>
+  </div>`:`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${coverZoom}</div>
     ${p.cover.caption?`<p class="cs-note">${esc(p.cover.caption)}</p>`:''}${key}`;
   const sum=p.summary?`<section class="cs-sum" aria-label="핵심 요약"><h2 class="cs-sum-h">핵심 요약</h2><ul>${p.summary.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>`:'';
   const toc=p.toc?`<div class="toc" role="navigation" aria-label="프로젝트 목차"><span class="toc-l">목차</span>${order.map((s,i)=>`<button type="button" class="toc-b" data-jump="${sid(i)}">${esc(s.nav||s.h)}</button>`).join('')}</div>`:'';
@@ -3102,7 +3153,7 @@ for(const action of ['contextmenu','dragstart']){
  document.addEventListener('click',e=>{
    const z=e.target.closest('.zoom');if(!z)return;
    last=z;setInert(true,lb);
-   const strip=z.querySelector('.shot-strip');
+   const strip=z.hasAttribute('data-phones')?z.parentElement.querySelector('.rd-trio'):z.querySelector('.shot-strip');
    const doc=!!strip||/^img\/(docai-|mapi-|speakup-|(?:dark\/)?stepnav-)/.test(z.dataset.src);
    photo.querySelector('.shot-notes')?.remove();
    const notes=z.querySelector('.shot-notes');
@@ -3111,6 +3162,7 @@ for(const action of ['contextmenu','dragstart']){
    caption.textContent=z.dataset.cap;
    if(strip){
      const copy=strip.cloneNode(true);
+     copy.querySelectorAll('.phone-shot').forEach(el=>el.style.removeProperty('width'));
      copy.querySelectorAll('img').forEach(el=>el.loading='eager');
      photo.replaceChildren(copy);
    }else{
@@ -3339,9 +3391,9 @@ window.rdFit=c=>{if(c?.classList.contains("demo-player"))return;const px=v=>pars
     if(el.dataset.ar){if(W>0&&H>0){el.style.width=Math.floor(Math.min(W,H*parseFloat(el.dataset.ar)))+'px';c.classList.add('fit')}return}
     const ims=[...el.querySelectorAll('img')];if(!ims.length){c.classList.add('fit');return}
     if(ims.some(im=>!im.naturalWidth)||W<=0||H<=0)return;
-    const ar=im=>im.naturalWidth/im.naturalHeight;
+    const ar=im=>el.classList.contains('rd-trio')?420/874:im.naturalWidth/im.naturalHeight;
     if(el.matches('.phones')){const g=px(getComputedStyle(el).columnGap)*(ims.length-1),sum=ims.reduce((a,im)=>a+ar(im),0),h=Math.min(H*(el.classList.contains('rd-trio')?.9:1),(W-g)/sum);
-      ims.forEach(im=>{im.parentElement.style.width=Math.floor(h*ar(im))+'px'})}
+      ims.forEach(im=>{im.closest('.phone-shot').style.width=Math.floor(h*ar(im))+'px'})}
     else{const es=getComputedStyle(el),bar=el.querySelector('.bar'),ex=px(es.paddingLeft)+px(es.paddingRight)+px(es.borderLeftWidth)+px(es.borderRightWidth),ey=px(es.paddingTop)+px(es.paddingBottom)+px(es.borderTopWidth)+px(es.borderBottomWidth)+(bar?bar.offsetHeight:0);
       el.style.width=Math.floor(Math.min(W,(H-ey)*ar(ims[0])+ex))+'px'}
     c.classList.add('fit')};
@@ -3351,13 +3403,11 @@ window.rdFit=c=>{if(c?.classList.contains("demo-player"))return;const px=v=>pars
   stepnav:{url:'StepNav · 전국 복지',img:'img/stepnav-national.webp',keepHero:true},
   mapi:{img:'img/mapi-monitor.png'},
   simbly:{url:'simbly · GPU 체험',img:'img/simbly-gpu-landscape.jpg',alt:'숲길을 움직이며 화면의 부드러움을 비교하는 Simbly GPU 체험',keepHero:true},
-  aquadex:{url:'aquadex · 실제 운영 담수 수조',img:'img/aquadex-live-freshwater.webp',mobile:'img/aquadex-live-freshwater-mobile.webp',alt:'실제 운영 중인 Aquadex 담수 수조에서 수초와 바위 사이를 움직이는 게, 가재와 새우',keepHero:true},
-  tripick:{trio:true,imgs:[['img/tripick-phone.jpg','TRIPICK 홈 화면'],['img/tripick-detail-phone.jpg','TRIPICK 코스 상세 화면'],['img/tripick-trace-phone.jpg','TRIPICK 코스 수행 화면']]}};
+  aquadex:{url:'aquadex · 실제 운영 담수 수조',img:'img/aquadex-live-freshwater.webp',mobile:'img/aquadex-live-freshwater-mobile.webp',alt:'실제 운영 중인 Aquadex 담수 수조에서 수초와 바위 사이를 움직이는 게, 가재와 새우',keepHero:true}};
   Object.keys(W).forEach(k=>{if(P[k])P[k].cover.whole=W[k]});
   const base=window.coverHTML;
   window.coverHTML=function(p,hero,list){const w=p.cover.whole;
     if(!w||(!hero&&!list)||(hero&&w.keepHero))return base(p,hero,list);
-    if(w.imgs){const h=base({...p,cover:{...p.cover,imgs:w.imgs}},hero,list);return w.trio?h.replace('class="phones"','class="phones rd-trio"'):h}
     const c={...p.cover,img:w.img,list:w.img,hero:w.img,mobile:w.mobile};if(w.url)c.url=w.url;if(w.alt)c.alt=w.alt;
     return base({...p,cover:c},hero,list)};
   const L=document.getElementById('list-projects');if(L&&L.childElementCount){L.innerHTML='';applyFilter(curFilter)}

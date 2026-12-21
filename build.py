@@ -53,10 +53,10 @@ KO = dict(
             "공개 대상 17,491건에서 같은 사업으로 확인한 508쌍을 묶어 검색 항목 16,983건을 만들었습니다. 기간이나 지역이 다르면 각각 유지했습니다.",
             "거주 지역과 필요한 지원으로 검색하고 대상·기간·제출 서류·신청 방법을 순서대로 확인할 수 있게 했습니다.",
         ]),
-        "tripick": ("TRIPICK · 여행 코스 검증 서비스", "팀 프로젝트 · 앱·웹·백엔드 개발 및 출시 담당", "2026", [
-            "GPS 위치 기능을 제외한 앱과 웹, 백엔드를 개발하고 Android 앱을 원스토어에 출시했습니다.",
-            "TourAPI 요청을 백엔드로 모아 앱과 웹에 인증 키를 노출하지 않고, 서버 연결이 끊기면 내장 데이터를 표시하도록 했습니다.",
-            "코스 완주율·만족도·참여자 수를 추천 점수에 반영하고, 체험 체크인만 있는 리뷰는 평점 계산에서 제외했습니다.",
+        "tripick": ("TRIPICK · 전주 여행 코스 추천 서비스", "팀 프로젝트 · 앱·웹·백엔드 개발 및 출시 담당", "2026", [
+            "앱과 웹, 백엔드를 개발하고 Android 앱을 원스토어에 출시했습니다. GPS 판정은 팀원이 맡았습니다.",
+            "GPS로 확인한 방문 비율에 따라 리뷰에 가중치를 주고, 체험 기록과 제작자 본인의 리뷰는 평점에서 제외했습니다.",
+            "장소가 두 곳만 조회되던 TourAPI 요청을 법정동 코드로 바꿔 웹에서 전주 관광지와 문화시설 125곳을 확인했습니다.",
         ]),
     },
     awards=[
@@ -104,10 +104,10 @@ EN = dict(
             "Merged 508 confirmed duplicate pairs among 17,491 eligible records into 16,983 listings. Kept programs with different dates or regions separate.",
             "Built location and keyword search with a checklist for eligibility, deadlines, documents and application steps.",
         ]),
-        "tripick": ("TRIPICK · Travel Route Reviews", "Team project · App, web and backend development", "2026", [
-            "Built the mobile app, website and backend, excluding GPS tracking. Released the Android app on ONE store.",
-            "Routed TourAPI requests through the backend to keep credentials off clients. Added a fallback to bundled data when the server was unavailable.",
-            "Ranked routes by completion rate, satisfaction and participation. Excluded demo-only reviews from weighted ratings.",
+        "tripick": ("TRIPICK · Jeonju Walking Routes", "Team project · App, web and backend development", "2026", [
+            "Built the app, website and backend and released the Android app on ONE store. A teammate handled GPS verification.",
+            "Weighted reviews by the share of stops visited with GPS check-ins. Excluded demo-only reviews and ratings by route creators.",
+            "Fixed a TourAPI query that returned only two places. Switching to district codes brought back 125 attractions and cultural venues in Jeonju on the web.",
         ]),
     },
     awards=[
@@ -227,6 +227,7 @@ def render(lang, data, font_css):
         ("https://eaai-one.vercel.app/", "EAAI 데모" if ko else "EAAI demo"),
         ("https://stepnav-public-sources.vercel.app/", "StepNav 데모" if ko else "StepNav demo"),
         ("https://onesto.re/0001008195", "TRIPICK 원스토어" if ko else "TRIPICK on ONE store"),
+        ("https://tripick-retour.vercel.app/", "TRIPICK 웹" if ko else "TRIPICK web"),
     ]
 
     demo_links = "".join(
