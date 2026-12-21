@@ -1680,9 +1680,8 @@ body:has(#pop:not([hidden])) .scrim{background:#0004;-webkit-backdrop-filter:blu
 .report-preview:hover strong{text-decoration:underline;text-underline-offset:4px}
 .report-slide figcaption{margin-top:5px}
 
-/* 모바일에서는 미리보기 영역만 자르고, 확대 화면은 원본 비율을 유지합니다. */
+/* 목록과 상세 미리보기에만 자르기를 적용합니다. 홈은 전체 화면을 유지합니다. */
 @media(max-width:700px){
- #v-home .rd-slide .rd-cover :is(.browser,.screen) img{object-fit:cover;object-position:center top}
  :is(#list-projects .wc .cover,#v-detail .d-cover):has(>.browser){
    grid-template:minmax(0,1fr)/minmax(0,1fr);min-width:0;aspect-ratio:3/2
  }

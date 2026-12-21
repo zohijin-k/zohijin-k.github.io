@@ -22,10 +22,33 @@ try{
     await page.route(/^https?:/,route=>route.fulfill({status:204}));
     const base=pathToFileURL('index.html').href;
     for(const view of ['home','about','projects']){
+      if(view==='home' && width<=700)await page.emulateMedia({reducedMotion:'reduce'});
       await page.goto(base+'#'+view);
       const root=page.locator('#v-'+view);
       await root.waitFor({timeout:5000});
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),view+' overflow at '+width);
+      if(view==='home' && width<=700){
+        const slides=root.locator('.rd-slide');
+        assert.equal(await slides.count(),Object.keys(pages).length);
+        for(let i=0;i<await slides.count();i++){
+          await root.locator('.rd-dots button').nth(i).click();
+          const slide=slides.nth(i);
+          await slide.waitFor({state:'visible',timeout:3000});
+          const images=slide.locator('img');
+          assert.ok(await images.count());
+          for(const img of await images.all()){
+            await img.evaluate(el=>el.decode());
+            const ok=await img.evaluate(el=>{
+              const r=el.getBoundingClientRect(), frame=el.closest('.rd-cover').getBoundingClientRect();
+              return r.width>0 && r.height>0 && r.left>=frame.left-1 && r.right<=frame.right+1 &&
+                r.top>=frame.top-1 && r.bottom<=frame.bottom+1 &&
+                (!el.closest('.browser,.screen') || getComputedStyle(el).objectFit==='contain');
+            });
+            assert.ok(ok,'clipped home slide '+await slide.getAttribute('href')+' at '+width);
+          }
+        }
+        await page.emulateMedia({reducedMotion:'no-preference'});
+      }
       if(view==='projects'){
         const routes=await root.locator('.wc-link').evaluateAll(links=>links.map(a=>a.hash.slice(1)));
         assert.deepEqual(new Set(routes),new Set(Object.keys(pages)));
