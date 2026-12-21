@@ -14,8 +14,8 @@ const pages={
   eaai:'추천 결과를 다시 확인하는 방법'
 };
 try{
-  for(const width of [390,1280]){
-    const page=await browser.newPage({viewport:{width,height:844},colorScheme:'light'});
+  for(const [width,colorScheme] of [[360,'dark'],[390,'light'],[768,'dark'],[1280,'light'],[1440,'dark']]){
+    const page=await browser.newPage({viewport:{width,height:844},colorScheme});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     // Avoid analytics, external fonts and actual media playback in CI.
@@ -45,8 +45,11 @@ try{
         assert.match(await links.innerText(),/^StepNav\b/);
         const switches=detail.locator('.preview-theme');
         assert.equal(await switches.count(),2);
+        const startsDark=colorScheme==='dark';
+        const darkImages=detail.locator('.cs-tour img[src^="img/dark/"]');
+        assert.equal(await darkImages.count(),startsDark?9:0);
         await switches.first().click();
-        assert.equal(await detail.locator('.cs-tour img[src^="img/dark/"]').count(),9);
+        assert.equal(await darkImages.count(),startsDark?0:9);
         for(const [selector,counts] of [['.grouped-tour',[3,2]],['.policy-tour',[1,1,1,1]]]){
           const tour=detail.locator(selector);
           for(const [i,count] of counts.entries()){
@@ -57,7 +60,7 @@ try{
             await zoom.click();
             const photos=page.locator('#lb:not([hidden]) .lb-photo img');
             assert.equal(await photos.count(),count);
-            assert.equal(await photos.evaluateAll(list=>list.every(img=>img.src.includes('/img/dark/'))),true);
+            assert.equal(await photos.evaluateAll((list,dark)=>list.every(img=>img.src.includes('/img/dark/')===dark),!startsDark),true);
             assert.ok(await photos.evaluateAll(async images=>{
               await Promise.all(images.map(img=>img.decode()));
               return images.every(img=>{
@@ -70,7 +73,7 @@ try{
           }
         }
         await switches.last().click();
-        assert.equal(await detail.locator('.cs-tour img[src^="img/dark/"]').count(),0);
+        assert.equal(await darkImages.count(),startsDark?9:0);
       }
       if(id==='syne'){
         const button=detail.getByRole('button',{name:'SYNE 데모 영상 재생'});
