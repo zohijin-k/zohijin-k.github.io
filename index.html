@@ -918,6 +918,14 @@ img,.zoom,.lb-photo{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-us
 .lb .lb-photo img{display:block;max-height:calc(100svh - 150px);max-height:100cqh;max-width:100%;border-radius:inherit}
 .lb figcaption{line-height:1.5;max-height:20svh;overflow:auto;max-width:60ch}
 .lb.doc-view .lb-stage{touch-action:none}
+.cs-tour.grouped-tour figure>.zoom{container-type:size;aspect-ratio:1.46}
+.shot-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);width:min(95cqw,calc(92cqh * var(--ratio)));aspect-ratio:var(--ratio)}
+.lb-photo .shot-strip{width:min(100cqw,calc(100cqh * var(--ratio)))}
+.cs-tour .shot-strip img,.lb .lb-photo .shot-strip img{display:block;width:100%;height:auto;min-width:0;max-height:none;border-radius:clamp(5px,1.4cqw,14px)}
+@media(max-width:760px){
+ .cs-tour.grouped-tour figure>.zoom:has(img:nth-child(2):last-child){aspect-ratio:1.12}
+ .cs-tour.grouped-tour .d-cover-hint{width:24px;height:24px}
+}
 .doc-view .lb-photo{cursor:zoom-in}
 .doc-view.magnified .lb-photo{cursor:grab}
 .doc-view.magnified .lb-photo:active{cursor:grabbing}
@@ -2358,24 +2366,28 @@ stepnav:{cat:'personal',color:'c-mint',kind:'Public Data · Web App',year:'2026'
  cover:{type:'browser',top:true,url:'StepNav',img:'img/stepnav-national.webp',hero:'img/stepnav-guide.webp',heroAlt:'전주시 면접 정장 대여의 대상과 제출 서류를 경유지로 표시한 화면',full:'img/stepnav-guide.webp',alt:'전국 복지정책 16,983건을 여섯 분야로 나눈 StepNav 지도',caption:'전주시 면접 정장 대여 정책을 선택한 화면입니다. 지원 대상과 제출 서류를 두 경유지로 표시하고, 신청 기간과 방법은 전주시에 확인하도록 안내합니다.'},
  lede:'전북도청에서 청년정책 가이드북을 내비게이션처럼 만들 수 있느냐는 질문을 받았습니다. 전주에서 면접을 앞둔 청년이라면 사업명을 몰라도 정장을 빌릴 곳을 찾을 수 있어야 합니다. 그래서 지역과 필요한 지원을 입력하면 다음에 확인할 일을 보여 주는 서비스를 만들었습니다.',
  meta:[['역할','1인 기획 · 데이터 수집과 정제 · 검색 및 지도 개발 · 배포'],['공개 범위','전국 복지 16,983건 중 전국 청년 2,961건, 그중 전북 140건 (2026. 12. 21. 수집 기준)'],['기술','Python, Node.js, JavaScript, SVG, Playwright, GitHub Actions, Vercel Functions·Blob']],
- links:[['전국 복지','https://stepnav-public-sources.vercel.app/'],['전국 청년','https://stepnav-public-sources.vercel.app/youth.html'],['전북 청년','https://stepnav-public-sources.vercel.app/jeonbuk.html'],['기술 기록',STEPNAV_CODE+'/blob/main/docs/STEPNav_PORTFOLIO.md'],['GitHub',STEPNAV_CODE]],
+ links:[['StepNav','https://stepnav-public-sources.vercel.app/']],
  summary:[
   ['정책을 찾는 말','‘면접옷’으로 검색해도 ‘면접 정장’이 들어간 공고를 찾습니다. 시·군을 고르면 도 공통 정책도 함께 봅니다.'],
   ['중복을 묶는 기준','기관과 사업명이 같더라도 기간이나 지역이 다르면 따로 남깁니다. 두 공고를 묶을 때는 양쪽 원문 링크를 보존합니다.'],
   ['신청 준비와 실제 접수','대상·기간·서류·방법 중 확인할 수 있는 항목을 경로로 만듭니다. 기관에 직접 신청한 뒤 접수와 결과를 기록할 수 있습니다.']],
  secs:[
-  {l:'Shots',h:'전주에서 면접 정장을 빌리려면',tourClass:'photo-tour policy-tour',tour:[
-   {label:'지역 선택',group:[['img/stepnav-youth-phone.webp','전국 청년정책 2,961건을 분야별로 탐색하는 화면'],['img/stepnav-region-phone.webp','전북특별자치도에서 전주시를 고르는 지역 선택창'],['img/stepnav-results-phone.webp','면접 정장 검색 결과에 온통청년과 복지로의 두 기록이 보이는 화면']],title:'전북특별자치도에서 전주시를 고르고 ‘면접 정장’을 검색합니다.',cap:'두 출처의 사업명이 비슷하지만 같은 회차라고 확정할 수 없어 각각 표시했습니다.'},
+  {l:'Web',h:'웹에서 전주 면접 정장 대여 찾기',tourClass:'photo-tour policy-tour',tour:[
+   {label:'지역 선택',src:'img/stepnav-region.webp',title:'전국 청년에서 전북특별자치도와 전주시를 선택합니다.',cap:'시·군·구를 고르면 해당 지역과 도 공통 정책을 함께 확인할 수 있습니다.'},
    {label:'전북 지도',src:'img/stepnav-regional.webp',title:'전북 청년정책 140건을 다섯 분야로 나눴습니다.',cap:'지도에서 일자리, 교육·직업훈련, 주거 등 원하는 분야를 고르면 해당 정책만 볼 수 있습니다.'},
+   {label:'검색 결과',src:'img/stepnav-results.webp',title:'전주시에서 ‘면접 정장’을 검색한 결과입니다.',cap:'온통청년과 복지로에 비슷한 공고가 있지만 같은 회차인지 확인할 수 없어 따로 보여 줍니다.'},
+   {label:'경로 저장',src:'img/stepnav-saved.webp',title:'나의 경로에서 다음 할 일을 확인합니다.',cap:'지원 대상 확인을 마친 뒤에는 제출 서류부터 이어서 준비할 수 있습니다.'}]},
+  {l:'Mobile',h:'모바일에서 지역 선택과 경로 저장',tourClass:'photo-tour grouped-tour',tour:[
+   {label:'지역 선택',group:[['img/stepnav-youth-phone.webp','전국 청년정책 2,961건을 분야별로 탐색하는 화면'],['img/stepnav-region-phone.webp','전북특별자치도에서 전주시를 고르는 지역 선택창'],['img/stepnav-results-phone.webp','면접 정장 검색 결과에 온통청년과 복지로의 두 기록이 보이는 화면']],title:'전북특별자치도에서 전주시를 고르고 ‘면접 정장’을 검색합니다.',cap:'두 출처의 사업명이 비슷하지만 같은 회차라고 확정할 수 없어 각각 표시했습니다.'},
    {label:'경로 저장',group:[['img/stepnav-docs-phone.webp','지원 대상 확인을 마치고 제출 서류 단계에 도착한 지도'],['img/stepnav-saved-phone.webp','나의 경로에 다음 할 일로 제출 서류 확인이 표시된 화면']],title:'다음에 돌아오면 서류 확인부터 이어갑니다.',cap:'개인 상황과 진행 기록은 현재 브라우저에 저장합니다. 다른 기기와 자동으로 동기화되지는 않습니다.'}]},
   {l:'Data',h:'원자료 20,162건에서 검색 항목 16,983건까지',p:['정부24, 복지로 중앙·지자체, 온통청년의 네 API를 연결했습니다. 각 기관이 쓰는 정책 번호와 날짜 형식이 달라 원문을 추적할 식별자와 검색용 공통 항목을 분리했습니다.'],
    steps:[['수집과 정규화','Python으로 JSON과 XML을 읽고 출처와 정책 번호를 조합했습니다. 제목, 소관 기관, 지역, 기간, 연령을 같은 형식으로 변환했습니다.'],['공개 대상 선별','마감과 오류 등을 확인한 뒤 정부24 10,064건, 복지로 중앙 457건, 지자체 4,821건, 온통청년 2,149건의 원문 ID를 남겼습니다.'],['중복 대조','공개본에 남은 원문 17,491건 중 정부24와 복지로에서 같은 사업으로 확인한 508쌍을 한 번씩 집계했습니다. 온통청년의 자료는 같은 출처 안에서 공개 항목이 일치할 때만 합쳤습니다.'],['배포와 검색','공개 필드만 추출한 파일의 SHA-256을 빌드와 브라우저에서 확인합니다. 사용자가 입력한 검색어와 나이는 브라우저 안에서 처리합니다.']]},
-  {l:'Feedback',h:'신청 기록은 기기에 두고 별점만 집계했습니다',p:['복지제도 상세에서 별 다섯 개 중 하나를 누르면 평균과 참여 수가 바뀝니다. 같은 브라우저에서 점수를 바꾸거나 취소해도 참여 수가 중복으로 늘지 않도록 정책마다 별도의 임의 키를 사용했습니다.','서로 다른 사람이 동시에 평가하면 나중에 저장한 점수가 먼저 저장한 점수를 덮어쓸 수 있습니다. Vercel Blob의 버전 값(ETag)을 확인해 변경이 있으면 최신 자료를 다시 읽어 반영합니다. 로그인 없이 참여할 수 있어 참여 수는 실명 기준의 인원과 다를 수 있습니다.']},
+  {l:'Feedback',h:'신청 기록은 기기에 두고 별점만 집계했습니다',p:['정책 상세에서 로그인 없이 별점을 매길 수 있습니다. 참여 건수는 바로 표시하고 평균은 평가가 5건 이상일 때만 공개합니다. 별점은 검색이나 추천 순위에 반영하지 않습니다. 같은 브라우저에서 점수를 바꾸거나 취소해도 참여 수가 중복으로 늘지 않도록 정책마다 별도의 임의 키를 사용했습니다.','서로 다른 사람이 동시에 평가하면 나중에 저장한 점수가 먼저 저장한 점수를 덮어쓸 수 있습니다. Vercel Blob의 버전 값(ETag)을 확인해 변경이 있으면 최신 자료를 다시 읽어 반영합니다. 로그인 없이 참여할 수 있어 참여 수는 실명 기준의 인원과 다를 수 있습니다.']},
   {l:'Decisions',h:'가이드북 418건과 공개 지도 140건의 차이',p:['가이드북에는 사업이 연간 계획으로 실리지만 기관 공고는 회차마다 바뀝니다. 책자에서 찾은 사업에 다른 회차의 마감일을 붙이면 잘못된 신청 안내가 될 수 있습니다.','로컬에서 책자 쪽수와 항목 번호로 사업 418건을 구분하고, 그중 81개 사업에 관련 기관 자료 98건을 연결해 대조했습니다. 공개 지도는 네 API에서 전북 소관 청년정책으로 분류한 140건으로 구성했습니다.']},
   {l:'Troubleshooting',h:'배포 환경에서 발견한 두 가지 오류',trouble:[
    {t:'새로고침 직후 펼친 카드가 닫히는 문제',prob:'WebKit에서 저장한 경로를 열면 잠시 뒤 카드가 닫혔습니다.',cause:'기기에서 읽은 저장 카드를 먼저 그린 뒤 최신 자료가 도착하면 카드 전체를 교체했습니다.',fix:'카드와 제목 요소를 유지하고 바뀐 내용만 갱신해 열린 상태와 키보드 초점을 보존했습니다.',verify:'Playwright로 데이터 응답을 보류하고 카드를 먼저 연 뒤, 응답을 재개해도 상세 내용이 보이는지 확인했습니다.'},
    {t:'작은 화면에서 지도 한 칸이 사라지는 문제',prob:'Linux Chromium의 320px 화면에서 전북 지도 버튼이 다섯 개 중 네 개만 보였습니다.',cause:'글꼴에 따라 ‘교육·직업훈련’이 넓어지면서 옆 칸과 겹쳤고, 충돌 처리 코드가 버튼을 숨겼습니다.',fix:'아래 세 칸의 폭을 30%, 40%, 30%로 배정하고 글자가 칸보다 길 때만 가로 폭을 조정했습니다.',verify:'글자 간격을 강제로 넓힌 상태에서도 다섯 분야가 모두 보이고 서로 겹치지 않는지 검사했습니다.'}]},
-  {l:'Validation',h:'검증 범위와 남은 과제',p:['2026년 12월 21일 로컬에서 Node.js 테스트 166건, 별도 백엔드 테스트 29건, 브라우저 테스트 49건, 전북 가이드북 테스트 5건이 통과했습니다. 구현과 검증에 AI 코딩 도구를 활용했습니다.','공개본은 검토를 거쳐 갱신합니다. 자료에 연령이나 지역이 맞더라도 실제 자격과 접수 여부는 담당 기관에서 확인해야 합니다. 이용자의 신청 성공률은 아직 측정하지 않았습니다.']}
+  {l:'Validation',h:'검증 범위와 남은 과제',p:['2026년 12월 21일 로컬에서 Node.js 테스트 168건, 별도 백엔드 테스트 29건, 브라우저 테스트 49건, 전북 가이드북 테스트 5건이 통과했습니다. 구현과 검증에 AI 코딩 도구를 활용했습니다.','공개본은 검토를 거쳐 갱신합니다. 자료에 연령이나 지역이 맞더라도 실제 자격과 접수 여부는 담당 기관에서 확인해야 합니다. 이용자의 신청 성공률은 아직 측정하지 않았습니다.']}
  ]},
 haenggan:{cat:'personal',color:'c-sage',kind:'Social Reading',year:'2026',scope:'Personal',title:'행간',sub:'함께 읽는 전자책 서비스',
  desc:'읽은 위치까지만 친구의 밑줄과 메모가 공개되는 함께 읽기 서비스',
@@ -2642,6 +2654,9 @@ deps:`<div class="income-case" role="group" aria-label="두배적금 소득 판�
 const GALLERY_SIZES={
   'img/stepnav-national.webp':[1920,1200],
   'img/stepnav-regional.webp':[1920,1200],
+  'img/stepnav-region.webp':[1920,1200],
+  'img/stepnav-results.webp':[1920,1200],
+  'img/stepnav-saved.webp':[1920,1200],
   'img/stepnav-guide.webp':[1920,1200],
   'img/stepnav-results-phone.webp':[780,1688],
   'img/stepnav-docs-phone.webp':[780,1688],
@@ -2780,11 +2795,19 @@ function shotButton(src,caption,hint=true){
  const content=notes?`<span class="shot-canvas" style="--shot-ratio:${GALLERY_SIZES[src].join('/')}">${img}${notes}</span>`:img;
  return `<button class="zoom" type="button" data-src="${src}" data-cap="${esc(caption)}" aria-label="${esc(caption)} 크게 보기">${content}${hint?zoomHint:''}</button>`;
 }
+function groupedShots(group,title){
+ const [width,height]=GALLERY_SIZES[group[0][0]];
+ const gap=.02;
+ const ratio=width*group.length/height/(1-gap*(group.length-1));
+ const images=group.map(([url,alt])=>`<img src="${url}" ${gallerySize(url)} loading="lazy" decoding="async" draggable="false" alt="${esc(alt)}">`).join('');
+ return `<button class="zoom" type="button" data-cap="${esc(title)}" aria-label="${esc(title)} 화면 ${group.length}장 함께 크게 보기">
+   <span class="shot-strip" style="--ratio:${ratio};--gap:${gap*100}%">${images}</span>${zoomHint}</button>`;
+}
 function tourHTML(items,name,cls=''){
  const pill='<span class="tour-pill" aria-hidden="true"></span>';
  const labels=items.map(({label},i)=>`<button type="button" data-slide="${i}" aria-current="${i===0}">${i===0?pill:''}<span class="tour-text">${esc(label)}</span></button>`).join('');
  const slides=items.map(({src,title,cap,group,layout},i)=>{
-   const content=group?`<div class="tour-set">${group.map(([url,desc])=>shotButton(url,desc)).join('')}</div>`:shotButton(src,title);
+   const content=group&&cls.includes('grouped-tour')?groupedShots(group,title):group?`<div class="tour-set">${group.map(([url,desc])=>shotButton(url,desc)).join('')}</div>`:shotButton(src,title);
    return `<figure class="${layout||''}"${i?' hidden':''}>${content}
      <figcaption><strong>${esc(title)}</strong>${cap?`<span>${esc(cap)}</span>`:''}</figcaption></figure>`;
  }).join('');
@@ -2975,8 +2998,8 @@ for(const action of ['contextmenu','dragstart']){
  const points=new Map();
  let last,scale=1,x=0,y=0,tap=null;
  function paint(){
-   const dx=Math.max(0,(img.offsetWidth*scale-stage.clientWidth)/2);
-   const dy=Math.max(0,(img.offsetHeight*scale-stage.clientHeight)/2);
+   const dx=Math.max(0,(photo.offsetWidth*scale-stage.clientWidth)/2);
+   const dy=Math.max(0,(photo.offsetHeight*scale-stage.clientHeight)/2);
    x=Math.max(-dx,Math.min(dx,x));y=Math.max(-dy,Math.min(dy,y));
    photo.style.transform=scale===1?'':'translate('+x+'px,'+y+'px) scale('+scale+')';
    if(lb.classList.contains('magnified')!==(scale>1)){
@@ -2994,7 +3017,7 @@ for(const action of ['contextmenu','dragstart']){
  }
  function close(){
    if(lb.hidden)return;
-   lb.hidden=true;reset();photo.querySelector('.shot-notes')?.remove();img.removeAttribute('src');setInert(false);
+   lb.hidden=true;reset();photo.replaceChildren(img);img.removeAttribute('src');setInert(false);
    document.documentElement.style.overflow='';
    if(last?.isConnected)last.focus({preventScroll:true});
  }
@@ -3009,12 +3032,20 @@ for(const action of ['contextmenu','dragstart']){
  document.addEventListener('click',e=>{
    const z=e.target.closest('.zoom');if(!z)return;
    last=z;setInert(true,lb);
-   const doc=/^img\/(docai-|mapi-|speakup-)/.test(z.dataset.src);
+   const strip=z.querySelector('.shot-strip');
+   const doc=!!strip||/^img\/(docai-|mapi-|speakup-|stepnav-)/.test(z.dataset.src);
    photo.querySelector('.shot-notes')?.remove();
    const notes=z.querySelector('.shot-notes');
    if(notes) photo.append(notes.cloneNode(true));
    lb.classList.toggle('doc-view',doc);toggle.hidden=!doc;
-   img.alt=caption.textContent=z.dataset.cap;img.src=z.dataset.src;
+   caption.textContent=z.dataset.cap;
+   if(strip){
+     const copy=strip.cloneNode(true);
+     copy.querySelectorAll('img').forEach(el=>el.loading='eager');
+     photo.replaceChildren(copy);
+   }else{
+     img.alt=z.dataset.cap;img.src=z.dataset.src;
+   }
    document.documentElement.style.overflow='hidden';lb.hidden=false;
    caption.scrollTop=0;reset();exit.focus({preventScroll:true});
  });
@@ -3033,7 +3064,7 @@ for(const action of ['contextmenu','dragstart']){
  stage.addEventListener('pointerdown',e=>{
    if(toggle.hidden||e.button!==0||points.size>=2)return;
    const p=locationInStage(e);points.set(e.pointerId,p);
-   tap=points.size===1?{...p,photo:e.target===img}:null;
+   tap=points.size===1?{...p,photo:photo.contains(e.target)}:null;
    stage.setPointerCapture(e.pointerId);
  });
  stage.addEventListener('pointermove',e=>{

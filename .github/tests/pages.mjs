@@ -3,6 +3,7 @@ import {pathToFileURL} from 'node:url';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
 const browser=await chromium.launch({channel:'chrome'});
 const pages={
+  stepnav:'모바일에서 지역 선택과 경로 저장',
   aquadex:'표본 정보와 사진을 함께 저장하는 방법',
   syne:'재생 중단과 복구',
   speakup:'근삿값',
@@ -24,6 +25,33 @@ try{
       await detail.getByText(copy,{exact:false}).first().waitFor({state:'attached',timeout:4000});
       assert.equal(await detail.locator('iframe').count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow at '+width);
+      if(id==='stepnav'){
+        const links=detail.locator('.d-meta a');
+        assert.equal(await links.count(),1);
+        assert.equal(await links.getAttribute('href'),'https://stepnav-public-sources.vercel.app/');
+        assert.match(await links.innerText(),/^StepNav\b/);
+        for(const [selector,counts] of [['.grouped-tour',[3,2]],['.policy-tour',[1,1,1,1]]]){
+          const tour=detail.locator(selector);
+          for(const [i,count] of counts.entries()){
+            await tour.locator('[data-slide]').nth(i).click();
+            const zoom=tour.locator('figure:not([hidden]) .zoom');
+            assert.equal(await zoom.count(),1);
+            assert.equal(await zoom.locator('img').count(),count);
+            await zoom.click();
+            const photos=page.locator('#lb:not([hidden]) .lb-photo img');
+            assert.equal(await photos.count(),count);
+            assert.ok(await photos.evaluateAll(async images=>{
+              await Promise.all(images.map(img=>img.decode()));
+              return images.every(img=>{
+                const r=img.getBoundingClientRect();
+                return r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1;
+              });
+            }));
+            await page.keyboard.press('Escape');
+            assert.ok(await zoom.evaluate(el=>el===document.activeElement));
+          }
+        }
+      }
       if(id==='syne'){
         const button=detail.getByRole('button',{name:'SYNE 데모 영상 재생'});
         await button.click({timeout:3500});
