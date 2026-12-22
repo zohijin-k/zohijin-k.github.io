@@ -1067,18 +1067,19 @@ body:has(#pop:not([hidden])) #navlinks>[data-contact]{color:var(--fg)}
   #navlinks{
     --left-gap:max(16px,env(safe-area-inset-left,0px));
     --right-gap:max(16px,env(safe-area-inset-right,0px));
-    --dock-width:min(330px,calc(100% - var(--left-gap) - var(--right-gap)));
-    position:fixed;inset:auto var(--right-gap) var(--dock-edge) var(--left-gap);
+    --dock-area:calc(100% - var(--left-gap) - var(--right-gap));
+    --dock-width:min(330px,var(--dock-area));
+    /* 펼친 메뉴의 왼쪽 끝을 고정하고 오른쪽 끝만 움직입니다. */
+    --dock-left:calc(var(--left-gap) + (var(--dock-area) - var(--dock-width)) / 2);
+    position:fixed;inset:auto auto var(--dock-edge) var(--dock-left);
     width:var(--dock-width);
-    height:var(--dock-height);margin-inline:auto;padding-block:1px;
+    height:var(--dock-height);padding-block:1px;
     box-shadow:var(--glass-shadow),0 6px 24px var(--shade)
   }
-  /* 좌우 테두리와 여백 10px을 빼고 세 탭의 폭만큼 오른쪽을 좁혀 홈 중심을 고정합니다. */
   #navlinks>a{justify-self:center;width:100%;height:100%;min-height:44px}
   #navlinks>a[data-v="home"]{min-width:calc(var(--dock-height) - 2px);z-index:1}
   #navlinks>a svg{flex:none}
   #navlinks.dock-compact{
-    right:calc(var(--right-gap) + (var(--dock-width) - 10px) * .75);
     width:var(--dock-height);padding-inline:calc(var(--dock-height) / 2 - 1px);
     --dock-opacity:88%
   }
@@ -1122,7 +1123,7 @@ body:has(#pop:not([hidden])) #navlinks>[data-contact]{color:var(--fg)}
   @media(max-width:900px){
     #navlinks{
       --fold:360ms cubic-bezier(.24,.76,.2,1);
-      transition:width var(--fold),right var(--fold),padding-inline var(--fold),background-color 180ms
+      transition:width var(--fold),padding-inline var(--fold),background-color 180ms
     }
     #navlinks::before{transition:transform var(--slide),opacity 160ms ease 65ms}
     #navlinks.dock-compact::before{transition-delay:0s}
