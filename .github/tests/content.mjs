@@ -10,6 +10,8 @@ for(const lang of ['ko','en']){
   const file='cv-'+lang+'.pdf';
   const pdf=readFileSync(file);
   assert(pdf.equals(readFileSync('files/'+file)),file+' link aliases differ');
+  assert(pdf.includes('https://onesto.re/0001008195'),file+' missing TRIPICK store link');
+  assert(!pdf.includes('tripick-retour.vercel.app'),file+' still links to the TRIPICK web demo');
   for(const id of ids) assert(pdf.includes('https://zohijin-k.github.io/#'+id),file+' missing link to '+id);
 }
 const cv=readFileSync('build.py','utf8');
