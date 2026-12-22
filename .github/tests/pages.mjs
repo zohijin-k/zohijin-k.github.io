@@ -79,7 +79,8 @@ try{
         assert.equal(await tour.locator('.report-preview').getAttribute('href'),'files/eaai-kimchi-report.pdf');
       }
       if(id==='tripick'){
-        assert.equal(await detail.locator('.d-meta a[href="https://tripick-retour.vercel.app/"]').count(),1);
+        assert.equal(await detail.locator('a[href*="tripick-retour.vercel.app"]').count(),0);
+        assert.equal(await detail.locator('.d-meta a[href="https://onesto.re/0001008195"]').count(),1);
         assert.doesNotMatch(await detail.locator('.lede').innerText(),/[?？]/);
         assert.equal(await detail.locator('[data-slide]').count(),0);
         const cover=detail.locator('.d-cover');
