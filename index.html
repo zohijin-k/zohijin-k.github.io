@@ -1065,24 +1065,36 @@ body:has(#pop:not([hidden])) #navlinks>[data-contact]{color:var(--fg)}
   }
   body{padding-bottom:var(--dock-space)}
   #navlinks{
-    position:fixed;inset:auto max(16px,env(safe-area-inset-right,0px)) var(--dock-edge) max(16px,env(safe-area-inset-left,0px));
-    width:auto;max-width:330px;height:var(--dock-height);margin-inline:auto;padding-block:1px;
+    --left-gap:max(16px,env(safe-area-inset-left,0px));
+    --right-gap:max(16px,env(safe-area-inset-right,0px));
+    --dock-width:min(330px,calc(100% - var(--left-gap) - var(--right-gap)));
+    position:fixed;inset:auto var(--right-gap) var(--dock-edge) var(--left-gap);
+    width:var(--dock-width);
+    height:var(--dock-height);margin-inline:auto;padding-block:1px;
     box-shadow:var(--glass-shadow),0 6px 24px var(--shade)
   }
-  #navlinks>a{height:100%;min-height:44px}
+  /* 좌우 테두리와 여백 10px을 빼고 세 탭의 폭만큼 오른쪽을 좁혀 홈 중심을 고정합니다. */
+  #navlinks>a{justify-self:center;width:100%;height:100%;min-height:44px}
+  #navlinks>a[data-v="home"]{min-width:calc(var(--dock-height) - 2px);z-index:1}
+  #navlinks>a svg{flex:none}
+  #navlinks.dock-compact{
+    right:calc(var(--right-gap) + (var(--dock-width) - 10px) * .75);
+    width:var(--dock-height);padding-inline:calc(var(--dock-height) / 2 - 1px);
+    --dock-opacity:88%
+  }
+  #navlinks.dock-compact::before{opacity:0}
+  #navlinks.dock-compact>a:not([data-v="home"]){opacity:0;scale:.54;pointer-events:none}
+  #navlinks.dock-compact>a[data-v="home"]{color:var(--fg)}
+  #navlinks.dock-compact>a[data-v="home"] svg{stroke-width:2.1}
+  body:has(#navlinks.dock-compact) .detail-list:not(:focus-visible){opacity:0;pointer-events:none}
   #navlinks>a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #navlinks svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
   body:not(:has(#pop:not([hidden]))) #navlinks a[aria-current] svg,
   body:has(#pop:not([hidden])) #navlinks [data-contact] svg{stroke-width:2.15}
   .detail-list{bottom:var(--dock-space);animation:none}
   .detail-list:not(.scroll-visible,.at-end,:focus-visible,:active){opacity:0;pointer-events:none}
-  body.dock-hidden #navlinks:not(:has(:focus-visible)){
-    translate:0 calc(100% + var(--dock-edge));opacity:0;pointer-events:none
-  }
   @media(prefers-reduced-motion:no-preference){
     .detail-list{transition:opacity .16s ease,scale .18s ease}
-    #navlinks{transition:translate .24s cubic-bezier(.22,1,.36,1),opacity .18s ease}
-    #navlinks:has(:focus-visible){transition:none}
   }
   @media(max-height:500px){
     :root{--dock-edge:max(6px,env(safe-area-inset-bottom,0px))}
@@ -1107,6 +1119,22 @@ body:has(#pop:not([hidden])) #navlinks>[data-contact]{color:var(--fg)}
   #filters button{transition:color 160ms}
   #navlinks>a:active{scale:.96}
   #navlinks::before{transition:transform var(--slide)}
+  @media(max-width:900px){
+    #navlinks{
+      --fold:360ms cubic-bezier(.24,.76,.2,1);
+      transition:width var(--fold),right var(--fold),padding-inline var(--fold),background-color 180ms
+    }
+    #navlinks::before{transition:transform var(--slide),opacity 160ms ease 65ms}
+    #navlinks.dock-compact::before{transition-delay:0s}
+    #navlinks>a:not([data-v="home"]){
+      transition:opacity 160ms ease 65ms,scale 260ms ease 35ms,color 160ms
+    }
+    #navlinks.dock-compact>a:not([data-v="home"]){
+      transition:opacity 150ms ease-out,scale 190ms ease-in
+    }
+    #navlinks:has(:focus-visible),#navlinks:has(:focus-visible)::before,
+    #navlinks:has(:focus-visible)>a:not([data-v="home"]){transition:none}
+  }
   ::view-transition-group(*){animation-duration:160ms;animation-timing-function:ease-out}
   ::view-transition-old(site-menu){display:none}
   ::view-transition-new(site-menu){animation:none}
@@ -1586,8 +1614,7 @@ html:has(#pop:not([hidden])){overflow:hidden}
   width:min(436px,calc(100% - 32px));max-height:calc(100dvh - 32px);
   padding:20px 28px 14px;overflow:auto;overscroll-behavior:contain;
   border:1px solid var(--edge);border-radius:26px;
-  background:radial-gradient(ellipse 72% 50% at 100% 0%,color-mix(in srgb,var(--ink-b) 11%,transparent),transparent),
-    radial-gradient(ellipse 90% 54% at 10% -6%,color-mix(in srgb,var(--ink-a) 14%,transparent),transparent),var(--surface);
+  background:var(--surface);
   box-shadow:0 20px 72px #10152326,0 3px 12px #1015230c
 }
 .pop-h,.mail-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1613,9 +1640,10 @@ html:has(#pop:not([hidden])){overflow:hidden}
 .contact-links a:hover small,.contact-links a:hover .arrow{color:var(--fg)}
 @media(max-width:600px) and (min-height:501px){
   #pop{
-    width:100%;bottom:0;top:auto;translate:-50% 0;
-    max-height:calc(100dvh - 16px);padding:18px 22px max(14px,env(safe-area-inset-bottom));
-    border-radius:26px 26px 0 0;border-bottom:0
+    --inset:max(10px,env(safe-area-inset-bottom));
+    width:calc(100% - 20px);bottom:var(--inset);top:auto;translate:-50% 0;
+    max-height:calc(100dvh - var(--inset) - 16px);padding:16px clamp(15px,5vw,22px) 12px;
+    border-radius:30px
   }
   .mail-actions{margin-top:10px}
 }
@@ -1625,8 +1653,45 @@ html:has(#pop:not([hidden])){overflow:hidden}
   #pop [role="status"]{min-height:22px}
   .contact-links a{min-height:46px}
 }
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  /* 배경 필터가 생략돼도 뒤쪽 글자가 연락처에 겹치지 않게 합니다. */
+  body:has(#pop:not([hidden])) :where(main,footer,.cat-seat,.logo,.nav-theme,#navlinks){filter:blur(5px)}
+  #scrim{background:rgba(12,16,26,.24);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #pop{
+    --line:color-mix(in srgb,var(--fg) 13%,transparent);
+    --secondary:color-mix(in srgb,var(--fg) 78%,transparent);
+    background:color-mix(in srgb,var(--surface) 85%,transparent);
+    -webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);
+    border-color:var(--lens);
+    box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px var(--edge),
+      inset 0 0 12px #ffffff0d,0 12px 44px #080d1c2b,0 2px 6px var(--shade)
+  }
+  #pop .pop-x{background:var(--glass);box-shadow:var(--glass-shadow)}
+}
+body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
+  background-color:var(--bg);filter:url(#contact-refraction)
+}
+#pop[data-glass="webgl"]{
+  --secondary:color-mix(in srgb,var(--fg) 90%,transparent);
+  background:color-mix(in srgb,var(--surface) 61%,transparent);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 1px var(--edge),
+    inset 0 0 4px #ffffff30,0 12px 44px #080d1c24,0 2px 6px var(--shade)
+}
+/* 테두리만 투명하게 남기고 글자 아래는 약 88% 불투명하게 유지합니다. */
+#pop[data-glass="webgl"]::before{
+  content:"";position:absolute;inset:5px;z-index:-1;pointer-events:none;
+  border-radius:24px;background:color-mix(in srgb,var(--surface) 69%,transparent);
+  filter:blur(3px)
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  body:has(#pop:not([hidden])) :is(main,footer,.cat-seat,.logo,.nav-theme,#navlinks){filter:none}
+  #pop,#pop[data-glass]{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #pop .pop-x{background:var(--tint);box-shadow:none}
+}
 @media(prefers-reduced-motion:no-preference){
   #pop:not([hidden]){animation:contact-open .25s cubic-bezier(.2,.76,.24,1)}
+  #pop[data-glass="webgl"]:not([hidden]){animation-name:scrim-in}
   #scrim:not([hidden]){animation:scrim-in .18s ease-out}
   .pop-x,.copy,.contact-links .arrow{transition:transform .18s ease}
   .pop-x:hover,.copy:hover{transform:scale(1.04)}
@@ -1643,7 +1708,6 @@ html:has(#pop:not([hidden])){overflow:hidden}
 .nav-theme,.detail-list{background:var(--bg)}
 .nav-links,.nav-theme,.detail-list,.rd-circle{-webkit-backdrop-filter:none;backdrop-filter:none}
 #scrim{background:#10121b66;-webkit-backdrop-filter:none;backdrop-filter:none}
-#pop{background:var(--surface)}
 }
 
 #v-detail .d-cover.demo-player{padding:0;aspect-ratio:16/9;background:#10151b;position:relative}
@@ -1906,6 +1970,25 @@ html:has(#pop:not([hidden])){overflow:hidden}
 <!-- ============ DETAIL ============ -->
 <main id="v-detail" class="wrap view" hidden></main>
 
+<!-- 실제 본문에 굴절을 적용하고 연락처 텍스트는 별도 레이어에 유지합니다. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="contact-refraction" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#808000" result="neutral"/>
+      <feImage preserveAspectRatio="none" result="lens"/>
+      <feComposite in="lens" in2="neutral" operator="over" result="offsets"/>
+      <feDisplacementMap in="SourceGraphic" in2="offsets" scale="46" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+      <feGaussianBlur in="bent" stdDeviation=".7" result="polished"/>
+      <feGaussianBlur in="bent" stdDeviation="2.5" result="soft"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="frost"/>
+      <feComposite in="frost" in2="lens" operator="in" result="centre"/>
+      <feColorMatrix in="offsets" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="rim"/>
+      <feComposite in="polished" in2="rim" operator="in" result="clear"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="centre"/><feMergeNode in="clear"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+<script defer src="contact-glass.js"></script>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" hidden>
   <header class="pop-h">
     <h2 id="pop-t">Contact</h2>
@@ -2635,8 +2718,6 @@ let popReturn=null;
 const canFocus=el=>{if(!el||!document.contains(el)||el.closest('[hidden],[inert]'))return false;if(!el.getClientRects().length)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&!el.disabled};
 const setPop=o=>{const was=!pop.hidden;pop.hidden=!o;scrim.hidden=!o;
  if(o&&!was){
-   const colors=getComputedStyle(document.getElementById('rd-show'));
-   for(const name of ['--ink-a','--ink-b'])pop.style.setProperty(name,colors.getPropertyValue(name));
    pop.scrollTop=0;
    pop.querySelector('[role="status"]').textContent='';
    pop.querySelector('.copy').classList.remove('copied');
@@ -3220,15 +3301,22 @@ let lastView='',projScroll=0;
 let listObserver;
 const detailView=document.getElementById('v-detail');
 const mobileDetail=matchMedia('(max-width:900px)');
-// 작은 손가락 움직임과 페이지 끝에서 튕기는 스크롤은 무시합니다.
+// 모바일에서는 기존 홈 링크를 남기고 나머지 탭을 잠시 비활성화합니다.
+const dock=document.getElementById('navlinks');
+const secondaryTabs=dock.querySelectorAll('a:not([data-v="home"])');
 let dockAnchor=0,hideArrowTimer;
+function setCompact(compact){
+  if(dock.classList.contains('dock-compact')===compact)return;
+  dock.classList.toggle('dock-compact',compact);
+  secondaryTabs.forEach(tab=>tab.inert=compact);
+}
 function resetDock(){
   dockAnchor=Math.max(0,scrollY);
-  document.body.classList.remove('dock-hidden');
+  setCompact(false);
 }
 function updateDock(){
   if(!mobileDetail.matches||!pop.hidden||!document.getElementById('lb').hidden)return;
-  // 하단 메뉴가 접혀도 스크롤하는 동안 목록 화살표는 유지합니다.
+  // 상세 화면에서는 펼친 메뉴 위에 목록으로 돌아가는 화살표를 보여 줍니다.
   if(!detailView.hidden){
     const link=detailView.querySelector('.detail-list');
     link.classList.add('scroll-visible');
@@ -3236,16 +3324,25 @@ function updateDock(){
     hideArrowTimer=setTimeout(()=>link.classList.remove('scroll-visible'),1400);
   }
   const end=document.documentElement.scrollHeight-innerHeight,y=Math.max(0,Math.min(scrollY,end));
-  // 맨 위와 맨 아래에서는 메뉴를 다시 보여 줍니다.
-  if(y<=12||y>=end-12)return resetDock();
-  if(Math.abs(y-dockAnchor)<12)return;
-  document.body.classList.toggle('dock-hidden',y>dockAnchor);
-  dockAnchor=y;
+  if(y<=12||y>=end-12||dock.matches(':has(:focus-visible)'))return resetDock();
+  // 마지막 방향 전환 지점부터 거리를 측정합니다. 복원은 접기보다 빠르게 합니다.
+  if(dock.classList.contains('dock-compact')){
+    dockAnchor=Math.max(dockAnchor,y);
+    if(dockAnchor-y>=10)resetDock();
+  }else{
+    dockAnchor=Math.min(dockAnchor,y);
+    if(y-dockAnchor>=32){
+      dockAnchor=y;
+      setCompact(true);
+    }
+  }
 }
 window.addEventListener('scroll',updateDock,{passive:true});
 window.addEventListener('portfolio-view',resetDock);
 mobileDetail.addEventListener('change',resetDock);
-document.getElementById('navlinks').addEventListener('focusin',resetDock);
+// 터치로 홈을 누른 순간에는 메뉴가 다시 펼쳐져 클릭 위치가 바뀌지 않게 합니다.
+dock.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))resetDock()});
+window.addEventListener('keydown',e=>{if(e.key==='Tab')resetDock()});
 // 작은 화면에서는 하단 Projects 아이콘으로 보던 분류와 위치에 돌아갑니다.
 const projectsLink=document.querySelector('#navlinks [data-v="projects"]');
 function watchListLinks(){
