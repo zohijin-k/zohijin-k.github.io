@@ -38,7 +38,7 @@ KO = dict(
             "실제 서류 148건을 직접 채점해 시스템 판정과 비교한 결과 잘못된 자동 통과는 0건이었습니다. 이 표본에는 담당자 검토로 넘긴 사례도 포함했습니다.",
         ]),
         "mapi": ("MAPI · 웹 및 API 모니터링", "개인 프로젝트 · 설계 및 개발 · 로컬 운영", "2026", [
-            "웹 접근, API 상태, 공개 데이터 구조에 각각 다른 판정 기준을 적용해 6개 프로젝트의 11개 경로 중 10개를 자동 점검했습니다.",
+            "웹과 API 경로 23개 중 17개를 자동 점검하고, HTTP 상태와 응답 시간, 본문 검사 결과에 따라 다음 조치를 안내했습니다.",
             "EAAI를 점검했을 때 웹과 상태 API 모두 HTTP 200을 반환했지만, 응답 시간은 각각 369ms와 3,117ms였습니다. 두 경로를 분리해 API 지연을 확인했습니다.",
             "수동 요청과 예약 실행에 같은 호출 한도를 적용하고 PostgreSQL에 실행 권한과 만료 시각을 기록해 중복 실행을 막았습니다. 외부 API를 호출하기 전에 DB 잠금을 해제했습니다.",
             "Testcontainers로 PostgreSQL 통합 테스트를 구성하고 GitHub Actions에서 동시 실행, 호출 한도, 재시도 정책을 검증했습니다.",
@@ -89,7 +89,7 @@ EN = dict(
             "Manually compared 148 real documents with system decisions. Found no incorrect automatic approvals in this sample, which included cases deferred for manual review.",
         ]),
         "mapi": ("MAPI · Website and API Monitoring", "Solo project · Local deployment", "2026", [
-            "Automated checks for 10 of 11 endpoints across six projects. Evaluated page availability, API response times and response bodies separately.",
+            "Automated checks for 17 of 23 endpoints and guided users through failures based on HTTP status, response time and body validation.",
             "Detected a delay in EAAI’s health API that a page check alone would have missed. The page responded in 369 ms and the API in 3,117 ms, both with HTTP 200.",
             "Shared a request quota across manual and scheduled checks. Used PostgreSQL leases to prevent duplicate runs and released database locks before making network requests.",
             "Ran PostgreSQL integration tests with Testcontainers in GitHub Actions to verify concurrency controls, request limits and retry behavior.",
