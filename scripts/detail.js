@@ -159,6 +159,7 @@ const GALLERY_SIZES={
   'img/speakup-toeic-photo.webp':[1440,900],
   'img/speakup-opic-topics.webp':[1440,900],
   'img/speakup-review.webp':[1440,900],
+  'img/speakup-story-feedback.webp':[1440,900],
   'img/speakup-mobile-interview-questions.webp':[390,844],
   'img/speakup-mobile-toeic-photo.webp':[390,844],
   'img/speakup-mobile-opic-question.webp':[390,844],
