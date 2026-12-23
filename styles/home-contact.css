@@ -109,7 +109,7 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 }
 #v-home .rd-slide .rd-cover .screen img{height:100%;min-height:0;object-fit:contain}
 #v-home .rd-slide .rd-cover .screen img{background:#0c0d0f}
-/* 홈, 목록, 상세의 웹 프로젝트는 노트북 화면에 담습니다. 화면 비율을 이미지에 맞춰 빈 띠가 생기지 않게 합니다. */
+/* 홈, 목록, 상세의 웹 프로젝트는 스타라이트 색 노트북 화면에 담습니다. 화면 비율을 이미지에 맞춰 빈 띠가 생기지 않게 합니다. */
 .browser{--laptop:1.6}
 .browser:has(img:is([src="img/docai-01-overview.webp"],[src="img/aquadex-live3.webp"])){--laptop:1.5}
 .browser:has(img[src="img/mapi-monitor.webp"]){--laptop:calc(800 / 486)}
@@ -122,7 +122,7 @@ body:has(#pop:not([hidden])) nav{z-index:10}
   position:relative;width:var(--lid);max-width:none;margin:0 0 calc(var(--lid) * .034);
   padding:calc(var(--lid) * .016);overflow:visible;
   border:0;border-radius:calc(var(--lid) * .025) calc(var(--lid) * .025) 0 0;
-  background:#131417;box-shadow:inset 0 0 0 1px #5b5e66,inset 0 0 0 2px #050506
+  background:#131417;box-shadow:inset 0 0 0 1px #cfc3b0,inset 0 0 0 2px #050506
 }
 :is(#v-home .rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover)>.browser img{
   width:100%;height:auto;aspect-ratio:var(--laptop);object-fit:contain;background:var(--screen,#fff);object-position:top;border-radius:calc(var(--lid) * .009) calc(var(--lid) * .009) 0 0
@@ -135,9 +135,9 @@ body:has(#pop:not([hidden])) nav{z-index:10}
   content:"";position:absolute;top:100%;inset-inline:-4.8%;height:calc(var(--lid) * .029);
   border-radius:2px 2px calc(var(--lid) * .022) calc(var(--lid) * .022) / 2px 2px calc(var(--lid) * .02) calc(var(--lid) * .02);
   background:
-    radial-gradient(ellipse 50% 100% at 50% 0,#8d9098 82%,transparent 84%) 50% 0 / 15% 38% no-repeat,
-    linear-gradient(#fff9,transparent 22%,transparent 55%,#0004),
-    linear-gradient(90deg,#85888f,#d9dbe0 4%,#c3c5cb 50%,#d9dbe0 96%,#85888f);
+    radial-gradient(ellipse 50% 100% at 50% 0,#b3a792 82%,transparent 84%) 50% 0 / 15% 38% no-repeat,
+    linear-gradient(#fff9,transparent 22%,transparent 55%,#4a3a2238),
+    linear-gradient(90deg,#a89c88,#f1e8da 4%,#e0d5c4 50%,#f1e8da 96%,#a89c88);
   box-shadow:0 1px 2px #17192630,0 14px 26px -10px #14182850,0 34px 60px -30px color-mix(in srgb,var(--ink-a) 48%,transparent)
 }
 #v-home .rd-slide .rd-cover .rd-trio{align-items:flex-end;justify-content:space-between;gap:0;translate:none}

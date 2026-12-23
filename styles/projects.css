@@ -190,6 +190,11 @@ main.view{max-width:960px;margin-inline:auto}
 .photo-tour.single img{object-fit:cover;object-position:50% 46.5%}
 .cs-tour.photo-tour figure>.zoom{aspect-ratio:1.4}
 .cs-tour.speech-tour figure>.zoom,.cs-tour.policy-tour figure>.zoom{aspect-ratio:16/10}
+/* SpeakUp 화면은 오른쪽 아래에 실행 버튼이 있어 확대 버튼을 그림 밖에 둡니다. */
+#v-detail .cs-tour.speech-tour figure>.zoom{overflow:visible}
+.speech-tour figure>.zoom>img{border-radius:12px}
+.speech-tour figure>.zoom>.d-cover-hint{right:0;bottom:auto;top:calc(100% + 10px)}
+.speech-tour figure:has(>.zoom) figcaption{padding-right:56px}
 
 .cs-figs{display:grid;gap:20px;margin-top:22px}
 .cs-figs figure{margin:0;min-width:0}
