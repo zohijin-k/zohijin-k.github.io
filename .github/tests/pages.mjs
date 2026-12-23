@@ -52,6 +52,17 @@ try{
       if(view==='projects'){
         const routes=await root.locator('.wc-link').evaluateAll(links=>links.map(a=>a.hash.slice(1)));
         assert.deepEqual(new Set(routes),new Set(Object.keys(pages)));
+        const guide=root.locator('#project-guide');
+        assert.deepEqual(await guide.locator('a').evaluateAll(links=>links.map(a=>a.hash)),['#docai','#mapi','#eaai']);
+        assert.equal(await root.locator('#list-projects .wc-gh').count(),routes.length);
+        assert.ok(await root.locator('#list-projects .wc > p').evaluateAll(rows=>
+          rows.every(row=>row.scrollHeight<=row.clientHeight+1)
+        ),'clipped project text at '+width);
+        for(const filter of ['personal','team','awards','all']){
+          await root.locator('[data-f="'+filter+'"]').click();
+          assert.equal(await guide.isVisible(),filter==='all');
+          assert.equal(await root.locator('#list-projects .wc:visible').count(),{personal:6,team:3,awards:0,all:9}[filter]);
+        }
       }
     }
     for(const [id,copy] of Object.entries(pages)){
@@ -107,9 +118,10 @@ try{
       }
       if(id==='stepnav'){
         const links=detail.locator('.d-meta a');
-        assert.equal(await links.count(),1);
-        assert.equal(await links.getAttribute('href'),'https://stepnav-public-sources.vercel.app/');
-        assert.match(await links.innerText(),/^StepNav\b/);
+        assert.equal(await links.count(),2);
+        assert.equal(await links.first().getAttribute('href'),'https://stepnav-public-sources.vercel.app/');
+        assert.match(await links.first().innerText(),/^StepNav\b/);
+        assert.equal(await links.last().getAttribute('href'),'https://github.com/zohijin-k/StepNav');
         const switches=detail.locator('.preview-theme');
         assert.equal(await switches.count(),2);
         const startsDark=colorScheme==='dark';
