@@ -44,7 +44,7 @@ KO = dict(
             'MAPI · 웹 및 API 모니터링', '개인 프로젝트 · 설계, 개발 및 로컬 운영', '2026',
             'API 지연 발견 · 웹 369ms, 상태 API 3,117ms',
             'EAAI의 웹과 상태 API가 모두 HTTP 200을 반환했을 때 두 경로의 응답 시간을 따로 측정했습니다.', [
-                '웹과 API 경로 23개 중 17개를 자동 점검하고 HTTP 상태, 응답 시간, 본문 검사 결과에 따라 다음 조치를 안내했습니다.',
+                '웹과 API 경로 21개 중 15개를 자동 점검했습니다. 일주일간 기록한 장애 70건을 규칙으로 분류해 45건을 대상 서비스가 아닌 점검 환경 문제로 추정했습니다.',
                 '수동 요청과 예약 실행에 공통 호출 한도를 적용했습니다. PostgreSQL에 실행 권한과 만료 시각을 기록해 중복 실행을 막고 외부 API 호출 전에 잠금을 해제했습니다.',
                 'GitHub Actions에서 Testcontainers로 PostgreSQL 통합 테스트를 실행해 동시 실행, 호출 한도, 재시도 정책을 검증했습니다.',
             ]),
@@ -111,7 +111,7 @@ EN = dict(
             'MAPI · Website and API Monitoring', 'Solo project · Design, development and local deployment', '2026',
             'Detected an API delay · Web 369 ms, health API 3,117 ms',
             'Both EAAI endpoints returned HTTP 200. Timing them separately revealed an API delay that a page check alone would have missed.', [
-                'Automated checks for 17 of 23 endpoints. Recommended next steps based on HTTP status, response time and response body checks.',
+                'Automated checks for 15 of 21 endpoints. Of 70 incidents logged in a week, rule-based analysis attributed 45 to the monitoring environment, not the services.',
                 'Shared a request quota across manual and scheduled checks. Used PostgreSQL leases to prevent duplicate runs and released database locks before calling external APIs.',
                 'Ran PostgreSQL integration tests with Testcontainers in GitHub Actions to verify concurrency controls, request limits and retries.',
             ]),

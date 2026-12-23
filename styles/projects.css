@@ -88,9 +88,8 @@ main.view{max-width:960px;margin-inline:auto}
 
 /* 상세 페이지의 화면 선택 */
 .cs-tour{margin:24px 0 30px;min-width:0}
-.tour-labels{isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-bottom:14px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.tour-labels{isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin-bottom:14px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .tour-labels button{position:relative;min-width:0;min-height:40px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--secondary);font:500 16px/1.35 var(--sans);word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.speech-tour .tour-labels:has(button:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
 .tour-pill{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--tint);box-shadow:var(--glass-shadow)}
 .tour-labels button[aria-current=true]{color:var(--brand);font-weight:650}
 .tour-labels button:hover{color:var(--brand)}

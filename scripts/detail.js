@@ -122,19 +122,20 @@ const GALLERY_SIZES={
   'img/jon-position.webp':[1100,1060],
   'img/jon-strengths.webp':[1100,1034],
   'img/jon.webp':[1200,643],
-  'img/mapi-monitor-error.webp':[1440,680],
-  'img/mapi-menu-count.webp':[740,888],
+  'img/mapi-agency-fault.webp':[934,1300],
+  'img/mapi-compare.webp':[1440,929],
+  'img/mapi-config-fault.webp':[934,1360],
+  'img/mapi-menu-dot.webp':[540,464],
+  'img/mapi-mobile-detail.webp':[390,844],
+  'img/mapi-mobile-overview.webp':[390,844],
+  'img/mapi-mobile-service.webp':[390,844],
+  'img/mapi-monitor-error.webp':[1440,827],
   'img/mapi-notifications.webp':[740,502],
-  'img/mapi-signal-guide.webp':[526,632],
-  'img/mapi-source-check.webp':[1052,1364],
-  'img/mapi-source-results.webp':[1052,1620],
-  'img/mapi-v21-comparison.webp':[1440,960],
-  'img/mapi-v21-mobile-register-dark.webp':[390,844],
-  'img/mapi-v21-mobile-targets-dark.webp':[390,844],
-  'img/mapi-v21-mobile-test-dark.webp':[390,844],
-  'img/mapi-v21-records.webp':[1440,960],
-  'img/mapi-v21-desktop-targets.webp':[1366,865],
-  'img/mapi-v21-desktop-test.webp':[1366,865],
+  'img/mapi-signal-guide.webp':[1024,1136],
+  'img/mapi-source-check.webp':[934,1564],
+  'img/mapi-source-results.webp':[934,2070],
+  'img/mapi-targets.webp':[1440,929],
+  'img/mapi-test.webp':[1440,929],
   'img/prism-plan.webp':[888,416],
   'img/prism-structure.webp':[879,786],
   'img/prism-summary.webp':[878,411],
@@ -184,26 +185,17 @@ function previewSrc(src){
 // 강조 표시의 좌표는 원본 화면의 픽셀 기준입니다.
 const shotCallouts={
  'img/mapi-monitor-error.webp':[
-   [[189,317,108,202],[243,587],'① HTTP 오류'],
-   [[380,317,108,202],[434,587],'② 본문 오류']],
- 'img/mapi-v21-desktop-targets.webp':[
-   [[269,435,122,51],[565,400],'① 웹 30분마다','H400 V461 H391'],
-   [[269,622,122,51],[664,590],'② 상태 API 15분마다','H460 V614 H330 V622']],
- 'img/mapi-v21-desktop-test.webp':[
-   [[872,241,278,55],[645,267],'① 등록한 API 선택','H872'],
-   [[126,401,1114,81],[693,573],'② 조회 조건과 응답 형식','H683 V482']],
- 'img/mapi-v21-records.webp':[
-   [[150,385,428,139],[729,316],'① 비교할 두 요청 선택','H364 V385'],
-   [[1159,235,115,53],[1120,156],'② 응답 비교','H1217 V235']],
- 'img/mapi-v21-comparison.webp':[
-   [[378,353,448,39],[602,245],'① 모두 HTTP 200','V353'],
-   [[816,661,341,50],[986,803],'② 온도 타입 변경','V711']],
- 'img/mapi-v21-mobile-register-dark.webp':[
-   [[18,384,354,58],[265,366],'① 기본 주소 선택','V384']],
- 'img/mapi-v21-mobile-targets-dark.webp':[
-   [[76,575,156,48],[282,524],'② 자동 관측 주기','V570 H204 V575']],
- 'img/mapi-v21-mobile-test-dark.webp':[
-   [[250,412,123,44],[290,523],'③ JSON 요청','H311 V456']]
+   [[51,439,328,258],[215,790],'① HTTP 오류'],
+   [[388,439,327,258],[552,790],'② 본문 오류']],
+ 'img/mapi-targets.webp':[
+   [[236,474,138,56],[560,409],'① 웹 30분마다','H345 V474'],
+   [[236,693,138,56],[590,628],'② 상태 API 15분마다','H366 V693']],
+ 'img/mapi-test.webp':[
+   [[170,259,1038,58],[640,205],'① 등록한 API 선택','V259'],
+   [[68,382,1304,60],[900,490],'② 조회 조건과 응답 형식','V442']],
+ 'img/mapi-compare.webp':[
+   [[328,326,532,42],[594,250],'① 모두 HTTP 200','V326'],
+   [[850,680,350,44],[1010,840],'② 온도 타입 변경','V724']]
 };
 function shotNotes(src){
  const marks=shotCallouts[src];
@@ -385,11 +377,11 @@ function detailHTML(k){
     }
     if(s.menu&&s.notice){
       h+=`<div class="menu-proof">
-        <figure class="menu-sample">${shotButton(s.menu,'맥 메뉴 예시에서 Atlas는 HTTP 503으로 실패했고 Harbor는 620 ms로 지연됐습니다. 빨간 점 옆에는 실패 건수 1이 표시됩니다.',false)}</figure>
+        <figure class="menu-sample">${shotButton(s.menu,'맥 메뉴 예시에서 빨간 점과 함께 Atlas, Harbor 두 서비스의 확인이 필요하다고 표시합니다.',false)}</figure>
         <div class="menu-status">
           <h3>메뉴 막대<small>모의 점검 예시</small></h3>
-          <p>빨간 점 옆 숫자 1은 실패한 경로 수입니다. 응답이 느린 Harbor는 주의로 분류해 숫자에서 제외했습니다.</p>
-          <div class="menu-dots"><span style="--dot:#30bf60">정상</span><span style="--dot:#f3b923">확인 필요</span><span style="--dot:#ed4943">실패</span></div>
+          <p>아이콘의 점 색으로 전체 상태를 알립니다. 메뉴를 열면 HTTP 503으로 실패한 Atlas와 응답이 620 ms로 느린 Harbor를 확인할 수 있습니다.</p>
+          <div class="menu-dots"><span style="--dot:#30bf60">정상</span><span style="--dot:#f3b923">확인 필요</span><span style="--dot:#ed4943">실패</span><span style="--dot:#8e8e93">미연결 · 일시중지</span></div>
         </div>
         <figure class="menu-recovery">
           <h3>장애와 복구 알림<small>알림 문구 예시</small></h3>
