@@ -18,15 +18,16 @@ PROJECTS = {
     "docai": ("26-2-capstone", "Python · FastAPI · PP-OCRv5 · ONNX Runtime · PyMuPDF · React"),
     "mapi": ("MAPI", "Java 21 · Spring Boot · PostgreSQL · Testcontainers · Docker Compose"),
     "eaai": ("EAAI", "Python · FastAPI · React · TypeScript · OpenRouter"),
+    "speakup": ("SpeakUp", "Python · FastAPI · Ollama · faster-whisper · PostgreSQL"),
     "stepnav": ("StepNav", "Python · Node.js · JavaScript · Playwright"),
-    "tripick": ("tripick", "React Native · NestJS · PostgreSQL · Prisma · TourAPI"),
+    "tripick": ("tripick", "NestJS · PostgreSQL · Prisma · React Native · TourAPI"),
 }
 
 KO = dict(
     name='조이진',
     role='백엔드 · AI 서비스 개발자',
     location='전주, 대한민국',
-    summary='전북특별자치도와 협력해 두 청년지원사업의 신청·심사 시스템을 구축했습니다. 심사 담당자가 OCR 판독값을 원본과 대조하는 화면을 설계하고, 개인 프로젝트로 웹과 API를 따로 점검하는 도구를 만들었습니다.',
+    summary='전북특별자치도와 협력해 두 청년지원사업의 신청·심사 시스템 통합을 주도하고 OCR 엔진을 개발했습니다. 판독이 불확실하면 자동으로 판정하지 않고 담당자가 원본과 대조하도록 설계했습니다. 개인 개발로는 로컬 LLM의 출력을 코드로 검증하고 서버의 조회 성능과 메모리 사용을 개선했습니다.',
     education=['전북대학교', '컴퓨터인공지능학부', '2024년 입학', '2028년 8월 졸업 예정'],
     sections=['연락처', '학력', '핵심 기술', '주요 프로젝트', '주요 수상', '프로젝트 링크', '기타 프로젝트'],
     skills=['백엔드', '데이터베이스', '문서 처리', 'AI 서비스', '테스트 · 배포', '웹 · 모바일'],
@@ -54,32 +55,38 @@ KO = dict(
                 '분석마다 K-SURE 자료를 고정해 캐시가 갱신돼도 모든 국가에 같은 시점의 위험 등급을 적용했습니다.',
                 '화면과 PDF에 국가별 출처를 표시하고, LLM이 근거 없는 숫자나 후보 밖 국가를 제시하면 해당 문구를 교체했습니다.',
             ]),
+        "speakup": (
+            'SpeakUp · 로컬 AI 면접·말하기 코치', '팀 프로젝트로 동상 수상 · 이후 백엔드와 AI 개인 개발', '2026',
+            '600MB 업로드 중 서버 메모리 638MiB에서 204MiB로 감소',
+            '녹화 파일을 1MB씩 저장하고, 2GB를 넘는 요청은 본문을 읽기 전에 거절했습니다.', [
+                '로컬 LLM이 이력서로 면접 질문을 만들면 코드가 이력서에 없는 숫자나 이름을 찾아 해당 질문을 버리고 다시 생성합니다.',
+                'LLM은 문장의 종류만 고르고 피드백 근거는 코드가 정합니다. 처음 보는 가상 이야기 12건의 36개 항목 중 30개가 정답과 같았고, 없는 내용을 있다고 한 경우는 없었습니다.',
+            ]),
         "stepnav": (
             'StepNav · 전국 복지·청년정책 탐색', '개인 프로젝트 · 기획 및 개발', '2026',
             '공공 API 4곳의 정책을 검색 항목 16,983건으로 정리',
             '공개 대상 17,491건 중 같은 사업 508쌍을 묶고 지역이나 기간이 다른 사업은 구분했습니다.', [
                 '원자료 20,162건의 날짜와 기관명을 표준화하고 원문을 추적할 수 있도록 출처와 정책 번호를 함께 저장했습니다.',
-                '지역과 필요한 지원을 고르면 대상, 기간, 제출 서류, 신청 방법을 차례로 확인할 수 있게 했습니다.',
             ]),
         "tripick": (
-            'TRIPICK · 전주 여행 코스 추천', '팀 프로젝트 · 앱, 웹, 백엔드 개발 및 출시 담당', '2026',
-            'Android 앱을 원스토어에 출시',
-            '앱과 웹, 백엔드를 개발하고 팀원이 구현한 GPS 방문 판정을 리뷰에 반영했습니다.', [
-                '방문 비율에 따라 리뷰에 가중치를 주고 체험 기록과 코스 제작자의 리뷰는 평점에서 제외했습니다.',
-                'TourAPI 요청에 법정동 코드를 적용해 두 곳만 조회되던 문제를 해결하고 전주 관광지와 문화시설 125곳을 확인했습니다.',
+            'TRIPICK · 전주 여행 코스 추천', '팀 프로젝트 · 백엔드 구축과 개선, 앱·웹 개발 및 출시', '2026',
+            '합성 조회 10만 건에서 목록 캐시 재생성 311ms에서 31ms로 단축',
+            '서버 메모리에서 하던 조회자 집계를 PostgreSQL로 옮기고 20회 측정한 중앙값을 비교했습니다.', [
+                '코스를 수정해도 다른 여행자의 체크인을 보존하고, 장소 변경과 완주율 재계산을 한 트랜잭션으로 처리했습니다.',
+                '동시에 들어온 같은 TourAPI 조회를 한 번의 호출로 합쳤습니다. 체크인 저장 API는 팀원이 구현했고 Android 앱은 원스토어에 출시했습니다.',
             ]),
     },
     awards=[
         ('전북특별자치도지사 표창', '전북청년 함께 두배적금 사업 신청 프로그램 개발'),
         ('최우수상 · 채움', '오픈소스 SW 아이디어 해커톤 캠프', '전북대학교 AI대학장상'),
         ('우수상 · EAAI', '산업통상부 공공데이터 활용 아이디어 공모전', '한국무역보험공사 사장상'),
+        ('동상 · SpeakUp', 'JBNU AI·SW 경진대회'),
         ('장려상 · 전북 청년정책', 'SW캡스톤디자인 경진대회'),
     ],
     other=[
-        ('Aquadex', '등록 응답이 끊긴 뒤 재시도해도 표본이 중복 저장되지 않도록 하고 수정한 내용을 확인할 수 있게 했습니다.'),
-        ('SYNE', '차량 신호로 음악을 합성하고 재생을 다시 눌러도 두 곡이 겹치지 않게 했습니다.'),
-        ('SpeakUp', '영어 교정 시 근삿값이 사라지는 문제를 고치고 회귀 검사에 수량 표현 50건을 추가했습니다.'),
-        ('Simbly', '화면 갱신 간격을 측정해 30Hz 모의 화면에서 60fps가 저장되던 문제를 해결했습니다.'),
+        ('Aquadex', '수생생물 표본을 기록하는 3D 도감'),
+        ('SYNE', '차량 신호로 음악을 만드는 Android 앱'),
+        ('Simbly', '노트북 사양 차이를 체험하는 웹앱'),
     ],
 )
 
@@ -87,7 +94,7 @@ EN = dict(
     name='Ijin Jo',
     role='Backend Developer · AI Applications',
     location='Jeonju, South Korea',
-    summary='I built review software for two youth programs with the Jeonbuk provincial government. I designed a screen to check OCR results against source documents and built a separate tool to monitor websites and APIs.',
+    summary='I built the OCR engine and led system integration for two youth programs run by the Jeonbuk provincial government. Uncertain readings go to staff instead of automatic scoring. On my own, I have built checks for local LLM output and reduced server query time and memory use.',
     education=['Jeonbuk National University', 'B.S. in Computer Science and Artificial Intelligence', 'Enrolled in 2024', 'Expected Aug 2028'],
     sections=['Contact', 'Education', 'Core skills', 'Selected projects', 'Selected awards', 'Project links', 'Other projects'],
     skills=['Backend', 'Databases', 'Document processing', 'AI applications', 'Testing & deployment', 'Web & mobile'],
@@ -115,32 +122,38 @@ EN = dict(
                 'Used one K-SURE snapshot per analysis to keep risk grades consistent across countries during cache updates.',
                 'Cited sources by country in the dashboard and PDF. Rewrote AI output that included unsupported figures or countries outside the shortlist.',
             ]),
+        "speakup": (
+            'SpeakUp · Local AI Speaking Coach', 'Team project (Bronze Prize) · Solo backend and AI work since', '2026',
+            'Cut server memory from 638 to 204 MiB in a 600 MB upload',
+            'Saved recordings in 1 MB chunks and rejected requests over 2 GB before reading the body.', [
+                'A local LLM writes interview questions from a résumé. Code discards and retries any question with numbers or names the résumé does not contain.',
+                'The LLM only labels sentences; code selects the evidence for feedback. On 12 unseen synthetic stories, 30 of 36 checks were correct, and it never credited a story with content it lacked.',
+            ]),
         "stepnav": (
             'StepNav · Public Benefits Finder', 'Solo project · Product design and development', '2026',
             'Built a searchable index of 16,983 listings',
             'Merged 508 duplicate pairs among 17,491 eligible records. Kept programs with different dates or regions separate.', [
                 'Standardized dates and agency names in 20,162 records from four public APIs. Stored source IDs so users could find the original notices.',
-                'Built location and keyword search with a checklist for eligibility, dates, documents and application steps.',
             ]),
         "tripick": (
-            'TRIPICK · Jeonju Walking Routes', 'Team project · App, web and backend development', '2026',
-            'Released the Android app on ONE store',
-            'I built the app, website and backend. A teammate handled GPS verification.', [
-                'Weighted reviews by the share of stops verified by GPS. Excluded demo visits and ratings by route creators.',
-                'Fixed a TourAPI query that returned only two places. Switching to district codes returned 125 attractions and cultural venues in Jeonju.',
+            'TRIPICK · Jeonju Walking Routes', 'Team project · Backend, app, web and Android release', '2026',
+            'Cut route-list cache rebuilds from 311 to 31 ms',
+            'Moved viewer counts into PostgreSQL. Median of 20 runs with 100,000 synthetic views.', [
+                'Preserved other travelers’ check-ins when a route is edited. Place changes and completion updates share one transaction.',
+                'Merged identical concurrent TourAPI requests into one call. A teammate built the check-in API. Released the app on ONE store.',
             ]),
     },
     awards=[
         ('Governor’s Commendation', 'Jeonbuk State', 'Youth Double Savings application system'),
-        ('Grand Prize · CHAEUM', 'Open Source SW Idea Hackathon Camp', 'Dean’s Award, JBNU College of AI'),
+        ('Grand Prize · CHAEUM', 'Open Source SW Idea Hackathon Camp', 'Dean’s Award, College of AI'),
         ('Excellence Award · EAAI', 'MOTIE Public Data Idea Contest', 'K-SURE CEO Award'),
-        ('Encouragement Award', 'JBNU SW Capstone Design Competition', 'Youth benefits application system'),
+        ('Bronze Prize · SpeakUp', 'JBNU AI·SW Competition'),
+        ('Encouragement Award', 'JBNU SW Capstone Design Competition', 'Youth benefits system'),
     ],
     other=[
-        ('Aquadex', 'Prevented duplicate records and lost edits when retrying a save.'),
-        ('SYNE', 'Prevented overlapping tracks on restart after an audio stall.'),
-        ('SpeakUp', 'Added 50 tests to preserve estimates in English corrections.'),
-        ('Simbly', 'Blocked 60 fps readings on a simulated 30 Hz display.'),
+        ('Aquadex', '3D catalog of aquatic specimens'),
+        ('SYNE', 'Android app that turns vehicle signals into music'),
+        ('Simbly', 'Web demo of laptop specs'),
     ],
 )
 
@@ -148,9 +161,9 @@ SKILLS = [
     "Java · Spring Boot\nPython · FastAPI\nNode.js · NestJS",
     "PostgreSQL · SQLite",
     "PP-OCRv5 · ONNX Runtime\nPyMuPDF",
-    "LangGraph · OpenAI API",
+    "LangGraph · OpenAI API\nOllama · faster-whisper",
     "JUnit · Testcontainers\nGitHub Actions\nDocker Compose",
-    "TypeScript · React\nReact Native · Kotlin",
+    "TypeScript · React\nReact Native · Kotlin\nSwift",
 ]
 
 CSS = """
@@ -213,27 +226,22 @@ li::marker{color:#486482;font-size:.8em}
 .second .result{margin:2.4mm 0 1.6mm;border:0;padding:0;font-size:9.8pt;line-height:1.5}
 .second .result strong{font-size:10.2pt;display:block;margin:0 0 .6mm}
 .second li+li{margin-top:1.4mm}
-.other{margin-top:4mm;border-top:1px solid var(--line);padding-top:3.5mm}
-.other h2{font-size:11.5pt;margin-bottom:2.5mm}
-.other p{display:grid;grid-template-columns:19mm 1fr;gap:2mm;font-size:9.2pt;line-height:1.45}
-.other p+p{margin-top:1.4mm}
 .other a{font-weight:650}
 html[lang=en] main{font-size:10.3pt;line-height:1.53}
 html[lang=en] h3{font-size:12.6pt}
 html[lang=en] .byline{font-size:9pt}
-html[lang=en] .second main{font-size:10pt;line-height:1.53}
-html[lang=en] .second article+article{padding-top:5mm;margin-top:5mm}
-html[lang=en] .second li+li{margin-top:1.8mm}
+html[lang=en] .second main{font-size:9.8pt;line-height:1.5}
 .second aside p span{display:block;text-wrap:balance}
 .sheet{position:relative}
 .sheet footer{position:absolute;right:11mm;bottom:11mm;font-size:9pt;color:var(--soft);letter-spacing:.045em}
 .second .result{text-wrap:pretty}
 html[lang=ko] .skills p+p{margin-top:7.5mm}
-html[lang=ko] .second aside p+p{margin-top:7mm}
-html[lang=ko] .second .links a{margin-top:6.5mm}
+.second aside section+section{padding-top:5mm;margin-top:5mm}
+.second aside h2{margin-bottom:3mm}
+.second aside p+p{margin-top:3.4mm}
+.second .links a{margin-top:2.6mm}
 html[lang=ko] .summary{line-height:1.62}
 html[lang=ko] .sheet:first-child li+li{margin-top:3.2mm}
-html[lang=en] .other p{font-size:9.1pt;margin-top:2.3mm}
 html[lang=en] .summary{font-size:10.3pt;line-height:1.52}
 html[lang=en] aside{font-size:9.5pt}
 html[lang=en] aside b{font-size:9.6pt}
@@ -282,7 +290,7 @@ def render(lang, data, font_css):
     other_list = "".join(
         f'<p>{anchor(SITE + "#" + key, label)}<span>{escape(note)}</span></p>'
         for key, (label, note) in zip(
-            ("aquadex", "syne", "speakup", "simbly"), data["other"], strict=True
+            ("aquadex", "syne", "simbly"), data["other"], strict=True
         )
     )
     return f"""<!doctype html>
@@ -316,14 +324,14 @@ def render(lang, data, font_css):
     <section><h2>{awards} · 2026</h2>{award_list}
       {anchor(SITE + '#awards', '수상 전체 보기 ↗' if ko else 'All awards ↗', 'more')}
     </section>
+    <section class="other"><h2>{others}</h2>{other_list}</section>
     <section class="links"><h2>{links}</h2>
       {demo_links}
       {anchor(SITE + '#projects', '프로젝트 전체 보기 ↗' if ko else 'All projects ↗', 'more')}
     </section>
   </aside>
   <main>
-    {project('eaai')}{project('stepnav')}{project('tripick')}
-    <section class="other"><h2>{others}</h2>{other_list}</section>
+    {project('speakup')}{project('tripick')}{project('eaai')}{project('stepnav')}
   </main>
   <footer>2 / 2</footer>
 </div></body></html>"""
