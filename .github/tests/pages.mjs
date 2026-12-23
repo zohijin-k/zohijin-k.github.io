@@ -52,15 +52,13 @@ try{
       if(view==='projects'){
         const routes=await root.locator('.wc-link').evaluateAll(links=>links.map(a=>a.hash.slice(1)));
         assert.deepEqual(new Set(routes),new Set(Object.keys(pages)));
-        const guide=root.locator('#project-guide');
-        assert.deepEqual(await guide.locator('a').evaluateAll(links=>links.map(a=>a.hash)),['#docai','#mapi','#eaai']);
+        assert.equal(await root.locator('#project-guide').count(),0);
         assert.equal(await root.locator('#list-projects .wc-gh').count(),routes.length);
         assert.ok(await root.locator('#list-projects .wc > p').evaluateAll(rows=>
           rows.every(row=>row.scrollHeight<=row.clientHeight+1)
         ),'clipped project text at '+width);
         for(const filter of ['personal','team','awards','all']){
           await root.locator('[data-f="'+filter+'"]').click();
-          assert.equal(await guide.isVisible(),filter==='all');
           assert.equal(await root.locator('#list-projects .wc:visible').count(),{personal:6,team:3,awards:0,all:9}[filter]);
         }
       }

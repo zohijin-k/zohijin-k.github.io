@@ -31,8 +31,10 @@ uniform vec2 size;
 uniform float radius;
 uniform float scale;
 const float CAMERA = 780.0;
-const float BACKGROUND = -190.0;
-const vec4 P = vec4(23.0, 16.0, 6.0, 1.38);
+uniform float density;
+uniform float band;
+uniform float BACKGROUND;
+uniform vec4 P; // half depth, edge rounding, crown height, refractive index
 vec2 halfSize;
 
 float box(vec2 p, vec2 halfSize, float radius) {
@@ -109,14 +111,14 @@ vec3 exitSolid(vec3 origin, vec3 direction, out float traveled) {
 // B controls the blend between the clear rim and the frosted centre.
 void main() {
   halfSize = size * .5;
-  vec2 local = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) - halfSize;
+  vec2 local = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density - halfSize;
   float edge = -outline(local);
   gl_FragColor = vec4(0.);
   if (edge < 0.) return;
   // Leave the area behind labels undistorted and skip tracing its rays.
   gl_FragColor = vec4(.5, .5, 0., 1.);
-  if (edge >= 9.) return;
-  float rim = 1. - smoothstep(2., 9., edge);
+  if (edge >= band) return;
+  float rim = 1. - smoothstep(2., band, edge);
   vec3 origin = vec3(0.0, 0.0, CAMERA);
   vec3 viewRay = normalize(vec3(local, -CAMERA));
   vec3 direction = viewRay;
@@ -182,22 +184,29 @@ void main() {
     const pos = gl.getAttribLocation(program,'pos');
     gl.enableVertexAttribArray(pos);
     gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-    gl.uniform1f(gl.getUniformLocation(program,'scale'),scale);
   }
+
+  // Trace one pane and return its displacement map. The floating buttons share this.
+  function trace({w,h,radius,scale,shape,background,band,density=1}) {
+    if (!gl) prepare();
+    canvas.width = Math.round(w*density);
+    canvas.height = Math.round(h*density);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    const at = name => gl.getUniformLocation(program,name);
+    gl.uniform2f(at('size'),w,h);
+    gl.uniform4f(at('P'),...shape);
+    for (const [name,value] of Object.entries({radius,scale,density,band,BACKGROUND:background})) gl.uniform1f(at(name),value);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error('Refraction unavailable');
+    return canvas.toDataURL();
+  }
+  window.traceGlass = trace;
 
   // The geometry stays fixed while Contact is open. Only rebuild on a size change.
   function makeMap(w,h,radius) {
     const key = [w,h,radius].join('/');
     if (key === lastSize) return;
-    if (!gl) prepare();
-    canvas.width = w;
-    canvas.height = h;
-    gl.viewport(0,0,w,h);
-    gl.uniform2f(gl.getUniformLocation(program,'size'),w,h);
-    gl.uniform1f(gl.getUniformLocation(program,'radius'),radius);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-    if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) throw new Error('Refraction unavailable');
-    image.setAttribute('href',canvas.toDataURL());
+    image.setAttribute('href',trace({w,h,radius,scale,shape:[23,16,6,1.38],background:-190,band:9}));
     lastSize = key;
   }
 

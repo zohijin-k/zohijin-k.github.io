@@ -51,16 +51,11 @@ function wcHTML(k,extra=''){const p=P[k];const gh=(p.links||[]).find(l=>l[0]==='
   return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p,false,true)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span></div><p>${esc(p.desc)}</p>${p.crole?lab('wc-impl wc-role','역할',p.crole):''}${p.impl?lab('wc-impl','핵심 구현',p.impl):''}${res}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="${esc(p.title)} GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
 function cardHTML(k){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 const fbtns=[...document.querySelectorAll('#filters button')];
-const guide=document.getElementById('project-guide');
-guide.innerHTML=FEATURED.map(([id,label,summary])=>
-  `<a href="#${id}"><strong>${esc(label)}<svg aria-hidden="true"><use href="#ar"/></svg></strong><span>${esc(summary)}</span></a>`
-).join('');
 let curFilter='all';
 function applyFilter(f){
   const list=document.getElementById('list-projects');
   if(!list.childElementCount)list.innerHTML=ALL.map(cardHTML).join('');
   curFilter=f;
-  guide.hidden=f!=='all';
   fbtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===f)));
   list.querySelectorAll('.wc').forEach(c=>{c.hidden=f!=='all'&&!c.dataset.cats.split(' ').includes(f)});
   for(const id of ['awards-list','years'])document.getElementById(id).hidden=f!=='awards';
@@ -113,7 +108,20 @@ const setInert=(on,keep)=>{[...document.body.children].forEach(el=>{if(el===keep
 const trapTab=(box,e)=>{if(e.key!=='Tab')return;const f=[...box.querySelectorAll(FOCUSABLE)].filter(x=>x.offsetParent!==null||x===document.activeElement);if(!f.length){e.preventDefault();return}const first=f[0],last=f[f.length-1];if(e.shiftKey&&(document.activeElement===first||!box.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!box.contains(document.activeElement))){e.preventDefault();first.focus()}};
 let popReturn=null;
 const canFocus=el=>{if(!el||!document.contains(el)||el.closest('[hidden],[inert]'))return false;if(!el.getClientRects().length)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&!el.disabled};
-const setPop=o=>{const was=!pop.hidden;pop.hidden=!o;scrim.hidden=!o;
+/* 메뉴의 유리 캡슐: 가는 방향의 앞쪽이 먼저 뻗고 뒤쪽이 따라붙습니다.
+   이동 중에 다시 누르면 CSS 전환이 그 순간의 위치에서 이어집니다. */
+const menu=document.getElementById('navlinks'),menuTabs=[...menu.children];
+function aimMenu(slot){
+  const now=Number(getComputedStyle(menu).getPropertyValue('--slot'));
+  if(slot<0||slot===now)return;
+  menu.dataset.to=slot>now?'right':'left';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // 늘어나는 동안에만 윗면에 옅은 반사광을 더합니다.
+  menu.animate([{offset:.4,boxShadow:'inset 0 1px 1px var(--rim),inset 0 -1px 2px var(--edge),0 2px 5px var(--shade),inset 0 9px 9px -5px var(--rim)'}],{duration:375,easing:'ease-out',pseudoElement:'::before'});
+}
+const setPop=o=>{const was=!pop.hidden;
+ if(o!==was)aimMenu(o?3:menuTabs.findIndex(a=>a.hasAttribute('aria-current')));
+ pop.hidden=!o;scrim.hidden=!o;
  if(o&&!was){
    pop.scrollTop=0;
    pop.querySelector('[role="status"]').textContent='';

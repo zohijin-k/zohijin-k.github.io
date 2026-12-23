@@ -12,9 +12,9 @@ for(const [,file] of html.matchAll(/<script defer src="([^"]+)"/g)){
 for(const [,file] of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)){
   assert(existsSync(file),'Missing stylesheet '+file);
 }
-const {P:projects,ALL:ids,FEATURED:featured}=vm.runInContext('({P,ALL,FEATURED})',context);
+const {P:projects,ALL:ids}=vm.runInContext('({P,ALL})',context);
 assert.deepEqual([...ids].sort(),Object.keys(projects).sort());
-assert.deepEqual(Array.from(featured,([id])=>id),['docai','mapi','eaai']);
+assert.deepEqual(Array.from(ids).slice(0,3),['docai','mapi','eaai']);
 for(const lang of ['ko','en']){
   const file='cv-'+lang+'.pdf';
   const pdf=readFileSync(file);
