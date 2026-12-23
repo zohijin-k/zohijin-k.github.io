@@ -326,6 +326,13 @@ function bindTour(tour){
     if(swiped)select(index+(dx<0?1:-1));
   });
 }
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-signal]');
+  if(!button)return;
+  const group=button.parentElement;
+  [...group.children].forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  [...group.nextElementSibling.children].forEach((li,i)=>li.classList.toggle('on',i===Number(button.dataset.signal)));
+});
 function signalLamp(type){
   const tones={
     normal:['ok','ok','ok'],slow:['ok','warn','ok'],partial:['ok','ok','warn'],
@@ -388,8 +395,10 @@ function detailHTML(k){
     if(s.subs) h+=s.subs.map(x=>blk(x.h,inner(x),'blk-sub')).join('');
     if(s.trouble) h+=s.troubleH?blk(s.troubleH,TS(s.trouble)+more):TS(s.trouble)+more; else h+=more;
     if(s.shot) h+=screenShot(s.shot);
-    if(s.signals) h+=`<ul class="signal-list" aria-label="신호등 모양별 뜻">${s.signals.map(([type,name,sample,why])=>`
-      <li>${signalLamp(type)}<div><b>${esc(name)}</b><small>${esc(sample)}</small><p>${esc(why)}</p></div></li>`).join('')}</ul>`;
+    // 휴대폰에서는 신호등을 한데 모아 두고 고른 것만 설명합니다.
+    if(s.signals) h+=`<div class="signal-pick" role="group" aria-label="신호등 고르기">${s.signals.map(([type,name],i)=>`<button type="button" data-signal="${i}" aria-pressed="${i===0}">${signalLamp(type)}<span>${esc(name)}</span></button>`).join('')}</div>
+      <ul class="signal-list" aria-label="신호등 모양별 뜻" aria-live="polite">${s.signals.map(([type,name,sample,why],i)=>`
+      <li${i===0?' class="on"':''}>${signalLamp(type)}<div><b>${esc(name)}</b><small>${esc(sample)}</small><p>${esc(why)}</p></div></li>`).join('')}</ul>`;
     if(s.alertFlow) h+=alertFlow(s.alertFlow);
     if(s.menus) h+=menuShots(s.menus);
     if(s.folds) h+=s.folds.map(x=>`<details class="cs-more cs-fold"><summary>${esc(x.sum)}</summary><div>${inner(x)}</div></details>`).join('');

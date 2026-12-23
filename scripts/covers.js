@@ -1,13 +1,15 @@
 /* 표지 화면이 잘리지 않도록 카드 크기에 맞춥니다. */
 window.rdFit=c=>{if(c?.classList.contains("demo-player"))return;const px=v=>parseFloat(v)||0,el=c&&c.firstElementChild;if(!el||!c.clientHeight)return;
     const cs=getComputedStyle(c),W=c.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight),H=c.clientHeight-px(cs.paddingTop)-px(cs.paddingBottom);
+    // 노트북 프레임의 크기는 CSS에서 정합니다.
+    if(el.matches('.browser')){c.classList.add('fit');return}
     if(el.dataset.ar){if(W>0&&H>0){el.style.width=Math.floor(Math.min(W,H*parseFloat(el.dataset.ar)))+'px';c.classList.add('fit')}return}
     const ims=[...el.querySelectorAll('img')];if(!ims.length){c.classList.add('fit');return}
     if(ims.some(im=>!im.naturalWidth)||W<=0||H<=0)return;
     const ar=im=>el.classList.contains('rd-trio')?420/874:im.naturalWidth/im.naturalHeight;
     if(el.matches('.phones')){const g=px(getComputedStyle(el).columnGap)*(ims.length-1),sum=ims.reduce((a,im)=>a+ar(im),0),h=Math.min(H*(el.classList.contains('rd-trio')?.9:1),(W-g)/sum);
       ims.forEach(im=>{im.closest('.phone-shot').style.width=Math.floor(h*ar(im))+'px'})}
-    else{const es=getComputedStyle(el),bar=el.querySelector('.bar'),ex=px(es.paddingLeft)+px(es.paddingRight)+px(es.borderLeftWidth)+px(es.borderRightWidth),ey=px(es.paddingTop)+px(es.paddingBottom)+px(es.borderTopWidth)+px(es.borderBottomWidth)+(bar?bar.offsetHeight:0);
+    else{const es=getComputedStyle(el),ex=px(es.paddingLeft)+px(es.paddingRight)+px(es.borderLeftWidth)+px(es.borderRightWidth),ey=px(es.paddingTop)+px(es.paddingBottom)+px(es.borderTopWidth)+px(es.borderBottomWidth);
       el.style.width=Math.floor(Math.min(W,(H-ey)*ar(ims[0])+ex))+'px'}
     c.classList.add('fit')};
 /* Awards: 상 아래에 붙는 작은 프로젝트 카드 */

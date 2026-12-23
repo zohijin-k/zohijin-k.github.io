@@ -33,7 +33,7 @@ function coverHTML(p,hero,list){
   if(c.type==='browser'){
     const img=coverImage((hero&&c.hero)||(list&&c.list)||c.img,(hero&&c.heroAlt)||c.alt,hero,list);
     const shot=c.mobile?`<picture><source media="(max-width:700px)" srcset="${esc(c.mobile)}">${img}</picture>`:img;
-    return `<div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(c.url)}</span></div>${shot}</div>`;
+    return `<div class="browser">${shot}</div>`;
   }
   if(c.type==='screen') return `<div class="screen">${coverImage(c.img,c.alt,hero,list)}</div>`;
   if(c.type==='phones'){

@@ -13,7 +13,7 @@
 .wc-foot b{font-weight:600;color:var(--fg);transition:color .2s}
 .wc:hover .wc-foot b{color:var(--brand)}
 .wc-tags{color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
-@media (max-width:680px){.wc{padding:16px 16px 13px}.wc .cover{padding:14px 6% 0}.wc .cover .phones{gap:8px}.wc .cover .phones .phone-shot{width:24%}.wc .cover .browser .bar{padding:5px 8px;font-size:0}.wc .cover .browser .bar i{width:4px;height:4px}.wc h3{font-size:18px}.wc h3 small{display:block;margin:2px 0 0}.wc p{font-size:15px}}
+@media (max-width:680px){.wc{padding:16px 16px 13px}.wc .cover{padding:14px 6% 0}.wc .cover .phones{gap:8px}.wc .cover .phones .phone-shot{width:24%}.wc h3{font-size:18px}.wc h3 small{display:block;margin:2px 0 0}.wc p{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.wc,.wc .cover{transition:none}.wc:hover,.wc:hover .cover{transform:none}}
 
 /* 본문 폭 */
@@ -132,6 +132,7 @@ main.view{max-width:960px;margin-inline:auto}
 .signal-list b{display:block;font-size:16px;line-height:1.45}
 .signal-list small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
 .d-sec .signal-list p{font-size:14.5px;line-height:1.6;margin:5px 0 0;word-break:keep-all}
+.signal-pick{display:none}
 /* 첫 실패부터 복구까지. 왼쪽은 순서, 오른쪽은 그때 보이는 상태나 알림입니다. */
 .alert-flow{margin:0;padding:0;list-style:none;counter-reset:flow}
 .d-sec .alert-flow li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;margin:0;padding:0 0 20px 44px;border:0;counter-increment:flow}
@@ -157,11 +158,20 @@ main.view{max-width:960px;margin-inline:auto}
 .d-sec .menu-dots li:before{content:'';flex:none;width:10px;height:10px;padding:0;border-radius:50%;background:var(--dot)}
 @media(max-width:900px){.d-sec .signal-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
- .d-sec .signal-list{grid-template-columns:minmax(0,1fr);gap:20px}
+ .signal-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+ .signal-pick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--secondary);font:inherit;font-size:13px;line-height:1.35;word-break:keep-all;text-wrap:balance;cursor:pointer}
+ .signal-pick button[aria-pressed=true]{border-color:var(--fg);background:var(--tint);color:var(--fg);font-weight:600}
+ .signal-pick .signal-lamp{width:16px;height:37px}
+ .d-sec .signal-list{display:block;margin-top:12px;padding:14px;border-radius:12px;background:var(--tint)}
+ .d-sec .signal-list li{min-height:74px}
+ .d-sec .signal-list .signal-lamp{display:none}
+ .d-sec .signal-list li:not(.on){display:none}
  .d-sec .alert-flow li{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 24px 40px}
  .flow-text b{font-size:16px}
  .d-sec .flow-text p{font-size:15px}
- .menu-shots{grid-template-columns:minmax(0,1fr);gap:22px}
+ .menu-shots{gap:12px}
+ .menu-shots figcaption{font-size:13.5px;margin-top:8px}
+ .menu-shots figcaption b{font-size:14.5px}
 }
 @media(max-width:760px){
  .cs-tour .tour-set .d-cover-hint{width:22px;height:22px}
