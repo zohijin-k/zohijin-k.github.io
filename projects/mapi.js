@@ -1,7 +1,7 @@
 P.mapi = {cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026',scope:'Personal',title:'MAPI',sub:'Map Your API',
  desc:'여러 프로젝트의 웹과 API를 대신 점검하고, 자리를 비운 사이 생긴 장애를 아침에 알려 주는 로컬 모니터링 도구.',
  tags:['Spring Boot','PostgreSQL','Swift'],impl:'중복 호출 방지 · 장애 원인 추정',crole:'1인 개발 · AI 도구 활용',ops:'21개 경로 · 15개 자동 점검',
- cover:{type:'browser',url:'MAPI · 모니터',img:'img/mapi-monitor.webp',mobile:'img/mapi-monitor-phone.webp',full:'img/mapi-monitor.webp',alt:'MAPI 모니터 첫 화면. 자동 점검은 모두 정상이고 기관 장애 한 곳을 따로 표시했습니다. 웹 경로 여섯 곳은 HTTP 200으로 응답하고 본문 검사까지 통과했습니다.',
+ cover:{type:'browser',url:'MAPI · 모니터',img:'img/mapi-monitor.webp',full:'img/mapi-monitor.webp',alt:'MAPI 모니터 첫 화면. 자동 점검은 모두 정상이고 기관 장애 한 곳을 따로 표시했습니다. 웹 경로 여섯 곳은 HTTP 200으로 응답하고 본문 검사까지 통과했습니다.',
    caption:'2026년 12월 23일 제 맥에서 실행한 화면입니다. 다크 모드가 기본이고, 라이트 모드나 시스템 설정으로 바꿀 수 있습니다. 웹 경로 6개 모두 목표인 500 ms 안에 응답했습니다. 맨 위에는 제가 조치할 수 없는 기관 장애를 따로 표시합니다.'},
  lede:'EAAI 웹페이지는 369 ms 만에 열렸지만 상태 API는 3,117 ms가 걸렸습니다. 둘 다 HTTP 200이었습니다. 웹과 API를 따로 점검하고, 경고가 뜨면 기다려도 되는지 직접 확인해야 하는지 보여 주도록 만들었습니다.',
  meta:[['역할','1인 기획 · 설계 · 개발. 관측 기준과 알림·복구 조건을 정하고 서버, 웹 화면, 맥 메뉴 앱을 만들었습니다.'],['AI 활용','코드 구현과 테스트, 기술 문서 작성에 AI 코딩 도구를 활용했습니다.'],['실행 환경','Docker Compose · macOS 메뉴 앱'],['관측 범위','웹·API 21개 경로 중 자동 15개, 수동 6개 (2026. 12. 23. 기준)'],['기술','Java 21, Spring Boot, PostgreSQL 17, JDBC, JPA, Flyway, React, TypeScript, Swift, AppKit, JUnit, Testcontainers, Docker Compose']],
