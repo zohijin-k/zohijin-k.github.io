@@ -1,7 +1,10 @@
 /* 떠 있는 버튼 */
-.lb-x{background:#18181B;border-color:#FFFFFF40;color:#fff;box-shadow:none}
-.lb-x:hover,.lb-x:active{background:#333337}
-.d-cover-hint,.zoom:hover .d-cover-hint{color:var(--fg);background:var(--surface);box-shadow:var(--control-shadow)}
+/* 이미지 보기의 바탕은 단색이라 흐림 없이 윗면 반사광과 가장자리만 맞춥니다. */
+.lb-x{
+  --rim:#ffffff48;--edge:#ffffff1c;--shade:#0000003b;
+  background:#2B2B2F;border-color:var(--edge);color:#fff;box-shadow:var(--glass-shadow)
+}
+.lb-x:hover,.lb-x:active{background:#3D3D42}
 @media (prefers-reduced-motion:no-preference){
 .lb-x,.d-cover-hint{transition:scale .3s cubic-bezier(.22,1.4,.3,1),background .2s}
 .lb-x:hover,.zoom:hover .d-cover-hint{scale:1.07}
@@ -98,8 +101,9 @@ nav::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg)
 #navlinks:has([data-v="projects"][aria-current]){--slot:2}
 body:has(#pop:not([hidden])) #navlinks{--slot:3}
 #navlinks::before{
-  content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/4);
-  border-radius:inherit;pointer-events:none;transform:translateX(calc(var(--slot)*100%));
+  content:"";position:absolute;inset-block:4px;--tab:calc((100% - 8px)/4);
+  left:calc(4px + var(--slot)*var(--tab));right:calc(4px + (3 - var(--slot))*var(--tab));
+  border-radius:inherit;pointer-events:none;
   z-index:-1;background:var(--lens);
   box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px var(--edge),0 2px 5px var(--shade)
 }
@@ -186,13 +190,15 @@ body:has(#pop:not([hidden])) #navlinks>[data-contact]{color:var(--fg)}
   #navlinks>a{transition:color 160ms,scale 160ms}
   #filters button{transition:color 160ms}
   #navlinks>a:active{scale:.96}
-  #navlinks::before{transition:transform var(--slide)}
+  #navlinks::before{transition:left var(--trail),right var(--lead)}
+  #navlinks[data-to="left"]::before{transition:left var(--lead),right var(--trail)}
   @media(max-width:900px){
     #navlinks{
       --fold:360ms cubic-bezier(.24,.76,.2,1);
       transition:width var(--fold),padding-inline var(--fold),background-color 180ms
     }
-    #navlinks::before{transition:transform var(--slide),opacity 160ms ease 65ms}
+    #navlinks::before{transition:left var(--trail),right var(--lead),opacity 160ms ease 65ms}
+    #navlinks[data-to="left"]::before{transition:left var(--lead),right var(--trail),opacity 160ms ease 65ms}
     #navlinks.dock-compact::before{transition-delay:0s}
     #navlinks>a:not([data-v="home"]){
       transition:opacity 160ms ease 65ms,scale 260ms ease 35ms,color 160ms

@@ -242,9 +242,8 @@ main.view{max-width:960px;margin-inline:auto}
 .cs-more p{margin:8px 0 0!important;font-size:15.5px!important;color:var(--muted)}
 .cs-quote{margin:20px 0 0;padding:4px 0 4px 16px;border-left:2px solid var(--brand);font-size:17.5px;line-height:1.7}
 .d-cover{position:relative}.d-cover-zoom{position:absolute;inset:0;width:100%;border:0;background:none;cursor:zoom-in;padding:0;border-radius:inherit}
-.d-cover-hint{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(20,30,28,.62);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18);transition:background .2s}
+.d-cover-hint{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;}
 .d-cover-hint svg{width:18px;height:18px}
-.zoom:hover .d-cover-hint{background:rgba(20,30,28,.8)}
 @media (max-width:760px){
  .cs-figs.pair,.arch{grid-template-columns:minmax(0,1fr)}
 }
@@ -478,31 +477,3 @@ img,.zoom,.lb-photo{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-us
 }
 .lb{background:#18181B}
 .lb-x{-webkit-tap-highlight-color:transparent}
-.lb-x:active,.lb-x:hover{background:rgba(255,255,255,.11)}
-
-/* 대표 사례로 바로 이동하는 링크는 전체 목록에서만 보인다. */
-.project-guide:not([hidden]){
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:24px;
-  margin:0 0 26px;
-}
-.project-guide a{
-  display:grid;
-  gap:5px;
-  color:var(--fg);
-  text-decoration:none;
-  font-size:14px;
-  line-height:1.55;
-}
-.project-guide strong{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:600}
-.project-guide span{color:var(--muted)}
-.project-guide svg{width:12px;height:12px}
-.project-guide a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:760px){
-  .project-guide:not([hidden]){grid-template-columns:1fr;gap:0;margin:-8px 0 18px}
-  .project-guide a{grid-template-columns:90px 1fr;align-items:center;gap:8px;padding:10px 0}
-  .project-guide a+a{border-top:1px solid var(--line)}
-  .project-guide strong{font-size:14px}
-  .project-guide span{font-size:13px}
-}

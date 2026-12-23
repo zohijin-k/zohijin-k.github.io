@@ -105,6 +105,7 @@ function route(){
   document.body.classList.toggle('at-home',!document.getElementById('v-home').hidden);
   if(routed){const v=document.querySelector('main.view:not([hidden])');const t=v&&(v.querySelector('.d-head h1')||v.querySelector('h1')||v);if(t){if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}
   routed=true;
+  aimMenu(menuTabs.findIndex(a=>a.dataset.v===current));
   document.querySelectorAll('#navlinks [data-v]').forEach(a=>{
     if(a.dataset.v===current)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
