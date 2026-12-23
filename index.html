@@ -623,6 +623,7 @@ main.view h1[tabindex]:focus-visible{outline:none}
 .cs-defs>div:first-child{border-top:0;padding-top:4px}
 .cs-defs dt{font-weight:600;font-size:16.5px}
 .cs-defs dd{margin:0;font-size:17px;line-height:1.75}
+.work-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .cs-note{font-size:14.5px!important;color:var(--muted);margin-top:10px!important}
 .signal-key{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;
@@ -2115,11 +2116,11 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
  ]},
 tripick:{cat:'team',color:'c-butter',kind:'Location · Travel',year:'2026',scope:'Team',title:'TRIPICK',sub:'직접 걸어 검증하는 전주 여행 코스',
  desc:'GPS로 확인한 완주율과 별점으로 전주 여행 코스를 비교합니다.',
- tags:['React Native','NestJS','TourAPI'],impl:'코스 자동 생성 · 추천 점수 설계',crole:'서비스 기획 · UI 설계 · 앱·웹·서버 개발',ops:'원스토어 출시 · 웹 공개',
+ tags:['React Native','NestJS','TourAPI'],impl:'코스 자동 생성 · 추천 점수 설계',crole:'기획 · 앱·웹 개발 · TourAPI 연동 · Android 출시',ops:'원스토어 출시 · 웹 공개',
  cover:{type:'phones',zoomable:true,imgs:[['img/tripick-app-preview-home.webp','완주율과 별점이 표시된 전주 여행 코스 순위'],['img/tripick-app-preview-detail.webp','카카오맵에 표시된 전주 야경 산책로의 다섯 방문 지점과 경로'],['img/tripick-app-preview-save.webp','자동으로 선택된 대표 사진과 코스 이름을 바꿔 내 코스에 저장하는 화면']],
    caption:'코스 탐색, 경로 확인, 저장 화면입니다. 참여 인원과 평점, 완주율은 예시입니다.'},
  lede:'블로그에 소개된 여행 코스가 광고인지, 직접 걸어 본 사람들도 추천하는지 알기 어려웠습니다. 여행자가 직접 코스를 올리고, 다른 여행자가 그 길을 따라 걸으며 별점을 남기는 트리픽을 만들었습니다.',
- meta:[['역할','서비스 기획과 UI 설계, 앱·웹 개발, 추천 점수 설계, TourAPI 연동과 서버 개발, Android 앱 출시'],['팀','Team Retour · 2026 관광데이터 활용 공모전 웹·앱 개발 부문'],['운영','원스토어 · 웹(Vercel) · 공개 베타 API(Render) · PostgreSQL(Neon)'],['기술','React Native, Expo 54, React, TypeScript, NestJS, Prisma, PostgreSQL, TourAPI 4.0, 카카오맵']],
+ meta:[['역할','코스 기획과 앱·웹 UI 설계, GPS 체크인 화면, NestJS 기반 TourAPI 연동, 추천 점수 설계 및 Android 앱 출시'],['팀','Team Retour · 2026 관광데이터 활용 공모전 웹·앱 개발 부문'],['운영','원스토어 · 웹(Vercel) · 공개 베타 API(Render) · PostgreSQL(Neon)'],['기술','React Native, Expo 54, React, TypeScript, NestJS, Prisma, PostgreSQL, TourAPI 4.0, 카카오맵']],
  links:[['원스토어','https://onesto.re/0001008195'],['API 문서','https://tripick-api.onrender.com/api-docs'],['GitHub','https://github.com/zohijin-k/tripick']],
  summary:[
   ['리뷰와 완주율','각 여행자가 들른 지점의 비율로 리뷰 가중치를 정합니다. 코스에는 참여자 중 모든 지점을 방문한 사람의 비율을 표시합니다.'],
@@ -2127,14 +2128,16 @@ tripick:{cat:'team',color:'c-butter',kind:'Location · Travel',year:'2026',scope
   ['코스 자동 생성','여행 스타일과 시간, 이동 수단을 고르면 한국관광공사 TourAPI에서 장소를 골라 이동 거리가 짧아지도록 방문 순서를 조정합니다.'],
   ['방문 기록 보존','제작자가 코스의 이름이나 방문 순서를 바꿔도 다른 여행자가 남긴 체크인 기록은 유지합니다.']],
  secs:[
-  {l:'Role',h:'담당 역할과 협업',p:['저는 여행자가 코스를 만들고 공유하는 과정부터 다른 여행자의 평가를 다음 추천에 반영하는 과정까지 설계했습니다. 팀원이 맡은 GPS 체크인 판정과 위치 조작 탐지 기능을 앱의 코스 진행 화면에 연결했습니다.'],
-   defs:[['앱과 화면 설계','React Native로 홈, 코스 상세, 걷기, 리뷰 화면을 만들었습니다. 사진 카드와 하단 메뉴를 앱과 웹에 공통으로 적용하고, 장소와 테마로 코스를 검색해 내 코스에 저장하는 흐름을 다듬었습니다.'],
-         ['경로와 추천 점수','여행 스타일과 시간, 이동 수단에 맞춰 장소를 고르고 방문 순서를 정하는 기능을 구현했습니다. 완주율과 리뷰 가중치, 숨은 장소 발굴 점수를 반영한 TRIPICK Score를 설계했습니다.'],
-         ['웹과 지도','React로 코스를 직접 만들고 평가하는 화면을 개발했습니다. 서버에 등록된 코스를 로그인 없이 열 수 있게 하고, 카카오맵에 방문 순서와 이동 경로를 표시했습니다.'],
-         ['체크인과 동기화','앱에서 같은 장소의 체크인 요청이 중복 전송되지 않도록 했습니다. 서버가 체크인을 거부하면 방문 처리하지 않고, 10초 뒤에도 조건을 충족할 때 다시 시도합니다. 로그인 토큰이 만료되면 같은 기기 ID로 다시 로그인해 요청을 한 번 더 보냅니다.'],
-         ['백엔드','NestJS로 관광지와 축제 정보를 조회하는 TourAPI 프록시를 만들었습니다. 코스 수정 권한을 제작자로 제한하고, 코스를 편집해도 남아 있는 장소의 방문 기록은 유지되도록 저장 방식을 고쳤습니다.'],
-         ['출시와 테스트','Android 앱을 원스토어에 출시했습니다. GitHub Actions에서 앱과 웹의 테스트를 실행하고, PostgreSQL에 연결한 서버에서 코스 수정과 리뷰 집계를 검사하도록 구성했습니다.']],
-   srcNote:{t:'앱·웹·서버 개선 내역과 테스트 결과는 GitHub PR #3에 정리했습니다.',link:'GitHub PR #3',url:'https://github.com/zohijin-k/Tripick/pull/3'}},
+  {l:'Role',h:'담당 역할과 협업',p:['저는 코스를 만들고 따라 걷는 앱과 웹을 개발하고, 실제로 방문한 장소의 비율에 따라 리뷰가 추천 순위에 반영되는 방식을 설계했습니다.'],
+   defs:[['코스 기획과 화면','React Native 앱과 React 웹에서 코스를 검색하고 지도에서 경로를 확인한 뒤 내 코스로 저장할 수 있게 했습니다. 여행 시간과 이동 수단에 맞춰 장소를 고르고 방문 순서를 정하는 기능도 구현했습니다.'],
+         ['초기 백엔드','NestJS 서버를 구축하고 TourAPI 프록시를 구현했습니다. 앱과 웹은 인증 키를 직접 다루지 않고 서버를 통해 관광지와 축제를 조회합니다.'],
+         ['GPS 체크인 협업','저는 앱에서 현재 위치와 목적지 사이의 거리를 계산하고 50m 이내에서 체크인을 요청하도록 했습니다. 팀원은 서버에서 거리와 이동 속도를 검증하고 방문 기록을 저장하는 API를 구현했습니다.'],
+         ['방문 기록 보존','코스 이름만 바꿔도 다른 여행자의 체크인이 사라지는 문제를 고쳤습니다. 남아 있는 장소의 ID를 유지하고, 장소 변경과 완주율 재계산을 한 트랜잭션으로 묶었습니다.'],
+         ['출시와 검증','Android 앱을 원스토어에 출시했습니다. GitHub Actions에서 앱과 웹을 테스트하고, PostgreSQL을 연결한 API 테스트로 코스 수정 뒤에도 방문 기록과 평점이 올바른지 확인했습니다.']],
+   workLinks:[['앱 체크인','https://github.com/zohijin-k/Tripick/commit/962c400b638a7731798503838c2dba29c72d5c4b'],
+              ['TourAPI 프록시','https://github.com/zohijin-k/Tripick/commit/b29f848186ca2d41aeecc4f848a957fed8265a34'],
+              ['방문 기록 보존','https://github.com/zohijin-k/Tripick/commit/88a4f60b4fcdad044a40802588a1a7a2f757b52a'],
+              ['앱·웹·서버 개선','https://github.com/zohijin-k/Tripick/pull/3']]},
   {l:'Problem',h:'방문 비율에 따른 리뷰 가중치',p:['서버 테스트에서 세 곳을 모두 방문한 여행자는 5점, 첫 장소만 들른 여행자는 1점을 남겼습니다. 코스 전체를 걸어 본 사람의 평가에 더 무게를 두기 위해 두 리뷰를 3 대 1로 반영했습니다.'],
    stats:[['3.0점','두 리뷰의 단순 평균'],['4.0점','방문 비율을 반영한 평점']],
    ps:['전체 지점의 70% 이상을 방문하면 가중치 1을, 한 곳 이상 방문했지만 70%에 못 미치면 1/3을 줍니다. 두 사람 중 한 사람만 세 곳을 모두 걸었으므로 코스 완주율은 50%입니다.'],
@@ -2313,10 +2316,10 @@ gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',sco
 speakup:{cat:'team',color:'c-lav',kind:'Speech AI · Coaching',year:'2026',scope:'Team',title:'SpeakUp',sub:'로컬 AI 면접·말하기 코치',
  award:'JBNU AI·SW 경진대회 동상',
  desc:'이력서와 직무에 맞춰 모의면접을 보고, 녹음을 들으며 답변을 고쳐 다시 말해 보는 서비스.',
- tags:['FastAPI','faster-whisper','Ollama','TypeScript'],impl:'직무별 질문 생성 · 음성 분석 · 답변 비교',crole:'웹 프론트엔드 · 수상 후 AI 면접 및 음성 분석 고도화',
+ tags:['FastAPI','faster-whisper','Ollama','TypeScript'],impl:'직무별 질문 생성 · 음성 분석 · 답변 비교',crole:'대회 웹 프런트엔드 · 수상 후 AI 면접·복습 개인 개발',
  cover:{type:'browser',url:'SpeakUp · 오늘의 학습',img:'img/speakup-home.webp',full:'img/speakup-home.webp',alt:'AI 면접, 자유 말하기, 발표, 토익스피킹, 오픽 중 연습할 분야를 선택하는 SpeakUp 홈'},
  lede:'모의면접을 복습할 때는 내가 잘못 말한 부분과 음성 인식이 잘못 받아쓴 부분을 구별해야 합니다. 이력서에 맞춘 질문에 답한 뒤, 인식이 불확실한 단어만 다시 듣고 같은 질문을 연습할 수 있게 했습니다.',
- meta:[['역할','경진대회 팀 프로젝트에서 웹 프런트엔드 담당 · 수상 후 AI 면접, 음성 분석, 답변 복습 기능 개선'],['수상','2026 JBNU AI·SW 경진대회 SW부문 동상'],['실행 환경','기본 설정에서는 음성 인식과 AI 코칭을 로컬에서 실행하며 유료 API 키가 필요하지 않습니다.'],['검증 방식','가상 이력서 · 합성 음성 · 가상 카메라와 마이크 · 브라우저 회귀 검사'],['기술','Python, FastAPI, faster-whisper, FFmpeg, Ollama, Qwen3 4B, MediaPipe, Three.js, TypeScript, PostgreSQL']],
+ meta:[['경진대회','팀 프로젝트 · 발표 연습과 실시간 코칭, 결과 리포트의 웹 프런트엔드 담당'],['수상','2026 JBNU AI·SW 경진대회 SW부문 동상'],['수상 후','개인 개발 · 직무별 면접 질문 생성, 답변 비교, 영어 음성 재인식'],['실행 환경','기본 설정에서는 음성 인식과 AI 코칭을 로컬에서 실행하며 유료 API 키가 필요하지 않습니다.'],['검증 방식','가상 이력서 · 합성 음성 · 가상 카메라와 마이크 · 브라우저 회귀 검사'],['기술','Python, FastAPI, faster-whisper, FFmpeg, Ollama, Qwen3 4B, MediaPipe, Three.js, TypeScript, PostgreSQL']],
  links:[['GitHub','https://github.com/zohijin-k/SpeakUp'],['경진대회 버전','https://github.com/zohijin-k/SpeakUp/tree/contest'],['면접 검증 기록','https://github.com/zohijin-k/SpeakUp/blob/main/artifacts/interview/README.md'],['소스 코드 · MIT','https://github.com/zohijin-k/SpeakUp/blob/main/LICENSE']],
  summary:[
   ['직무별 면접 질문','이력서에서 지원 직무와 관련이 깊은 경험부터 묻습니다. 질문 아래에는 근거가 된 이력서나 채용 공고의 문장을 표시합니다.'],
@@ -2326,7 +2329,15 @@ speakup:{cat:'team',color:'c-lav',kind:'Speech AI · Coaching',year:'2026',scope
  secs:[
   {l:'Problem',h:'같은 이력서에서 어떤 경험을 먼저 물어볼까',p:['가상 이력서에 책방 예약 서비스와 동네 산책 지도 앱을 함께 적었습니다. 지원 직무를 백엔드에서 안드로이드로 바꾸면 면접에서 먼저 설명하고 싶은 경험도 달라집니다.','직무에 가까운 경험을 먼저 고르고, 질문을 만든 근거를 바로 아래에 붙였습니다. 사용자는 자신의 경험과 맞지 않는 질문을 빼거나 고친 뒤 연습을 시작합니다.'],
    defs:[['백엔드 개발자','도서 예약 API를 어떻게 설계했는지, 데이터베이스 잠금으로 중복 예약을 어떻게 막았는지 묻습니다.'],['안드로이드 개발자','산책 지도 앱에서 GPS 경로를 기록한 경험과 그 기능을 구현할 때 맡은 역할을 먼저 묻습니다.']]},
-  {l:'Role',h:'담당 역할과 고도화 범위',defs:[['경진대회 팀 개발','면접 세션을 시작하는 화면부터 실시간 코칭, 결과 리포트, 성장 대시보드까지 웹 프런트엔드를 맡았습니다. 음성·영상 분석 서버와 LLM 리포트 생성 기능은 팀원들과 함께 구현했습니다.'],['수상 후 고도화','이력서와 공고에서 질문을 고르고 꼬리 질문까지 연습한 뒤, 같은 질문에 대한 답변을 비교할 수 있게 했습니다. 영어 음성을 다시 인식하거나 전사를 수정하는 기능과 분석이 지연될 때 기록을 보존하는 방식도 개선했습니다.']]},
+  {l:'Role',h:'경진대회에서 맡은 일과 수상 후 개인 개발',p:['경진대회에서는 팀원들과 발표와 면접을 실시간으로 코칭하는 서비스를 만들었습니다. 수상 후에는 같은 질문에 다시 답하고 지난 답변과 비교하는 연습에 초점을 맞췄습니다.'],
+   defs:[['대회 · 웹 화면','발표 유형을 선택하고 연습을 시작하는 화면과 프로젝트별로 연습을 이어가는 사이드바를 만들었습니다. 녹화한 세션의 분석 결과를 리포트와 성장 대시보드에 연결했습니다.'],
+         ['대회 · 팀 협업','팀원들과 음성·영상 분석과 코칭 기능을 연동했습니다. 저는 웹에서 WebSocket으로 실시간 피드백을 받아 표시하고, 녹화가 끝나면 해당 세션의 리포트를 열도록 했습니다.'],
+         ['개인 · AI 면접','이력서와 채용 공고에서 지원 직무에 맞는 질문을 만들고 근거 문장을 함께 표시했습니다. 꼬리 질문을 연습한 뒤 이전 답변과 새 답변에서 어떤 경험과 성과를 언급했는지 비교할 수 있게 했습니다.'],
+         ['개인 · 음성 복습','인식이 불확실한 영어 음성을 다시 분석하고, 사용자가 해당 구간을 들으며 전사를 고칠 수 있게 했습니다. 답변 분석이 늦어져도 복습할 수 있도록 녹음과 전달력 리포트를 먼저 저장합니다.']],
+   workLinks:[['대회 웹 연동','https://github.com/zohijin-k/SpeakUp/commit/52dbe199b423b504e59f6d06230d8fbe9c06a429'],
+              ['연습 사이드바','https://github.com/zohijin-k/SpeakUp/commit/4e419b2223e9c1f74375b93b16391c507eff2599'],
+              ['면접·답변 비교','https://github.com/zohijin-k/SpeakUp/commit/8ae1e0d9e8162686cc0ed0671c2bd1e8a0e1f302'],
+              ['음성 재인식','https://github.com/zohijin-k/SpeakUp/commit/98688c4c3b75639830a37b72033dc85cce9ec7ec']]},
   {l:'Shots',h:'AI 면접과 답변 복습',p:['질문별 연습에서는 한 답변씩 복습합니다. 실전 모의면접에서는 최대 녹음 시간을 10분, 20분, 30분 중에서 고르고 실시간 코칭 없이 꼬리 질문까지 이어갑니다.'],
    tourClass:'speech-tour',tour:[
     {label:'이력서',src:'img/speakup-interview-setup.webp',title:'지원 직무를 입력하고 이력서를 붙여넣거나 PDF로 올립니다.'},
@@ -2978,6 +2989,7 @@ function detailHTML(k){
     if(s.gallery2) h+=blk('',GAL(s.gallery2));
     if(s.quote) h+=`<blockquote class="cs-quote">${esc(s.quote)}</blockquote>`;
     if(s.commits) h+=`<p class="cs-note">수정 커밋 · ${s.commits.map(([app,sha])=>`<a href="https://github.com/zohijin-k/26-2-capstone/commit/${sha}" target="_blank" rel="noopener noreferrer">${esc(app)} ${sha.slice(0,7)}</a>`).join(' · ')}</p>`;
+    if(s.workLinks) h+=`<p class="cs-note work-links">구현 기록 ${s.workLinks.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</p>`;
     if(s.srcNote){const n=s.srcNote;h+=`<p class="cs-note">${esc(n.t).replace(esc(n.link),`<a href="${n.url}" target="_blank" rel="noopener noreferrer">${esc(n.link)}</a>`)}</p>`;}
     return h};
   const sid=(i)=>`sec-${k}-${i}`;
