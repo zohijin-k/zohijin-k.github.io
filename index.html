@@ -3543,7 +3543,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   });
 
   const slides=[...stage.querySelectorAll('.rd-slide')];
-  let drag=null,i=0,timer=0,playing=false;
+  let drag=null,i=0,timer=0,playing=false,autoStart=!reduceMotion.matches;
   // 화살표가 없는 좁은 화면에서는 슬라이드를 옆으로 밀어 전환합니다.
   const narrow=matchMedia('(max-width:900px)');
   const at=n=>slides[(n+keys.length)%keys.length],shift=x=>`translateX(${x}px)`;
@@ -3594,7 +3594,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-action],[data-i]');
     if(!b)return;
-    if(b===auto){setPlaying(!playing);return}
+    if(b===auto){autoStart=!playing;setPlaying(autoStart);return}
     setPlaying(false);
     show(b.dataset.action==='prev'?i-1:b.dataset.action==='next'?i+1:Number(b.dataset.i));
   });
@@ -3608,8 +3608,9 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
     else if(dots.contains(e.target))dots.children[i].focus({preventScroll:true});
   });
   root.addEventListener('focusin',e=>{if(e.target!==auto&&playing)setPlaying(false)});
-  reduceMotion.addEventListener('change',()=>setPlaying(false));
-  window.addEventListener('portfolio-view',()=>{if(root.closest('main').hidden)setPlaying(false)});
+  reduceMotion.addEventListener('change',()=>{autoStart=false;setPlaying(false)});
+  // 직접 넘기면 멈추고, 홈에 다시 들어오면 재생합니다. 버튼으로 멈춘 경우에는 그대로 둡니다.
+  window.addEventListener('portfolio-view',()=>setPlaying(autoStart&&!root.closest('main').hidden));
   let start=null,swiped=false;
   stage.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return;
@@ -3663,7 +3664,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   stage.addEventListener('dragstart',e=>e.preventDefault());
   if('ResizeObserver' in window)new ResizeObserver(fitStage).observe(stage);
   window.addEventListener('portfolio-view',()=>requestAnimationFrame(fitStage));
-  setPlaying(false);show(0);fitStage();
+  setPlaying(autoStart&&!root.closest('main').hidden);show(0);fitStage();
 })();
 /* 프로젝트 목록 표지 */
 (()=>{const list=document.getElementById('list-projects');if(!list)return;
