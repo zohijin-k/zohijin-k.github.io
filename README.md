@@ -3,7 +3,7 @@
 조이진 포트폴리오 사이트. 빌드 없이 GitHub Pages로 배포되는 정적 사이트입니다.
 
 - `index.html` 페이지 전체 (홈, 소개, 프로젝트, 연락처, 상세 페이지)
-- `img/` 홈 사진과 프로젝트 스크린샷 원본, 최적화한 AVIF 및 WebP 파일
+- `img/` 홈 사진과 프로젝트 스크린샷 (주로 WebP)
 - `img/thumbs/` 홈 및 프로젝트 목록용 작은 이미지
 - `fonts/` Noto Sans KR 및 JetBrains Mono의 WOFF2 파일과 각 글꼴의 라이선스
 - `files/` CV PDF (국문, 영문)
