@@ -88,15 +88,15 @@ function route(){
     if(lastView!=='projects' && lastView!=='detail'){curFilter='all';projScroll=0}
     document.getElementById('v-detail').innerHTML=detailHTML(h); show('v-detail');
     document.querySelectorAll('#v-detail .cs-tour').forEach(bindTour);
-    document.title=P[h].title+' · ZohIjin'; current='projects'; view='detail'; window.scrollTo({top:0,behavior:'instant'});
+    document.title=P[h].title+' · 조이진'; current='projects'; view='detail'; window.scrollTo({top:0,behavior:'instant'});
   }else if(FILTERS.includes(h)){
     applyFilter(h==='projects'?'all':h); show('v-projects'); current='projects'; view='projects';
-    document.title='Projects · ZohIjin';
+    document.title='Projects · 조이진';
     const y=lastView==='detail'?projScroll:0; window.scrollTo({top:y,behavior:'instant'});
   }else if(VIEWS.includes(h)&&h!=='home'){
-    show('v-'+h); current=h; view=h; document.title=({about:'Profile'})[h]+' · ZohIjin'; window.scrollTo({top:0,behavior:'instant'});
+    show('v-'+h); current=h; view=h; document.title=({about:'Profile'})[h]+' · 조이진'; window.scrollTo({top:0,behavior:'instant'});
   }else{
-    show('v-home'); document.title='ZohIjin Portfolio'; view='home';
+    show('v-home'); document.title='조이진 포트폴리오 · 백엔드 · AI 서비스 개발자'; view='home';
     const el=h&&h!=='home'&&document.getElementById(h);
     if(el) requestAnimationFrame(()=>el.scrollIntoView({block:'start'})); else window.scrollTo({top:0,behavior:'instant'});
   }
