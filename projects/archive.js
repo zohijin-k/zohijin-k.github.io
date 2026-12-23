@@ -1,0 +1,95 @@
+// 현재 목록에서 제외한 프로젝트. 페이지에서는 불러오지 않습니다.
+const archivedProjects = {
+jon:{cat:'team',color:'c-mint',kind:'Public Data · Career',year:'2026',scope:'Team',title:'J:ON',sub:'전북 청년 취업 내비게이션',
+ award:'호남권 SW창업 아이디어 경진대회 장려상',
+ desc:'지원 가능한 공고와 지원을 막는 조건을 공공데이터로 계산해 보여주는 취업 내비게이션',
+ tags:['JavaScript','Python','공공데이터'],impl:'차단요인 역산 · 국민연금 교차검증 · 자동 검증',
+ cover:{type:'browser',url:'j-on · 전북 청년 취업 내비게이션',img:'img/jon.webp',alt:'J:ON 메인 화면'},
+ lede:'지원 가능한 공고 수, 지원을 막는 조건, 조건 하나를 충족했을 때 추가로 열리는 공고 수를 공공데이터로 계산합니다.',
+ meta:[['역할','기획, 데이터 처리, 디자인, 개발, 제안서 작성 (팀원은 자료조사)'],['구분','제3회 호남권 SW창업 아이디어 경진대회'],['수상','장려상'],['기술','JavaScript, Python, KMeans 직접 구현, 국민연금 · 교육부 공공데이터']],
+ links:[['GitHub','https://github.com/zohijin-k/J-ON']],
+ secs:[
+  {l:'Problem',h:'문제',p:['전북의 실업률은 전국 최저 수준이지만 20대 인구 유출은 계속되고 있습니다. 기존 채용 서비스는 조건에 맞는 공고만 보여줄 뿐, 지원이 어려운 이유는 알려주지 않습니다.'],
+   stats:[['1.5%','전북 실업률'],['5,439명','2025년 20대 순유출']]},
+  {l:'Solution',h:'해결 방식',list:['불일치 조건을 역산해 단독 차단 요인과 조합 차단 요인을 구분','조건을 변경 가능성에 따라 세 그룹으로 나눠 표기','미입력 항목은 탈락이 아닌 확인 필요로 분리','채용공고를 국민연금 데이터와 교차 검증해 실제 직원 수와 고용 증감 표시','민간 채용사이트 크롤링 없이 공공기관이 개방한 데이터 6종만 사용']},
+  {l:'Verification',h:'검증',p:['합성 샘플 데이터와 예시 프로필 기준 계산 결과이며, 논리 정합성 11개 항목을 스크립트로 자동 검사합니다.'],
+   stats:[['36건','지원 가능 · 합성 샘플 데이터 기준'],['115건','조건 1개 충족 시 추가 · 합성 샘플 데이터 기준'],['11개','자동 검증 항목']]},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/jon.webp','메인'],['img/jon-blockers.webp','차단 요인 분석'],['img/jon-position.webp','나의 위치'],['img/jon-strengths.webp','보유 역량']]}}
+ ]},
+gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',scope:'Personal',title:'GSBP',sub:'Good Standing Bridge',
+ desc:'국내 체류 외국인 대상 명의대여 사기 메시지를 판별하고 근거를 설명하는 서비스',
+ tags:['Next.js','TypeScript','Claude API'],impl:'규칙 엔진 판정 · AI 근거 생성 · 이중언어',
+ cover:{type:'phones',imgs:[['img/gsb-3.webp','GSBP 메시지 판별 화면'],['img/gsb-1.webp','GSBP 진단 화면']]},
+ lede:'체류자격별 이용 가능한 금융 서비스를 안내하고, 명의대여를 유인하는 메시지를 규칙 엔진과 생성형 AI로 판별합니다.',
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','2026 금융 AI Challenge (금융보안원)'],['기술','Next.js 16, React 19, TypeScript, Claude API, Vercel']],
+ links:[['웹 데모','https://gsb-virid.vercel.app/'],['GitHub','https://github.com/zohijin-k/GSBP']],
+ secs:[
+  {l:'Problem',h:'문제',p:['입국 초기 외국인은 한도제한계좌로 금융 이용이 제한되며, 이를 노린 외국인등록증 명의대여 유인이 범죄로 이어집니다. 외국인 대상 계좌 해제 요건을 공식 문서로 공개한 은행은 없습니다.']},
+  {l:'Solution',h:'해결 방식',p:['위험 판정은 규칙 엔진이, 판정 근거 설명은 생성형 AI가 담당하도록 역할을 분리했습니다.'],
+   list:['메시지를 위험 · 주의 · 안전으로 판정하고 Claude로 근거 문장 생성','AI 응답 실패 시 규칙 엔진 설명으로 대체','은행이 보는 정보, 실제 상황, 대포통장 패턴의 3열 비교','은행 8곳의 통과 가능성과 요건, 서류 체크리스트 제공','자체 신용점수 미생성, 수수료 미수취 원칙']},
+  {l:'Screens',h:'주요 화면',gallery:{type:'phone',items:[['img/gsb-0.webp','프로필 선택'],['img/gsb-4.webp','체류자격별 금융 정보'],['img/gsb-1.webp','진단'],['img/gsb-2.webp','은행별 경로'],['img/gsb-6.webp','서류 체크리스트'],['img/gsb-3.webp','메시지 판별']]}}
+ ]},
+tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2025',scope:'Team',title:'Toss-Talk',sub:'AI 감정 케어 서비스',
+ award:'오픈소스 SW 아이디어 해커톤 캠프 우수상',
+ desc:'AI 대화와 인터랙션으로 감정 표현과 해소를 돕는 감정 케어 서비스',
+ tags:['React','Vite','OpenAI API'],impl:'AI 대화 · 감정 변화 시각화 · 드래그 인터랙션',
+ cover:{type:'mark',label:'TOSS-TALK'},
+ lede:'AI와의 대화로 감정을 표현하고, 인터랙션과 미니게임으로 해소하며, 이용 전후의 감정 변화를 확인하는 서비스입니다.',
+ meta:[['역할','기획 · 개발 총괄 (서비스 기획, UI/UX, 프론트엔드, AI 연동, 발표)'],['구분','2025 오픈소스 SW 아이디어 해커톤 캠프'],['수상','우수상'],['기술','React, Vite, OpenAI API']],
+ links:[['GitHub','https://github.com/zohijin-k/Toss-Talk']],
+ secs:[
+  {l:'Features',h:'주요 기능',list:['AI 챗봇 대화','이용 전후 감정 상태 비교 시각화','감정을 적은 종이를 구겨 버리는 드래그 인터랙션','정원 가꾸기, 계란 깨기 미니게임']},
+  {l:'Role',h:'담당',p:['서비스 기획부터 UI/UX 설계, 프론트엔드 개발, AI 챗봇 연동, 인터랙션 구현, 최종 발표까지 총괄했습니다.']}
+ ]},
+haenggan:{cat:'personal',color:'c-sage',kind:'Social Reading',year:'2026',scope:'Personal',title:'행간',sub:'함께 읽는 전자책 서비스',
+ desc:'읽은 위치까지만 친구의 밑줄과 메모가 공개되는 함께 읽기 서비스',
+ tags:['Next.js','Supabase','epub.js'],impl:'진행도 연동 공개 · 참여자별 색상 · 초대 코드',
+ cover:{type:'browser',url:'행간 · space between lines',img:'img/haenggan-start.webp',alt:'행간 시작 화면: 새로 시작하기와 초대 코드 참여'},
+ lede:'친구들과 같은 전자책을 읽으며, 각자 읽은 위치까지만 서로의 밑줄과 메모가 공개되는 서비스입니다.',
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','개인 프로젝트'],['기술','Next.js, Supabase, epub.js']],
+ links:[['GitHub','https://github.com/zohijin-k/haenggan']],
+ secs:[
+  {l:'Problem',h:'문제',p:['책에 직접 메모하기를 꺼리는 독자가 많고, 기존 전자책의 공유 기능은 스포일러를 고려하지 않습니다.']},
+  {l:'Solution',h:'해결 방식',list:['각자 가장 멀리 읽은 위치 이전의 메모만 표시해 스포일러 방지','참여자마다 고정 색상을 배정해 작성자 구분','6자리 초대 코드와 닉네임으로 참여']},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/haenggan-start.webp','시작 화면 · 새 행간 만들기와 초대 코드로 참여, 하이라이트 색 선택']]}},
+  {l:'Next',h:'향후 계획',list:['데이터 접근 정책과 인증 강화','메모 표시 인터랙션 개선']}
+ ]},
+vine:{cat:'personal',color:'c-mint',kind:'Learning Agent',year:'2026',scope:'Personal',title:'VINE',sub:'학습 흐름 복귀 에이전트',
+ desc:'흩어진 학습 공지를 할 일로 정리하고 중단된 작업으로 복귀를 돕는 AI 에이전트',
+ tags:['Next.js','TypeScript','Claude API'],impl:'멀티모달 분석 · 초안 생성 · 복귀 알림',
+ cover:{type:'mark',label:'VINE'},
+ lede:'공지, PDF, 캡처 이미지에 흩어진 학습 정보를 정리하고, 흐름이 끊긴 사용자의 작업 복귀를 지원하는 학습 에이전트입니다.',
+ meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','모두의 창업 1기 (전북대학교 창업지원단)'],['성과','1라운드 진출'],['기술','Next.js 14, TypeScript, Tailwind, Claude API']],
+ links:[['GitHub','https://github.com/zohijin-k/VINE']],
+ secs:[
+  {l:'Problem',h:'문제',p:['학습 정보가 여러 채널에 분산되어 정리에 시간이 들고, 작업이 한 번 중단되면 다시 시작하기 어렵습니다.']},
+  {l:'Solution',h:'해결 방식',list:['PDF · 이미지 · 텍스트에서 과목, 과제, 시험, 마감을 추출해 과목별 할 일 생성','현재 진행할 작업 하나를 우선 제시','선택한 할 일의 자료 요약과 초안 구조 자동 생성','이탈 감지 후 이전 작업 상태 복원']}
+ ]},
+prism:{cat:'personal',color:'c-lav',kind:'Research Tool',year:'2026',scope:'Personal',title:'PRISM',sub:'논문 재현 지원 도구',
+ desc:'논문 PDF와 코드 저장소를 함께 분석해 재현 계획과 대응표를 만드는 도구',
+ tags:['React','FastAPI','PDF 파싱'],impl:'구성요소 추출 · 논문 · 코드 비교 · 누락 정보 탐지',
+ cover:{type:'browser',url:'prism · analyze a research paper',img:'img/prism-upload.webp',alt:'PRISM 논문 업로드 화면'},
+ lede:'논문 PDF와 GitHub 저장소를 함께 분석해, 논문 재현에 필요한 정보를 여섯 항목으로 정리합니다.',
+ meta:[['역할','1인 기획 · 개발'],['구분','개인 프로젝트'],['기술','React 18, TypeScript, Vite, Tailwind CSS, FastAPI']],
+ links:[['GitHub','https://github.com/zohijin-k/PRISM']],
+ secs:[
+  {l:'Problem',h:'문제',p:['재현에 필요한 데이터셋, 손실 함수, 하이퍼파라미터가 논문과 코드에 흩어져 있고, 논문에 없는 설정도 많습니다.']},
+  {l:'Output',h:'분석 항목',list:['논문 요약','단계별 구현 계획','연구 구성요소 (데이터셋, 모델, 손실, 옵티마이저, 지표)','논문 · 코드 비교표','코드 블록과 논문 섹션 매핑','누락 정보']},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/prism-upload.webp','논문 업로드 · PDF와 선택적 코드 저장소 입력'],['img/prism-structure.webp','요약 · 논문 섹션 구조 탐지'],['img/prism-summary.webp','요약 · 핵심 문제, 한계, 제안 방법, 실험 결과'],['img/prism-plan.webp','구현 계획 · 단계별 재현 로드맵']]}},
+  {l:'Engineering',h:'구현',p:['PDF 파싱, 구성요소 추출, 비교 · 매핑 엔진을 모듈로 분리한 규칙 기반 구조로 구현했습니다.']}
+ ]},
+spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Personal',title:'SPARK',sub:'새우류 종 동정 보조 도구',
+ desc:'표본 형질을 입력하면 후보 종을 근거와 함께 순위로 제시하는 종 동정 도구',
+ tags:['React 19','TypeScript','Zustand'],impl:'형질 매칭 엔진 · 국내 기록종 우선 · 신뢰도 상한',
+ cover:{type:'browser',url:'spark · 표본 정보 입력',img:'img/spark-input.webp',alt:'SPARK 표본 정보 입력 화면'},
+ lede:'새우 표본의 형질을 입력하면 국내 기록종을 우선 대조하고, 후보 종을 점수와 근거와 함께 제시합니다.',
+ meta:[['역할','1인 기획 · 개발'],['구분','개인 프로젝트'],['기술','React 19, TypeScript, Vite, Zustand']],
+ links:[['GitHub','https://github.com/zohijin-k/SPARK']],
+ secs:[
+  {l:'Problem',h:'문제',p:['종 동정은 확인할 형질이 많고 기준이 자료마다 달라 시간이 오래 걸리며, 관찰자에 따라 결과가 달라집니다.']},
+  {l:'Solution',h:'해결 방식',formula:'Score = 형질 유사도 (가중 75%)\n      + 분포 근접도\n      + 국내 기록 여부',
+   list:['국내 기록종을 우선 대조하고, 일치하는 종이 없으면 해외 후보로 확장','상위 5개 후보별 일치 · 차이 형질과 출처 표시','형질 없이 분포만으로 산정한 점수는 60%로 제한, 상위 후보 간 격차가 작으면 근거 부족 표시']},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/spark-input.webp','표본 정보 입력 · 치식, 갑각 융기선, thelycum 등 형질 입력'],['img/spark-compare.webp','후보 비교 · 상위 5개 후보 종의 형질별 대조표']]}},
+  {l:'Engineering',h:'구현',p:['매칭 엔진이 형질 유형으로만 분기하도록 설계해, 다른 분류군도 데이터 추가만으로 지원할 수 있습니다.']}
+ ]}
+};
