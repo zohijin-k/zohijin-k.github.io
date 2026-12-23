@@ -87,6 +87,29 @@ try{
         }
         assert.equal(await tour.locator('.report-preview').getAttribute('href'),'files/eaai-kimchi-report.pdf');
       }
+      // 노트북 프레임과 화면이 표지 안에 모두 들어가야 합니다.
+      for(const laptop of await detail.locator('.d-cover>.browser').all()){
+        await laptop.locator('img').evaluate(el=>el.decode());
+        assert.ok(await laptop.evaluate(el=>{
+          const r=el.getBoundingClientRect(),c=el.parentElement.getBoundingClientRect(),img=el.querySelector('img');
+          const base=r.width*.048,foot=r.width*.029,ratio=img.naturalWidth/img.naturalHeight;
+          return getComputedStyle(el).visibility==='visible' && r.width>c.width*.6 &&
+            r.left-base>=c.left && r.right+base<=c.right && r.top>=c.top && r.bottom+foot<=c.bottom &&
+            img.offsetWidth/img.offsetHeight/ratio>.89 && img.offsetWidth/img.offsetHeight/ratio<1.02;
+        }),id+' laptop cover at '+width);
+      }
+      if(id==='mapi'){
+        // 좁은 화면에서는 고른 신호등만, 넓은 화면에서는 모두 설명합니다.
+        const rows=detail.locator('.signal-list li:visible'),picks=detail.locator('.signal-pick button:visible');
+        assert.equal(await picks.count(),width<=700?9:0);
+        assert.equal(await rows.count(),width<=700?1:9);
+        if(width<=700)for(const pick of await picks.all()){
+          await pick.click();
+          assert.equal(await pick.getAttribute('aria-pressed'),'true');
+          assert.equal(await rows.count(),1);
+          assert.equal(await rows.locator('b').innerText(),await pick.innerText());
+        }
+      }
       if(id==='tripick'){
         assert.equal(await detail.locator('a[href*="tripick-retour.vercel.app"]').count(),0);
         assert.equal(await detail.locator('.d-meta a[href="https://onesto.re/0001008195"]').count(),1);
