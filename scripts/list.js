@@ -13,7 +13,7 @@ const titleHTML=p=>esc(p.title).replace('신청·심사','<span class="nw">신�
 const THUMB_WIDTHS={
   'img/eaai-landing.webp':[360,720],
   'img/mapi-monitor.webp':[360,720],
-  'img/speakup-home.webp':[360,720],
+  'img/speakup-answer.webp':[360,720,1440],
   'img/stepnav-national.webp':[360,720],
   'img/syne-home.webp':[720]
 };
