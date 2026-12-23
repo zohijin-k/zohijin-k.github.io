@@ -18,13 +18,16 @@
 
 ### 국문·영문 CV 갱신
 
-`build.py`의 국문·영문 내용을 수정한 뒤 Python 3.10 이상 가상환경에서 실행합니다. 루트의 기존 PDF 주소도 같은 내용을 제공하도록 두 파일을 복사합니다.
+`build.py`의 국문·영문 내용을 수정한 뒤 Python 3.10 이상 가상환경에서 실행합니다. 루트의 기존 PDF 주소도 유지하도록 각 파일에 하드 링크를 만듭니다. Git으로 새로 내려받으면 두 경로가 별도 파일로 저장되므로 갱신할 때 아래 반복문도 실행합니다.
 
 ```sh
 python3 -m pip install playwright fonttools brotli
 python3 -m playwright install chromium
 python3 build.py files
-cp files/cv-ko.pdf files/cv-en.pdf .
+for pdf in files/cv-ko.pdf files/cv-en.pdf; do
+  name=${pdf##*/}
+  [ "$pdf" -ef "$name" ] || ln -f "$pdf" "$name"
+done
 ```
 
 설치된 Chrome을 쓰려면 Chromium 설치를 생략하고 `python3 build.py files --channel chrome`으로 생성합니다. 배포 전에는 각 PDF가 A4 두 쪽에 맞는지, 프로젝트와 저장소 링크가 열리는지 확인합니다.
