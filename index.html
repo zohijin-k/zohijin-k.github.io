@@ -48,7 +48,6 @@
 /* 카드의 역할·성과 줄 */
 .wc-lab b{font-weight:600;color:var(--brand);margin-right:8px}
 #list-projects .wc-role{-webkit-line-clamp:2!important}
-@media (max-width:680px){#v-home #featured .wc>p.wc-role,#v-home #featured .wc>p.wc-aw{display:none}}
 /* AquaDex: 표지를 소개와 정보 표 사이에 배치 */
 .d-head.cover-top>.d-cover{order:0;margin:0}
 .d-head.cover-top{padding-bottom:24px}
@@ -142,39 +141,6 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .logo .lt small{color:var(--muted)}
 
 .arrow{width:12px;height:12px;flex:none}
-
-/* 홈 구역 제목 */
-.hsec{position:relative;margin-top:72px}
-.hsec-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px;min-height:24px}
-.hsec-h .label{margin:0;font-size:12px}
-.hsec .more{margin:0;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s ease}
-.hsec .more .arrow{width:11px;height:11px;transition:transform .25s cubic-bezier(.3,.7,.4,1)}
-.hsec .more:hover{color:var(--brand)}.hsec .more:hover .arrow{transform:translate(2px,-2px)}
-.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.hrec .trail{z-index:0}
-.hpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-.hpair .hsec{margin-top:72px}
-.htab{position:relative;z-index:1;margin:0;padding:6px 24px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(30,36,34,.04),0 6px 18px rgba(30,36,34,.06)}
-.htab>div,.htab li{border-top:1px solid var(--line)}
-.htab>div:first-child,.htab li:first-child{border-top:0}
-.htab>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0;font-size:13.5px;line-height:1.55}
-.htab dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.htab dd{margin:0}
-.htab dd span{white-space:nowrap}
-.htab dd i{font-style:normal;color:var(--muted);opacity:.5;margin-inline:5px}
-.htab a{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:10px 0;text-decoration:none;font-size:13.5px;line-height:1.55;transition:color .2s ease}
-.htab a .y{font-family:var(--mono);font-size:11.5px;color:var(--brand)}
-.htab a .p{font-size:12.5px;color:var(--muted)}
-.htab a[href]:hover .n{color:var(--brand)}
-.htab a:not([href]){color:var(--muted)}
-.htab a:not([href]) .y{color:var(--muted)}
-.hrec .hsec-h{position:relative;z-index:1}
-@media (max-width:1000px){.hpair{grid-template-columns:minmax(0,1fr);gap:0}}
-@media (max-width:640px){.hpair .hsec{margin-top:48px}.htab{padding:4px 16px;border-radius:16px}.htab>div{padding:8px 0}.htab a{padding:12px 0}}
-@media (max-width:900px){.hw{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media (max-width:640px){.hsec{margin-top:48px}.hsec-h{margin-bottom:14px}
- .hw{gap:10px}
- .htab a{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.htab>div{grid-template-columns:6.8em minmax(0,1fr);gap:8px;font-size:13px}.htab .p{justify-self:start}}
 
 /* 프로젝트 목록과 표지 틀 */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -312,14 +278,6 @@ body{overflow-x:clip}
   nav .wrap{padding-block:12px 8px}
 }
 
-.trail{position:absolute;right:max(0px,calc(50% - 600px));top:-6px;width:150px;height:265px;fill:var(--muted);opacity:.22;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
-  .trail .st{opacity:0;animation:stepin .5s ease forwards;animation-delay:calc(.6s + var(--d))}
-}
-@keyframes stepin{to{opacity:1}}
-@media (max-width:960px){.trail{display:none}}
-@media (max-width:640px){.trail{display:block;width:96px;height:170px;right:-4px;top:0;opacity:.2}}
-
 /* 표지 배경색 */
 .cover,.d-cover{background:var(--cl)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover,:root:not([data-theme="light"]) .d-cover{background:var(--cd)}}
@@ -338,8 +296,6 @@ body:not(.at-home) nav .wrap{border-bottom:1px solid var(--line)}
 }
 /* 프로젝트 필터 */
 [hidden]{display:none!important}
-/* 페이지 제목 */
-
 /* 화면이 없는 프로젝트의 글자 표지 */
 .mark{width:82%;height:100%;background:var(--surface);border-radius:12px 12px 0 0;box-shadow:0 12px 32px rgba(30,36,34,.08);padding:28px 30px;display:flex;flex-direction:column;gap:18px}
 .mark .mono{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
@@ -371,21 +327,7 @@ body:not(.at-home) nav .wrap{border-bottom:1px solid var(--line)}
 
 nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 
-/* 홈 구역 간격 */
-#v-home .hsec{margin-top:96px}
-#v-home .hsec-h{padding-top:28px;border-top:1px solid var(--fg);margin-bottom:8px}
-#v-home .htab{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
-#v-home .htab>div,#v-home .htab li{border-top:1px solid var(--line)}
-#v-home .htab>div:first-child,#v-home .htab li:first-child{border-top:0}
-#v-home .hpair{gap:64px}
-#v-home .hrec .trail{display:none}
-@media (max-width:1000px){#v-home .hpair{gap:0}}
-@media (max-width:640px){
- #v-home .hsec{margin-top:64px}#v-home .hsec-h{padding-top:20px}
-}
-
 /* 프로젝트 카드 */
-#v-home .hw{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
 .wc{display:block;padding:20px 24px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(30,36,34,.06);color:inherit;text-decoration:none;transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
 .wc:hover{transform:translateY(-2px)}
 .wc .cover{aspect-ratio:10/3;border:1px solid var(--line);overflow:hidden;padding:4% 12% 0;transition:transform .4s ease}
@@ -414,10 +356,6 @@ main.view{max-width:960px;margin-inline:auto}
 #list-projects .wc[hidden]{display:none}
 .wc:hover h3{color:var(--brand)}.wc h3{transition:color .2s}
 .wc:hover .wc-chip{filter:brightness(.95)}
-/* 수상 목록 */
-.htab a.p{color:var(--muted);text-decoration:none;transition:color .2s}
-.htab a.p:hover{color:var(--brand)}
-
 .d-head{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 24px}
 .d-meta{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px}
 .d-meta a{color:var(--brand);font-weight:600}.d-meta a:hover{text-underline-offset:.2em}
@@ -447,47 +385,12 @@ main.view{max-width:960px;margin-inline:auto}
 
 /* 카드 태그와 누름 효과 */
 .wc-tags{text-align:left}
-.wc,.htab a.p,.d-meta a,.back{-webkit-tap-highlight-color:transparent}
+.wc,.d-meta a,.back{-webkit-tap-highlight-color:transparent}
 .wc:active,.wc:focus-visible{border-color:var(--brand);background:var(--surface)}
 .wc:active h3,.wc:focus-visible h3{color:var(--brand)}
 .wc:active{transform:translateY(0)}
-.htab a.p:active,.d-meta a:active,.back:active{color:var(--brand)}
+.d-meta a:active,.back:active{color:var(--brand)}
 @media (max-width:680px){.wc-tags{display:block}}
-
-/* 모바일 카드 */
-@media (max-width:680px){
- #v-home .hw{gap:12px}
- #v-home .wc{display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;padding:12px}
- #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:1/1;padding:10px 8px 0;border-radius:8px}
- #v-home .wc .cover:has(.browser){padding:10px 8px 0;align-items:stretch}
- #v-home .wc .cover .browser{border-radius:6px 6px 0 0;display:flex;flex-direction:column}
- #v-home .wc .cover .browser img{flex:1 1 0;min-height:0;object-fit:cover;object-position:top left}
- #v-home .wc .cover .phones{gap:5px}#v-home .wc .cover .phones .phone-shot{width:44%;border-radius:7px}
- #v-home .wc h3{grid-column:2;grid-row:2;margin:0;font-size:17px}
- #v-home .wc h3 small{font-size:12.5px;margin:1px 0 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #v-home .wc-meta{grid-column:2;grid-row:3;margin-top:6px;font-size:12.5px;line-height:1.6}
- #v-home .wc-meta .wc-chip{font-size:12px;padding:0 7px}
- #v-home .wc-meta .wc-chip ~ span:not(.wc-chip) ~ span{display:none}
- #v-home .wc p{grid-column:2;grid-row:4;margin-top:6px;font-size:13px;line-height:1.5;-webkit-line-clamp:2}
- #v-home .wc-foot{display:none}
- #v-home .wc .cover:has(.screen){padding:8px 7px 16%;align-items:center}
- #v-home .wc .cover .screen{width:100%;height:auto;padding:4px;border-radius:8px}
- #v-home .wc .cover .screen img{width:100%;height:auto;border-radius:4px}
- #v-home .wc .cover .screen::after{inset:4px;border-radius:4px}
-}
-
-/* 웹의 가로형 카드 */
-@media (min-width:681px){
- #v-home .wc{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:28px;padding:18px}
- #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:16/10;padding:7% 7% 0}
- #v-home .wc .cover:has(.screen){padding:5% 7% 11%}
- #v-home .wc .cover .phones{gap:4%}#v-home .wc .cover .phones .phone-shot{width:38%}
- #v-home .wc>h3{grid-column:2;grid-row:2;margin:0 0 6px}
- #v-home .wc>.wc-meta{grid-column:2;grid-row:3}
- #v-home .wc>p{grid-column:2}
- #v-home .wc>.wc-foot{grid-column:2;margin-top:10px}
- #v-home .wc h3 small{display:block;margin:2px 0 0}
-}
 
 /* 카드 전체 링크와 GitHub 버튼 */
 .wc{position:relative}
@@ -500,23 +403,6 @@ main.view{max-width:960px;margin-inline:auto}
 .wc-gh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13.5px;font-weight:600;color:var(--fg);text-decoration:none;padding:4px 12px;border:1px solid var(--line);transition:color .2s,border-color .2s}
 .wc-gh .arrow{width:9px;height:9px}
 .wc-gh:hover,.wc-gh:active{color:var(--brand);border-color:var(--brand)}
-@media (max-width:680px){#v-home .wc-impl{display:none}}
-/* 가로형 카드의 줄 배치 */
-@media (min-width:681px){
- /* 글은 위부터, GitHub 버튼은 아래에 붙여 카드끼리 줄을 맞춥니다. */
- #v-home .wc{grid-template-rows:16px repeat(6,auto) 1fr 16px}
- #v-home .wc-foot{align-self:end}
- #v-home #featured .wc>p.wc-role{grid-row:5}
- #v-home #featured .wc>p.wc-impl:not(.wc-role){grid-row:6}
- #v-home #featured .wc>p.wc-aw{grid-row:7;display:-webkit-box}
- #v-home #featured .wc>.wc-foot{grid-row:8}
- #v-home .wc>p{grid-row:4}
- #v-home .wc>p.wc-impl{grid-row:5}
- #v-home .wc>p.wc-aw{grid-row:6}
- #v-home .wc>.wc-foot{grid-row:7}
-}
-@media (max-width:680px){#v-home .wc-aw{display:none}}
-
 /* 문제 해결 */
 .ts{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .ts:first-of-type{margin-top:4px;padding-top:0;border-top:0}
@@ -711,16 +597,6 @@ main.view{max-width:960px;margin-inline:auto}
 .d-sec .stat span{font-size:14.5px;display:block;margin-top:4px;line-height:1.5}
 @media (max-width:640px){.d-sec .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.d-sec .stat b{font-size:24px}}
 .d-sec .cs-ps{margin-top:20px}
-/* 카드 크기 맞춤 */
-#v-home #featured{grid-auto-rows:1fr}
-#v-home #featured .wc{height:100%;box-sizing:border-box}
-@media (min-width:681px){
- #v-home .wc>.wc-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
- #v-home .wc>p{-webkit-line-clamp:2}
- #v-home .wc>p.wc-impl{-webkit-line-clamp:1!important}
- #v-home .wc>p.wc-aw{display:none}
-}
-
 /* 상세 안의 상자 */
 .cs-box{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .cs-box+.cs-box{margin-top:14px}
@@ -941,8 +817,8 @@ img,.zoom,.lb-photo{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-us
 }
 /* 버튼 공통 표면 */
 :root{
-  --lg-bg:var(--surface);--lg-bg-h:var(--tint);--lg-row:var(--surface);--lg-ring:var(--line);
-  --lg-sh:var(--control-shadow);--lg-sh-s:0 0 0 1px var(--line);
+  --lg-bg:var(--surface);
+  --lg-sh-s:0 0 0 1px var(--line);
 }
 /* 테마 전환 버튼 */
 .nav-theme{display:grid;place-items:center;flex:none;width:44px;margin:0;padding:0}
@@ -986,7 +862,6 @@ body:has(#pop:not([hidden])) .detail-list{visibility:hidden}
 .wc:active{box-shadow:var(--lg-card)}
 .wc .cover{border-color:transparent;border-radius:14px}
 @media (max-width:640px){.wc,.d-meta,.d-sec.is-card>div,.d-cover{border-radius:16px}.wc .cover{border-radius:11px}}
-#v-home .hsec-h{border-top-color:var(--line)}
 .d-meta .chips span{border:0;border-radius:999px;padding:1px 11px;background:var(--tint);color:var(--secondary);box-shadow:none}
 .wc-gh{border-color:transparent;border-radius:50%;background:var(--lg-bg);box-shadow:var(--lg-sh-s)}
 @media (prefers-reduced-motion:no-preference){
@@ -1811,24 +1686,6 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
       </div>
     </figcaption>
   </figure>
-  <div class="rd-legacy" hidden>
-  <section class="hsec hsec-work" aria-labelledby="h-work">
-    <div class="hsec-h"><h2 class="label" id="h-work">Selected Work</h2><a class="more" href="#projects">전체 프로젝트 <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a></div>
-    <div class="hw" id="featured"></div>
-  </section>
-  <div class="hpair">
-  <section class="hsec" aria-labelledby="h-stack">
-    <div class="hsec-h"><h2 class="label" id="h-stack">Skills</h2></div>
-    <dl class="htab" id="home-stack"></dl>
-  </section>
-  <section class="hsec hrec" aria-labelledby="h-rec">
-    <svg class="trail" viewBox="0 0 170 300" aria-hidden="true"><g class="st" style="--d:0.00s" transform="translate(150 14) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.18s" transform="translate(124 48) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.36s" transform="translate(132 90) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.54s" transform="translate(104 124) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.72s" transform="translate(110 168) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.90s" transform="translate(80 200) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:1.08s" transform="translate(86 246) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:1.26s" transform="translate(56 280) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g></svg>
-    <div class="hsec-h"><h2 class="label" id="h-rec">Awards</h2><a class="more" href="#awards">수상작 보기 <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a></div>
-    <ul class="htab" id="home-rec"></ul>
-  </section>
-  </div>
-
-  </div>
 </main>
 
 <!-- ============ ABOUT ============ -->
@@ -1966,8 +1823,6 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
   <div class="grid" id="list-projects"></div>
 </main>
 
-<!-- ============ CONTACT ============ -->
-
 <!-- ============ DETAIL ============ -->
 <main id="v-detail" class="wrap view" hidden></main>
 
@@ -2032,13 +1887,12 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
 
 <script>
 const AR='<svg class="arrow" aria-hidden="true"><use href="#ar"/></svg>';
-const STEPNAV_CODE='https://github.com/zohijin-k/StepNav';
 const P={
 docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI · 업무 시스템',year:'2026',scope:'Team',title:'전북 청년정책 신청·심사 지원 시스템',sub:'OCR · Document AI 기반 공공행정 업무 지원 플랫폼',
  award:'전북특별자치도지사 표창',
  desc:'청년정책 신청 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청부터 심사 · 보완까지 지원하는 기관 협력 업무 시스템.',
- tags:['Python','FastAPI','ONNX Runtime','SQLite','React'],impl:'Document AI 엔진 · 판독 신뢰도 관리 · 신청 · 심사 시스템 · DB 정합성',crole:'메인 개발자 / 시스템 설계 및 통합 주도',home:{sub:'OCR · Document AI 기반 업무 지원 플랫폼',desc:'행정 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청자와 담당자의 업무를 지원하는 기관 협력 프로젝트입니다.',perf:'전북특별자치도지사 표창'},
- cover:{type:'browser',url:'두배적금 담당자 검토 화면 · 실서류 가림',img:'img/docai-01-overview-crop.webp',full:'img/docai-01-overview.webp',alt:'AI 종합의견과 담당자 판단을 함께 보여 주는 담당자 검토 화면'},
+ tags:['Python','FastAPI','ONNX Runtime','SQLite','React'],impl:'Document AI 엔진 · 판독 신뢰도 관리 · 신청 · 심사 시스템 · DB 정합성',crole:'메인 개발자 / 시스템 설계 및 통합 주도',
+ cover:{type:'browser',url:'두배적금 담당자 검토 화면 · 실서류 가림',img:'img/docai-01-overview.webp',full:'img/docai-01-overview.webp',alt:'AI 종합의견과 담당자 판단을 함께 보여 주는 담당자 검토 화면'},
  lede:'전북특별자치도와 협력해 두 청년지원사업의 신청·심사 시스템 구축을 주도했습니다. 서류를 읽고 심사 기준과 대조하는 OCR 엔진을 단독으로 개발했습니다. 담당자는 판독이 불확실한 값을 원본과 나란히 놓고 확인할 수 있습니다.',
  meta:[['역할','OCR 엔진 설계·개발, 두 사업의 신청·심사 시스템 통합 주도'],['유형','팀 프로젝트 · 전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['기간','2026년 8월 ~ 12월'],['규모','두배적금 · 취업지원패키지 · 허브센터 사업 관리 프로토타입 / 백엔드 2개 · 프런트엔드 3개'],['수상','전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발) · 2026학년도 2학기 SW캡스톤디자인 경진대회 장려상'],['검증 방식','실서류 수기 채점 결과와 시스템 판정 대조 · 합성 서류 자동 검사'],['시연 화면','시연 서버에서 촬영한 화면입니다. 개인정보는 가리고 실서류 검증 결과는 집계치로만 공개합니다.'],['기술','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite, GitHub Actions']],
  links:[['GitHub','https://github.com/zohijin-k/26-2-capstone']],
@@ -2171,7 +2025,7 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
  award:'산업통상부 공공데이터 활용 아이디어 공모전 우수상',
  desc:'품목별 무역 통계와 업종별 위험지수로 중소기업의 수출 후보국을 비교하는 서비스.',
  tags:['FastAPI','React','TypeScript'],impl:'품목별 무역 통계 · 국가별 점수 산출 · PDF 보고서',crole:'1인 기획 · 디자인 · 개발',
- cover:{type:'browser',url:'eaai-one.vercel.app',img:'img/eaai-landing.jpg',full:'img/eaai-landing.jpg',top:true,alt:'EAAI 수출 시장 분석 메인 화면. 김치의 품목 코드와 기업 조건을 입력하는 화면'},
+ cover:{type:'browser',url:'eaai-one.vercel.app',img:'img/eaai-landing.webp',full:'img/eaai-landing.webp',top:true,alt:'EAAI 수출 시장 분석 메인 화면. 김치의 품목 코드와 기업 조건을 입력하는 화면'},
  lede:'중소기업이 품목별 무역 통계와 거래 위험을 한곳에서 비교할 수 있도록 EAAI를 만들었습니다. 같은 기업이 수출 품목만 김치에서 라면으로 바꾸면 베트남의 점수는 13점 오르고 독일은 4점 내려갑니다. 각 나라의 점수가 달라진 이유를 보고서에서 확인할 수 있습니다.',
  meta:[['역할','개인 프로젝트 · 기획, 디자인, 프론트엔드, 백엔드'],['수상','제14회 산업통상부 공공데이터 활용 아이디어 공모전 우수상 · 한국무역보험공사 사장상'],['배포','Vercel · Railway'],['기술','Python, FastAPI, React, TypeScript, Vite, pytest']],
  links:[['웹 데모','https://eaai-one.vercel.app/'],['GitHub','https://github.com/zohijin-k/EAAI'],['PDF 보고서','files/eaai-kimchi-report.pdf'],['점수 검증 기록','https://github.com/zohijin-k/EAAI/blob/main/docs/report_checks.md']],
@@ -2185,8 +2039,8 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
    tables:[{t:'품목별 수출 적합도',tag:'2026년 12월 21일 공개 데모 · 기본 후보 5개국',head:['후보국','김치','라면'],rows:[['아랍에미리트','76점','77점'],['일본','69점','70점'],['미국','69점','73점'],['독일','69점','65점'],['베트남','57점','70점']]}],
    srcNote:{t:'5개국의 항목별 점수와 재현 방법 보기',link:'항목별 점수와 재현 방법',url:'https://github.com/zohijin-k/EAAI/blob/main/docs/report_checks.md'}},
   {l:'Screens',h:'추천 결과를 다시 확인하는 방법',tourClass:'photo-tour report-tour',tour:[
-   {label:'분석 요약',src:'img/eaai.jpg',title:'1위와 2위의 점수 차이',cap:'상위 3개국을 비교하고 어떤 항목이 순위를 갈랐는지 확인합니다. 목표국은 3위 밖이어도 보고서에 남습니다.'},
-   {label:'무역 통계',src:'img/eaai-trade.jpg',title:'비교에 쓴 품목 코드와 기준 연도',cap:'수입액과 한국 수출액을 나란히 보여줍니다. 화면의 점수 변화는 같은 품목에서 예시값을 실제 통계로 대체한 효과입니다.'},
+   {label:'분석 요약',src:'img/eaai.webp',title:'1위와 2위의 점수 차이',cap:'상위 3개국을 비교하고 어떤 항목이 순위를 갈랐는지 확인합니다. 목표국은 3위 밖이어도 보고서에 남습니다.'},
+   {label:'무역 통계',src:'img/eaai-trade.webp',title:'비교에 쓴 품목 코드와 기준 연도',cap:'수입액과 한국 수출액을 나란히 보여줍니다. 화면의 점수 변화는 같은 품목에서 예시값을 실제 통계로 대체한 효과입니다.'},
    {label:'PDF 보고서',src:'img/eaai-report.webp',pdf:'files/eaai-kimchi-report.pdf',title:'김치 수출 시장 분석 보고서 열기',cap:'아랍에미리트가 1위에 오른 근거와 5개국 무역 통계, 단계별 진출 계획을 담았습니다. PDF · 3쪽'}]},
   {l:'Design',h:'통계마다 다른 범위와 기준 연도',defs:[
    ['시장 규모 20%','다섯 나라의 수입액을 같은 연도로 비교하려고 UN Comtrade에서 공통으로 조회되는 2023년 자료를 사용했습니다. 김치는 HS 200599에 속하는 다른 가공 채소도 포함되므로 품목군 수입액으로 표기했습니다.'],
@@ -2203,8 +2057,8 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
  ]},
 mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026',scope:'Personal',title:'MAPI',sub:'Map Your API',
  desc:'웹과 API를 따로 점검하고, 장애가 생기면 원인과 다음 조치를 안내하는 로컬 모니터링 도구.',
- tags:['Spring Boot','PostgreSQL','Swift'],impl:'중복 호출 방지 · 장애 재점검',crole:'1인 개발 · AI 도구 활용',ops:'23개 경로 · 17개 자동 점검',home:{sub:'개인 프로젝트 통합 모니터링 도구',desc:'맥에서 장애 알림을 받으면 웹과 API 중 어디에서 문제가 생겼는지 확인하고, 실패한 경로를 다시 점검합니다.',impl:'자동 관측 · 원인별 조치 안내 · macOS 알림'},
- cover:{type:'browser',url:'MAPI · 모니터',img:'img/mapi-monitor.png',full:'img/mapi-monitor.png',alt:'MAPI 웹 접근 탭의 첫 페이지. 여섯 경로 모두 HTTP 200으로 응답하고 본문 검사까지 통과했습니다.',
+ tags:['Spring Boot','PostgreSQL','Swift'],impl:'중복 호출 방지 · 장애 재점검',crole:'1인 개발 · AI 도구 활용',ops:'23개 경로 · 17개 자동 점검',
+ cover:{type:'browser',url:'MAPI · 모니터',img:'img/mapi-monitor.webp',full:'img/mapi-monitor.webp',alt:'MAPI 웹 접근 탭의 첫 페이지. 여섯 경로 모두 HTTP 200으로 응답하고 본문 검사까지 통과했습니다.',
    caption:'2026년 12월 22일 제 맥에서 관측한 웹 경로 7개 중 첫 화면에 보이는 6개입니다. 신호등은 위부터 HTTP 상태, 응답 시간, 본문 검사 결과를 보여 줍니다. 여섯 경로 모두 웹 목표인 500 ms 안에 응답했습니다.',
    signals:[
      ['정상 · 실제 관측','HTTP 200 · 5~328 ms · 본문 통과','normal'],
@@ -2224,11 +2078,11 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
   {l:'Problem',h:'HTTP 200만으로 서비스 상태를 판단하기 어려운 이유',p:['2026년 12월 16일에 측정한 EAAI의 응답 시간입니다. 상태 코드만 확인하면 두 경로 모두 정상으로 보입니다.'],
    stats:[['369 ms','웹페이지'],['3,117 ms','상태 API']],
    ps:['이때 상태 API는 웹페이지보다 약 8.4배 오래 걸렸습니다. 경로별로 응답 시간과 본문 검사 결과를 기록해 지연과 본문 오류를 구분할 수 있게 했습니다.'],
-   errorShot:'img/mapi-monitor-error.png',
+   errorShot:'img/mapi-monitor-error.webp',
    errors:[['① Atlas · HTTP 오류','HTTP 503 · 94 ms · 본문 검사 생략','http'],
            ['② Beacon · 본문 오류','HTTP 200 · 48 ms · HTML 검사 실패','body']]},
   {l:'Planning',h:'브라우저를 닫아도 장애를 알 수 있도록',p:['서버가 주기적으로 웹과 API를 점검합니다. 맥 메뉴 앱은 저장된 결과를 읽고 상태가 바뀔 때 알려 줍니다.'],
-   menu:'img/mapi-menu-count.png',notice:'img/mapi-notifications.png',
+   menu:'img/mapi-menu-count.webp',notice:'img/mapi-notifications.webp',
    defs:[['장애 감지','같은 장애가 이어지면 첫 감지 때만 알립니다.'],['복구 확인','수동 요청이 성공해도 다음 자동 점검까지 기다립니다. 자동 점검이 성공하면 소리 없이 복구를 알립니다.']]},
   {l:'Role',h:'담당 역할',p:['관측 경로와 성공 기준, 호출 한도, 장애 알림과 복구 조건을 정하고 서버부터 웹 화면, 맥 메뉴 앱까지 직접 연결했습니다. 코드 구현과 테스트, 기술 문서 작성에 AI 코딩 도구를 활용했습니다.']},
   {l:'Decisions',h:'노란불은 언제 기다리고, 빨간불은 어떻게 확인할까',p:['직접 쓰다 보니 경고를 보고도 무엇을 해야 할지 판단하기 어려웠습니다. 한 번 느렸다면 다음 점검을 기다리고, 최근 5회 중 3회 이상 느리면 서버 로그를 확인하도록 안내했습니다. 기록이 오래되면 회색으로 표시해 서버가 중단됐다고 단정하지 않도록 했습니다.'],
@@ -2245,8 +2099,8 @@ mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026'
   {l:'Shots',h:'주요 화면',tour:[
    {label:'설정',src:'img/mapi-v21-desktop-targets.webp',title:'웹은 30분, 상태 API는 15분마다 점검해 하루 총 144회 호출합니다.'},
    {label:'테스트',src:'img/mapi-v21-desktop-test.webp',title:'기상 관측 API에서 첫 페이지의 데이터 10건을 JSON으로 요청합니다.'},
-   {label:'기록',src:'img/mapi-v21-records.png',title:'같은 API에서 페이지 번호만 바꿔 보낸 23번과 24번 요청을 선택합니다.'},
-   {label:'비교',src:'img/mapi-v21-comparison.png',title:'두 요청 모두 HTTP 200이지만 온도 값이 숫자에서 문자열로 바뀌었습니다.'},
+   {label:'기록',src:'img/mapi-v21-records.webp',title:'같은 API에서 페이지 번호만 바꿔 보낸 23번과 24번 요청을 선택합니다.'},
+   {label:'비교',src:'img/mapi-v21-comparison.webp',title:'두 요청 모두 HTTP 200이지만 온도 값이 숫자에서 문자열로 바뀌었습니다.'},
    {label:'모바일',group:[['img/mapi-v21-mobile-register-dark.webp','프로젝트를 등록할 환경과 기본 주소를 선택합니다.'],['img/mapi-v21-mobile-targets-dark.webp','상태 API의 자동 관측 주기를 15분으로 설정합니다.'],['img/mapi-v21-mobile-test-dark.webp','응답 형식으로 JSON을 선택하고 기상 관측 API를 호출합니다.']],title:'등록할 주소와 관측 주기를 정하고 JSON 형식으로 응답을 요청합니다.'}
    ],note:'관측 설정은 실제 운영 화면입니다. 등록과 API 테스트·기록·비교는 모의 데이터로 재현했습니다.'},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
@@ -2309,7 +2163,7 @@ jon:{cat:'team',color:'c-mint',kind:'Public Data · Career',year:'2026',scope:'T
  award:'호남권 SW창업 아이디어 경진대회 장려상',
  desc:'지원 가능한 공고와 지원을 막는 조건을 공공데이터로 계산해 보여주는 취업 내비게이션',
  tags:['JavaScript','Python','공공데이터'],impl:'차단요인 역산 · 국민연금 교차검증 · 자동 검증',
- cover:{type:'browser',url:'j-on · 전북 청년 취업 내비게이션',img:'img/jon.jpg',alt:'J:ON 메인 화면'},
+ cover:{type:'browser',url:'j-on · 전북 청년 취업 내비게이션',img:'img/jon.webp',alt:'J:ON 메인 화면'},
  lede:'지원 가능한 공고 수, 지원을 막는 조건, 조건 하나를 충족했을 때 추가로 열리는 공고 수를 공공데이터로 계산합니다.',
  meta:[['역할','기획, 데이터 처리, 디자인, 개발, 제안서 작성 (팀원은 자료조사)'],['구분','제3회 호남권 SW창업 아이디어 경진대회'],['수상','장려상'],['기술','JavaScript, Python, KMeans 직접 구현, 국민연금 · 교육부 공공데이터']],
  links:[['GitHub','https://github.com/zohijin-k/J-ON']],
@@ -2319,13 +2173,13 @@ jon:{cat:'team',color:'c-mint',kind:'Public Data · Career',year:'2026',scope:'T
   {l:'Solution',h:'해결 방식',list:['불일치 조건을 역산해 단독 차단 요인과 조합 차단 요인을 구분','조건을 변경 가능성에 따라 세 그룹으로 나눠 표기','미입력 항목은 탈락이 아닌 확인 필요로 분리','채용공고를 국민연금 데이터와 교차 검증해 실제 직원 수와 고용 증감 표시','민간 채용사이트 크롤링 없이 공공기관이 개방한 데이터 6종만 사용']},
   {l:'Verification',h:'검증',p:['합성 샘플 데이터와 예시 프로필 기준 계산 결과이며, 논리 정합성 11개 항목을 스크립트로 자동 검사합니다.'],
    stats:[['36건','지원 가능 · 합성 샘플 데이터 기준'],['115건','조건 1개 충족 시 추가 · 합성 샘플 데이터 기준'],['11개','자동 검증 항목']]},
-  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/jon.jpg','메인'],['img/jon-blockers.jpg','차단 요인 분석'],['img/jon-position.jpg','나의 위치'],['img/jon-strengths.jpg','보유 역량']]}}
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/jon.webp','메인'],['img/jon-blockers.webp','차단 요인 분석'],['img/jon-position.webp','나의 위치'],['img/jon-strengths.webp','보유 역량']]}}
  ]},
 syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope:'Personal',title:'SYNE',sub:'See Your Sound',
  desc:'주행 중 차량 신호를 음악으로 변환하고 이동 경험을 앨범으로 기록하는 차량용 앱.',
  tags:['Kotlin','Jetpack Compose','AAOS'],impl:'실시간 오디오 합성 · 차량 신호 연동 · 코스 앨범',crole:'1인 기획 · 디자인 · 개발',
  video:'pSx3Z_whBS0',
- cover:{type:'screen',top:true,img:'img/syne-home.jpg',alt:'SYNE 홈 화면'},
+ cover:{type:'screen',top:true,img:'img/syne-home.webp',alt:'SYNE 홈 화면'},
  lede:'핸들을 돌리면 멜로디가 바뀌고, 정차하면 드럼과 베이스가 멈춥니다. 차량 신호로 주행 중에 음악을 합성하는 Android 앱을 만들었습니다. 같은 길을 다시 달리면 새 곡이 같은 코스의 앨범에 쌓입니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 차량용 앱 · Pleos Connect (Android Automotive OS)'],['운영·배포 상태','Pleos Connect 에뮬레이터에서 실행 확인 · 실차 검증 전'],['핵심 성과 및 검증','에뮬레이터 데모 주행 · 단위 테스트 · 오프라인 렌더 테스트 · 20회 연속 주행 안정성 측정'],['데이터','Pleos Connect SDK 차량 신호'],['기술','Kotlin, Jetpack Compose, Coroutines/Flow, Pleos Connect SDK, CarPropertyManager, AudioTrack, MediaCodec, Room']],
  links:[['YouTube 데모','https://youtu.be/pSx3Z_whBS0'],['GitHub','https://github.com/zohijin-k/SYNE']],
@@ -2343,7 +2197,7 @@ syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope
    formula:'Vehicle Signals → DriveState → SongPlanner\n  → Arranger → Renderer → SoundEngine → TripRecorder',
    list:['속도 구간에 따라 편성과 멜로디 음색이 바뀌고, 조향각은 A 마이너 펜타토닉으로 양자화한 멜로디와 패닝이 됨','급제동은 테이프 스톱으로 끊고 다음 마디 첫 박에서 다시 진입, 정차하면 드럼과 베이스가 빠짐','내비 남은 시간에 맞춰 도착 시점까지 곡 구조를 배분','드럼을 포함한 모든 소리를 웨이브테이블·polyBLEP 오실레이터와 SVF 필터로 직접 합성','실차 신호를 쓸 수 없으면 데모 주행(Replay)으로 자동 전환']},
   {l:'Album',h:'코스 앨범 · 앨범 아트',list:['출발·도착 지점을 반경 300m로 클러스터링해 같은 코스의 주행을 한 앨범의 Vol.1, Vol.2…로 묶음','주행 데이터로 무드 가중치를 정하고, 18종 매체 중 하나로 곡마다 커버를 기기 안에서 생성','휴대폰 컴패니언 앱에는 좌표를 뺀 .syne 번들로 전달']},
-  {l:'Shots',h:'주요 화면',gallery:{type:'wide2 car',items:[['img/syne-home.jpg','홈 · 장르와 목적지 선택'],['img/syne-driving.jpg','주행 화면 · 무터치 정지 그래픽'],['img/syne-track.jpg','도착 · 주행 기록과 하이라이트'],['img/syne-library.jpg','보관함 · 코스 앨범']]}},
+  {l:'Shots',h:'주요 화면',gallery:{type:'wide2 car',items:[['img/syne-home.webp','홈 · 장르와 목적지 선택'],['img/syne-driving.webp','주행 화면 · 무터치 정지 그래픽'],['img/syne-track.webp','도착 · 주행 기록과 하이라이트'],['img/syne-library.webp','보관함 · 코스 앨범']]}},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
    {t:'정지 직후 다시 재생하면 두 곡이 겹치는 문제',prob:'오디오 장치가 응답하지 않을 때 정지와 재생을 연달아 누르면 이전 곡과 새 곡이 동시에 재생됐습니다.',cause:'500ms를 기다린 뒤 새 스레드가 공용 정지 신호를 해제하면서 이전 스레드도 재생을 계속했습니다.',fix:'재생마다 정지 신호를 분리하고, 이전 출력이 해제될 때까지 다음 요청 하나만 대기시켰습니다. 초기화에 실패한 경우에도 재생 서비스가 종료를 감지합니다.',verify:'JVM에서 모의 AudioTrack의 쓰기를 막고 재생을 다시 요청했습니다. 대기 중 활성 출력은 한 개였고, 이전 출력이 끝난 뒤에 다음 곡이 시작됐습니다.'},
    {t:'내비 음성 안내 중 음악 볼륨 조절',prob:'내비 음성 안내가 나올 때 음악을 낮춰야 했는데, 플랫폼 기본 기능으로는 원하는 동작이 나오지 않았습니다.',cause:'시스템 덕킹은 이 이미지에서 꺼져 있었고, 덕킹 이벤트 권한은 시스템 앱 전용이라 일반 앱이 쓸 수 없었습니다.',tries:['미디어 포커스를 일시정지 방식으로 잡으면 안내가 나올 때 음악이 완전히 꺼짐','일시정지를 끄면 음악과 안내가 그대로 겹치고, 알림 콜백도 오지 않음'],fix:'AudioPlaybackCallback으로 내비 안내 플레이어가 재생을 시작하는 순간을 감지해, 엔진이 직접 볼륨을 낮추도록 했습니다.',verify:'디버그 빌드에 안내 음성 시뮬레이터를 넣어 동작을 확인했습니다.'},
@@ -2358,7 +2212,7 @@ syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope
 aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Personal',title:'Aquadex',sub:'3D Aquarium Catalog',
  desc:'수생생물 표본 사진을 3D 수조 속 움직이는 개체로 바꾸고, 수조와 도감에서 관찰 기록을 관리하는 웹서비스.',
  tags:['JavaScript','three.js','ONNX Runtime Web','Supabase'],impl:'브라우저 배경 제거 · 사진 기반 3D 렌더링 · 표본 저장과 장애 복구 · 읽기 전용 공유',crole:'1인 기획 · 디자인 · 개발',
- cover:{type:'browser',top:true,url:'aquadex · 실제 운영 수조',img:'img/aquadex-3d-card3.jpg',list:'img/aquadex-3d-list3.jpg',hero:'img/aquadex-live3.webp',full:'img/aquadex-live3.webp',alt:'실제 운영 중인 담수 3D 수조를 둘러보고 동남참게를 확대해 표본 사진을 연 뒤 먹이를 주는 화면 (읽기 전용 공유, 2026-12-16 촬영)'},
+ cover:{type:'browser',top:true,url:'aquadex · 실제 운영 수조',img:'img/aquadex-live-freshwater.webp',hero:'img/aquadex-live3.webp',full:'img/aquadex-live3.webp',alt:'실제 운영 중인 담수 3D 수조를 둘러보고 동남참게를 확대해 표본 사진을 연 뒤 먹이를 주는 화면 (읽기 전용 공유, 2026-12-16 촬영)'},
  lede:'수생생물 연구자가 직접 채집한 표본과 종을 구분한 근거를 함께 공유할 수 있도록 3D 수조와 도감을 만들었습니다. 수조에서 개체를 고르면 실제 표본 사진과 연구자의 관찰 기록이 열립니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['운영','연구자가 직접 채집한 표본으로 운영 중'],['이용 방식','편집은 허용된 계정 · 관람은 읽기 전용 공유 링크'],['기술','HTML, CSS, JavaScript, three.js (WebGL 2), Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel']],
  links:[['Aquadex','https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06'],['Aquadex (sample)','https://aquadex-three.vercel.app/?preview=aquarium'],['GitHub','https://github.com/zohijin-k/Aquadex']],
@@ -2380,16 +2234,16 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
   {l:'Sharing',h:'공유 수조를 다시 열 때',p:['공유 링크를 열 때마다 서버에서 유효성을 확인합니다. 수조의 버전이 같으면 사진을 다시 받지 않습니다. 연결이 끊기면 마지막 수조를 그대로 보여 주고, 서버가 공유 종료를 확인하면 브라우저에 저장한 사본을 지웁니다.']},
   {l:'Shots',h:'주요 화면',subs:[
    {h:'사진 변환',p:['편집자가 표본 사진을 올리면 배경을 지우고 수조에 넣을 모습을 고릅니다. 같은 무늬발게 사진을 세 가지로 변환한 화면입니다.'],tourClass:'photo-tour',tour:[
-     {label:'배경 제거',src:'img/aquadex-v4-cutout.jpg',title:'사진에서 표본만 남기고 배경을 지웁니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'},
-     {label:'도트 변환',src:'img/aquadex-v3-convert.jpg',title:'배경을 지운 표본을 도트로 변환합니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'},
-     {label:'일러스트 변환',src:'img/aquadex-v3-illust.jpg',title:'같은 표본을 일러스트로 변환합니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'}]},
+     {label:'배경 제거',src:'img/aquadex-v4-cutout.webp',title:'사진에서 표본만 남기고 배경을 지웁니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'},
+     {label:'도트 변환',src:'img/aquadex-v3-convert.webp',title:'배경을 지운 표본을 도트로 변환합니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'},
+     {label:'일러스트 변환',src:'img/aquadex-v3-illust.webp',title:'같은 표본을 일러스트로 변환합니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'}]},
    {h:'표본 등록',p:['편집자만 사용하는 화면입니다. 변환한 이미지를 확인하고 국명 · 학명 · 동정 포인트를 적어 수조에 넣습니다.'],tourClass:'photo-tour single',tour:[
-     {label:'표본 등록',src:'img/aquadex-v4-registration.jpg',title:'왼쪽에서 수조에 들어갈 모습을 보며 표본 정보를 적습니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'}]},
+     {label:'표본 등록',src:'img/aquadex-v4-registration.webp',title:'왼쪽에서 수조에 들어갈 모습을 보며 표본 정보를 적습니다.',cap:'무늬발게 사진: 국립해양생물자원관 MABIK CR00247501 (공공누리 제1유형)'}]},
    {h:'관람 화면',p:['공유 링크를 받은 사람은 가입하지 않고 수조와 표본 사진, 도감을 볼 수 있습니다.'],tourClass:'photo-tour',tour:[
      {label:'3D 수조',src:'img/aquadex-v4-tanks.webp',title:'접속한 시각에 따라 수조의 빛이 달라집니다.',cap:'왼쪽 위부터 담수의 일출, 해수의 낮, 기수의 일몰, 담수의 야간 화면입니다.'},
      {label:'개체 관찰',src:'img/aquadex-v3-close.jpg',title:'개체를 누르면 확대되고 국명과 학명이 나타납니다.'},
-     {label:'표본 사진',src:'img/aquadex-v3-popup.jpg',title:'이름표를 누르면 표본 사진이 열립니다.',cap:'풀게 사진: 국립해양생물자원관 MABIK CR00247539 (공공누리 제1유형)'},
-     {label:'표본 도감',src:'img/aquadex-v3-catalog.jpg',title:'서식 환경별로 표본을 보고 국명이나 학명으로 찾습니다.'}]}
+     {label:'표본 사진',src:'img/aquadex-v3-popup.webp',title:'이름표를 누르면 표본 사진이 열립니다.',cap:'풀게 사진: 국립해양생물자원관 MABIK CR00247539 (공공누리 제1유형)'},
+     {label:'표본 도감',src:'img/aquadex-v3-catalog.webp',title:'서식 환경별로 표본을 보고 국명이나 학명으로 찾습니다.'}]}
    ],srcNote:{t:'맨 위 대표 화면은 실제 운영 수조입니다. 이 칸은 공개 예시 표본으로 찍은 기능 시연 화면이며, 표본 이미지는 국립해양생물자원관(MBRIS, 공공누리 제1유형), Wikimedia Commons(CC BY-SA 2.5, CC0), MNHN(CC BY 4.0), Wu 외 2019(CC BY)의 공개 사진을 변환한 것입니다. 자세한 출처는 저장소 README를 참고하세요.',link:'저장소 README',url:'https://github.com/zohijin-k/Aquadex#%EC%98%88%EC%8B%9C-%ED%91%9C%EB%B3%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80'}},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
    {t:'종잇장처럼 납작하던 3D 새우',prob:'위에서 찍은 새우 사진이 3D 수조에서 종잇장처럼 납작하게 보였습니다.',cause:'위에서 찍은 사진을 액자처럼 세워서 띄웠고, 몸통 단면도 납작했습니다.',fix:'몸이 곧고 다리가 양쪽에 있고 길면 위에서 찍은 사진으로 보고, 머리를 앞으로 돌려 등이 위로 오게 눕혔습니다. 두께는 원의 단면 공식으로 둥글게 만들고, 같은 방식을 가재 몸통(원통)과 게 등딱지(낮은 돔)에도 적용했습니다.',verify:'위에서 찍은 새우와 옆에서 찍은 새우를 구분하고 머리 방향을 찾는지 테스트로 확인합니다.'},
@@ -2408,7 +2262,7 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
 simbly:{cat:'personal',color:'c-sage',kind:'Web App',year:'2026',scope:'Personal',title:'Simbly',sub:'노트북 사양 체험',
  desc:'노트북 사양에 따른 성능 차이를 직접 체험하고 자신에게 필요한 사양 기준을 기록하는 서비스.',
  tags:['JavaScript','Canvas 2D','Playwright'],impl:'CPU 이산 사건 시뮬레이션 · GPU 프레임 · 입력 지연 체험 · 화면 주사율 측정 · 숫자별 근거 표시 · 사전 등록 실측 연구 · 기록 보호',crole:'1인 기획 · 디자인 · 개발',
- cover:{type:'browser',url:'simbly · CPU 단계로 찾기',img:'img/simbly-cpu-crop.jpg',hero:'img/simbly-cpu-hero.webp',full:'img/simbly-cpu-motion.webp',alt:'같은 사진 32장을 1단계 조건으로 내보낸 뒤 그만큼 기다려도 괜찮은지 답하는 CPU 단계 체험'},
+ cover:{type:'browser',url:'simbly · CPU 단계로 찾기',img:'img/simbly-gpu-landscape.webp',hero:'img/simbly-cpu-hero.webp',full:'img/simbly-cpu-motion.webp',alt:'같은 사진 32장을 1단계 조건으로 내보낸 뒤 그만큼 기다려도 괜찮은지 답하는 CPU 단계 체험'},
  lede:'노트북을 고를 때 30fps와 60fps의 차이가 궁금하다면 같은 장면을 두 가지 프레임 속도로 움직여 볼 수 있습니다. 작업별로 조건을 하나씩 바꿔 가며 내게 충분한 사양을 가늠하고 그 기준을 기록하는 웹앱을 만들었습니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 체험형 웹앱'],['운영·배포 상태','웹 공개 배포 (Vercel)'],['핵심 성과 및 검증','계산 엔진 테스트, Chromium · Firefox · WebKit 화면 테스트, 타입 검사(엔진 strict), 성능 측정'],['기술','HTML, CSS, JavaScript(ES Modules), Canvas 2D, Node.js, Playwright, TypeScript(checkJs), Vercel']],
  links:[['Simbly','https://simbly-six.vercel.app'],['GitHub','https://github.com/zohijin-k/Simbly']],
@@ -2424,17 +2278,17 @@ simbly:{cat:'personal',color:'c-sage',kind:'Web App',year:'2026',scope:'Personal
   {l:'Role',h:'담당 역할 및 협업',p:['기획부터 디자인, 계산 엔진과 화면 개발, 테스트까지 혼자 맡았습니다. 기획과 구현에는 AI 코딩 도구를 활용했습니다. 각 수치에 어떤 근거를 표시할지 정하고, 화면을 변경할 때마다 전후 화면과 테스트 결과를 비교했습니다.']},
   {l:'CPU',h:'시스템 설계 및 구현 · CPU',p:['보정한 사진 32장을 내보내는 상황을 가정합니다. 단계별 체험에서는 가장 빠른 조건부터 시작해 매번 그만큼 기다릴 수 있는지 답합니다. 직접 비교에서는 기준 속도와 1.5배, 2배 속도를 나란히 놓고 코어별 처리 시간을 확인합니다.'],
    defsH:'계산 방식',defs:[['조건','가상 4코어(코어당 1.0 CU/s)의 처리량만 1.0 · 1.5 · 2.0배로 바꿉니다. 코어 수를 늘려 배속을 만들지 않아, 비교하는 조건이 하나로 유지됩니다.'],['작업량','작업은 32조각이고, 보정 수준(기본 · 보통 · 정밀)에 따라 조각당 0.4 · 0.75 · 1.25 CU입니다. 보통 수준이면 기준 속도 6.00초, 1.5배 4.00초, 2배 3.00초입니다.'],['시뮬레이션','이산 사건 시뮬레이션이 조각을 비어 있는 코어에 배정하고, 그 실행 기록에 맞춰 사진이 완성되는 순간을 그립니다. 작동 원리를 켜면 코어별로 조각이 처리된 시간이 타임라인으로 보입니다.']],
-   gallery:{type:'wide',items:[['img/simbly-cpu-cores.jpg','CPU 직접 비교 · 작동 원리를 켜면 코어 네 개가 조각을 처리한 시간을 속도별로 보여 줍니다','세 처리 속도에서 코어 1부터 4까지 조각을 처리한 시간이 막대로 표시된 CPU 직접 비교 화면']]}},
+   gallery:{type:'wide',items:[['img/simbly-cpu-cores.webp','CPU 직접 비교 · 작동 원리를 켜면 코어 네 개가 조각을 처리한 시간을 속도별로 보여 줍니다','세 처리 속도에서 코어 1부터 4까지 조각을 처리한 시간이 막대로 표시된 CPU 직접 비교 화면']]}},
   {l:'GPU',h:'장면을 움직이고 내 기준을 저장하기',srcNote:{t:'갱신 속도 전환과 탭 복귀를 검사한 브라우저 테스트',link:'브라우저 테스트',url:'https://github.com/zohijin-k/Simbly/pull/4'},p:['먼저 장면을 움직여 봅니다. 부드러움은 화면 갱신 속도를 확인한 뒤 답할 수 있고, 마지막으로 괜찮다고 답한 조건을 저장합니다.','네 체험 중 화면 반응 자체가 조건마다 달라지는 것은 GPU 체험입니다. 부드러움 · 반응 속도 · 끊김 가운데 하나를 골라 좋은 조건부터 한 장면씩 움직여 보고 괜찮은지 답합니다. 직접 비교에서는 장면을 누른 채 좌우로 끌면 두 화면이 같은 입력을 받고 각자의 조건으로 따라옵니다. 조건은 초당 30 · 45 · 60장, 추가 입력 지연 0 · 60 · 150 ms, 간격 흔들림 3% 또는 35%(1.2초마다 평균 60 ms 끊김 추가)입니다.'],
    defsH:'구성',defs:[['프레임 계획','프레임 길이는 조건과 시드만으로 정해집니다. 같은 조건과 시드면 언제 실행해도 같은 프레임 순서가 나옵니다.'],['입력 반영','화면이 갱신될 때마다 엔진이 새 장면을 그릴지, 이전 장면을 반복할지 정합니다. 입력은 ‘입력 시각 + 지연’이 장면 시각에 닿은 첫 장면부터 반영됩니다.'],['화면 한계','브라우저의 화면 갱신 간격을 재서 주사율을 추정합니다. 조건의 프레임 수가 주사율보다 높으면 ‘이 화면에서 볼 수 없음’을 표시하고, 주사율로 나누어떨어지지 않는 조건은 화면 한계 때문에 간격이 번갈아 달라진다고 알립니다.'],['작동 원리','켜면 장면 아래에 화면 갱신마다 새 장면 · 반복 장면 · 입력이 반영된 시점을 타임라인으로 그립니다.'],['모션 줄이기','기기에서 모션 줄이기를 켜 두면 장면을 움직이지 않는 상태로 보여 줍니다.']],
-   gallery:{type:'wide2',items:[['img/simbly-gpu-steps.webp','GPU 단계로 찾기 · 장면을 움직여 본 뒤 괜찮은지 답하고 다음 단계로 넘어갑니다','게임 장면을 움직여 본 뒤 괜찮음 · 불편함으로 답하는 GPU 단계 체험'],['img/simbly-gpu.jpg','GPU 직접 비교 · 같은 풍경을 초당 60장(A)과 30장(B)으로 나란히 보여 줍니다 (다크 모드)','다크 모드에서 두 프레임 조건의 풍경 장면을 나란히 놓은 직접 비교 화면']]},
-   gallery2:{type:'wide',items:[['img/simbly-gpu-landscape.jpg','기준을 찾은 뒤 · 지나온 단계의 답과 내 기준이 함께 표시됩니다','풍경 장면에서 세 단계에 답한 뒤 내 기준과 지나온 단계의 답이 표시된 GPU 화면']]}},
+   gallery:{type:'wide2',items:[['img/simbly-gpu-steps.webp','GPU 단계로 찾기 · 장면을 움직여 본 뒤 괜찮은지 답하고 다음 단계로 넘어갑니다','게임 장면을 움직여 본 뒤 괜찮음 · 불편함으로 답하는 GPU 단계 체험'],['img/simbly-gpu.webp','GPU 직접 비교 · 같은 풍경을 초당 60장(A)과 30장(B)으로 나란히 보여 줍니다 (다크 모드)','다크 모드에서 두 프레임 조건의 풍경 장면을 나란히 놓은 직접 비교 화면']]},
+   gallery2:{type:'wide',items:[['img/simbly-gpu-landscape.webp','기준을 찾은 뒤 · 지나온 단계의 답과 내 기준이 함께 표시됩니다','풍경 장면에서 세 단계에 답한 뒤 내 기준과 지나온 단계의 답이 표시된 GPU 화면']]}},
   {l:'Memory · Storage',h:'메모리 · 저장 공간',p:['CPU와 저장 공간 체험은 설정한 속도로 계산한 대기 시간을 보여 주고, 메모리 체험은 앱별 사용량을 시각화합니다. 사용자가 움직이는 장면의 반응이 실제로 달라지는 체험은 GPU입니다.'],
    defs:[['메모리','함께 사용할 앱을 고르면 가상 메모리 사용량을 16·24·32GB와 비교합니다. 용량의 80%를 넘으면 ‘빠듯함’, 100%를 넘으면 ‘부족’으로 표시합니다. 앱별 사용량은 수정할 수 있습니다. ‘내 작업 선택’에서는 제작사의 공식 최소·권장 메모리를 가상 사용량과 별도로 보여 줍니다.'],['저장 공간','파일을 담아 512GB · 1TB · 2TB에서 남는 공간을 보고(시스템 예약 30GB는 예시), 파일을 옮기는 시간(크기 ÷ 속도)을 500 · 1,500 · 3,000 MB/s에서 비교합니다. 남은 공간보다 큰 파일은 옮기지 못한다고 알려 줍니다.']],
-   gallery:{type:'wide2',items:[['img/simbly-memory.jpg','메모리 · 고른 app 창이 쌓이고 용량별 여유를 비교합니다','app 창이 쌓이고 예시 사용량 11.8GB를 16 · 24 · 32GB와 비교하는 메모리 체험 화면'],['img/simbly-storage.jpg','저장 공간 · 담은 파일과 용량별 남는 공간','55GB가 필요한 파일을 담고 512GB · 1TB · 2TB별 남는 공간을 비교하는 화면']]}},
+   gallery:{type:'wide2',items:[['img/simbly-memory.webp','메모리 · 고른 app 창이 쌓이고 용량별 여유를 비교합니다','app 창이 쌓이고 예시 사용량 11.8GB를 16 · 24 · 32GB와 비교하는 메모리 체험 화면'],['img/simbly-storage.webp','저장 공간 · 담은 파일과 용량별 남는 공간','55GB가 필요한 파일을 담고 512GB · 1TB · 2TB별 남는 공간을 비교하는 화면']]}},
   {l:'Evidence',h:'숫자마다 근거 표시',folds:[{sum:'실측 연구의 조건과 판정 기록',p:['근거 표시를 믿을 수 있게 하려고, 실측은 서비스와 분리된 연구 화면과 도구에서만 했습니다. 측정 전에 판정 기준(프로토콜)을 정해 SHA256으로 고정한 뒤 측정했고, 실패한 판정도 지우거나 다시 돌리지 않고 기록으로 남겼습니다.'],
    defs:[['측정 조건','AC 전원에서, 다른 프로그램의 CPU 사용률이 15초 간격으로 세 번 연속 100% 이하일 때만 측정을 시작합니다. 측정 중에는 테스트나 빌드를 시작하지 않습니다.'],['판정 반영','검증 결과는 서비스 표시에 그대로 이어집니다. 실제 작업 완료 시간을 재현하는 기준이 실패해, 그 모델 값은 서비스에서 미확인으로 둡니다.'],['측정 큐','실행기가 결과를 남기지 못하면 즉시 멈추고, 이미 판정된 단계는 실패였더라도 다시 실행하지 않습니다. 측정용 브라우저가 지워진 상태에서 실행기가 700번 반복 호출된 사고 뒤에 이렇게 고쳤습니다.'],['근거 등록부','연구 화면의 근거 등록부가 보존된 원본 측정 기록에서 다시 만들어지는지 검사합니다.']]}],p:['화면의 숫자에는 예시(가상 조건) · 실측 · 모델 추정 · 미확인 중 하나를 붙입니다. 모델 추정은 미리 정한 검증을 통과한 경우에만 쓰고, 검증에 실패했거나 실행하지 않은 모델 값은 미확인으로 표시합니다. 체험에서 고른 기준도 같은 표시를 단 채로 저장됩니다.','예를 들어 GPU 체험에서 엔진이 계산한 프레임 간격은 예시, 지금 쓰는 브라우저에서 잰 표시 간격은 실측으로 표시합니다.'],
-   gallery:{type:'wide2',items:[['img/simbly-gpu-evidence.jpg','GPU 측정과 근거 · 엔진 계산값은 예시, 이 브라우저에서 잰 표시 간격은 실측, 입력 → 빛은 미확인'],['img/simbly-records.jpg','작업과 기준 · 정한 기준을 예시 표시와 함께 문장으로 정리하고, 사양표에서 찾아볼 곳을 안내합니다']]}},
+   gallery:{type:'wide2',items:[['img/simbly-gpu-evidence.webp','GPU 측정과 근거 · 엔진 계산값은 예시, 이 브라우저에서 잰 표시 간격은 실측, 입력 → 빛은 미확인'],['img/simbly-records.webp','작업과 기준 · 정한 기준을 예시 표시와 함께 문장으로 정리하고, 사양표에서 찾아볼 곳을 안내합니다']]}},
   {l:'Tech',h:'기술 구성',list:['화면과 분리된 계산 엔진 · 엔진은 DOM에 의존하지 않아 브라우저와 Node 테스트가 같은 코드를 실행합니다. 화면은 조건을 넘기고, 엔진이 돌려준 실행 기록으로 장면을 그립니다.','빌드 없는 정적 웹앱 · 브라우저 ES 모듈과 Canvas 2D로 동작하고 실행 의존성이 없습니다. Vercel 보안 헤더로 스크립트와 스타일을 같은 출처에서만 불러옵니다.','필요할 때 불러오기 · 첫 화면은 네 체험과 작업과 기준에 필요한 모듈만 불러오고, 연구 화면 · 근거 등록부 · 예전 MacBook 기록 호환 코드는 필요할 때 불러옵니다.','기록 보호 · 기록은 브라우저 localStorage에만 저장합니다. 저장된 기록 일부를 읽을 수 없으면 안전한 상태로 열고 원본을 복구용 사본으로 남깁니다. 사본을 만들 수 없거나 저장 공간이 부족하면 자동 저장을 멈추고 기존 기록을 내려받을 수 있게 합니다.']},
   {l:'Troubleshooting',h:'트러블슈팅',trouble:[
    {t:'30Hz 화면에서 60fps를 저장한 이유',prob:'화면이 초당 30번 갱신되는 조건에서 장면을 움직이고 바로 답하자 60fps가 내 기준으로 저장됐습니다.',cause:'표시할 수 있는 프레임 수를 확인하기 전에 답변 버튼이 열렸습니다.',fix:'부드러움 항목에서만 화면 갱신 간격 40개를 확인한 뒤 응답을 받습니다. 30Hz에서는 60·45fps를 건너뜁니다. 탭으로 돌아오면 다시 측정하고, 6초 내에 확인하지 못하면 이전 기록을 유지합니다.',verify:'Chromium·Firefox·WebKit에서 30·60·120Hz를 모의했습니다. 30Hz에서 첫 측정 전에는 답할 수 없었고 30fps 단계만 저장됐습니다. 화면 갱신이 느려지거나 다시 빨라질 때도 확인했습니다.'},
@@ -2446,7 +2300,7 @@ simbly:{cat:'personal',color:'c-sage',kind:'Web App',year:'2026',scope:'Personal
 gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',scope:'Personal',title:'GSBP',sub:'Good Standing Bridge',
  desc:'국내 체류 외국인 대상 명의대여 사기 메시지를 판별하고 근거를 설명하는 서비스',
  tags:['Next.js','TypeScript','Claude API'],impl:'규칙 엔진 판정 · AI 근거 생성 · 이중언어',
- cover:{type:'phones',imgs:[['img/gsb-3.jpg','GSBP 메시지 판별 화면'],['img/gsb-1.jpg','GSBP 진단 화면']]},
+ cover:{type:'phones',imgs:[['img/gsb-3.webp','GSBP 메시지 판별 화면'],['img/gsb-1.webp','GSBP 진단 화면']]},
  lede:'체류자격별 이용 가능한 금융 서비스를 안내하고, 명의대여를 유인하는 메시지를 규칙 엔진과 생성형 AI로 판별합니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','2026 금융 AI Challenge (금융보안원)'],['기술','Next.js 16, React 19, TypeScript, Claude API, Vercel']],
  links:[['웹 데모','https://gsb-virid.vercel.app/'],['GitHub','https://github.com/zohijin-k/GSBP']],
@@ -2454,7 +2308,7 @@ gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',sco
   {l:'Problem',h:'문제',p:['입국 초기 외국인은 한도제한계좌로 금융 이용이 제한되며, 이를 노린 외국인등록증 명의대여 유인이 범죄로 이어집니다. 외국인 대상 계좌 해제 요건을 공식 문서로 공개한 은행은 없습니다.']},
   {l:'Solution',h:'해결 방식',p:['위험 판정은 규칙 엔진이, 판정 근거 설명은 생성형 AI가 담당하도록 역할을 분리했습니다.'],
    list:['메시지를 위험 · 주의 · 안전으로 판정하고 Claude로 근거 문장 생성','AI 응답 실패 시 규칙 엔진 설명으로 대체','은행이 보는 정보, 실제 상황, 대포통장 패턴의 3열 비교','은행 8곳의 통과 가능성과 요건, 서류 체크리스트 제공','자체 신용점수 미생성, 수수료 미수취 원칙']},
-  {l:'Screens',h:'주요 화면',gallery:{type:'phone',items:[['img/gsb-0.jpg','프로필 선택'],['img/gsb-4.jpg','체류자격별 금융 정보'],['img/gsb-1.jpg','진단'],['img/gsb-2.jpg','은행별 경로'],['img/gsb-6.jpg','서류 체크리스트'],['img/gsb-3.jpg','메시지 판별']]}}
+  {l:'Screens',h:'주요 화면',gallery:{type:'phone',items:[['img/gsb-0.webp','프로필 선택'],['img/gsb-4.webp','체류자격별 금융 정보'],['img/gsb-1.webp','진단'],['img/gsb-2.webp','은행별 경로'],['img/gsb-6.webp','서류 체크리스트'],['img/gsb-3.webp','메시지 판별']]}}
  ]},
 speakup:{cat:'team',color:'c-lav',kind:'Speech AI · Coaching',year:'2026',scope:'Team',title:'SpeakUp',sub:'로컬 AI 면접·말하기 코치',
  award:'JBNU AI·SW 경진대회 동상',
@@ -2519,7 +2373,6 @@ tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2
 stepnav:{cat:'personal',color:'c-mint',kind:'Public Data · Web App',year:'2026',scope:'Personal',title:'StepNav',sub:'전국 복지·청년정책 내비게이션',
  desc:'공공 API 네 곳의 지원제도를 모아 거주지와 필요한 지원으로 찾고, 신청 준비를 이어갈 수 있는 서비스입니다.',
  tags:['Python','Node.js','JavaScript','Playwright'],impl:'공공데이터 정규화 · 중복 판별 · 신청 경로 안내',crole:'1인 기획 · UX 설계 · 개발',ops:'4개 출처 · 16,983건 공개',
- home:{sub:'복지·청년정책 내비게이션',desc:'정부24, 복지로, 온통청년의 정책을 한곳에 모았습니다. 지역과 필요한 지원을 고르면 신청에 필요한 확인 순서를 안내합니다.',impl:'공공 API 통합 · 검색 · 신청 경로'},
  cover:{type:'browser',top:true,url:'StepNav',img:'img/stepnav-national.webp',hero:'img/stepnav-guide.webp',heroAlt:'전주시 면접 정장 대여의 대상과 제출 서류를 경유지로 표시한 화면',full:'img/stepnav-guide.webp',alt:'전국 복지정책 16,983건을 여섯 분야로 나눈 StepNav 지도',caption:'전주시 면접 정장 대여 정책을 선택한 화면입니다. 지원 대상과 제출 서류를 두 경유지로 표시하고, 신청 기간과 방법은 전주시에 확인하도록 안내합니다.'},
  lede:'전북도청에서 청년정책 가이드북을 내비게이션처럼 만들 수 있느냐는 질문을 받았습니다. 전주에서 면접을 앞둔 청년이 사업명을 몰라도 정장을 빌릴 곳을 찾고, 필요한 서류와 신청 방법까지 확인할 수 있도록 StepNav를 만들었습니다.',
  meta:[['역할','1인 기획 · 데이터 수집과 정제 · 검색 및 지도 개발 · 배포'],['공개 범위','전국 복지 16,983건 중 전국 청년 2,961건, 그중 전북 140건 (2026. 12. 21. 수집 기준)'],['기술','Python, Node.js, JavaScript, SVG, Playwright, GitHub Actions, Vercel Functions·Blob']],
@@ -2549,14 +2402,14 @@ stepnav:{cat:'personal',color:'c-mint',kind:'Public Data · Web App',year:'2026'
 haenggan:{cat:'personal',color:'c-sage',kind:'Social Reading',year:'2026',scope:'Personal',title:'행간',sub:'함께 읽는 전자책 서비스',
  desc:'읽은 위치까지만 친구의 밑줄과 메모가 공개되는 함께 읽기 서비스',
  tags:['Next.js','Supabase','epub.js'],impl:'진행도 연동 공개 · 참여자별 색상 · 초대 코드',
- cover:{type:'browser',url:'행간 · space between lines',img:'img/haenggan-start.jpg',alt:'행간 시작 화면: 새로 시작하기와 초대 코드 참여'},
+ cover:{type:'browser',url:'행간 · space between lines',img:'img/haenggan-start.webp',alt:'행간 시작 화면: 새로 시작하기와 초대 코드 참여'},
  lede:'친구들과 같은 전자책을 읽으며, 각자 읽은 위치까지만 서로의 밑줄과 메모가 공개되는 서비스입니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','개인 프로젝트'],['기술','Next.js, Supabase, epub.js']],
  links:[['GitHub','https://github.com/zohijin-k/haenggan']],
  secs:[
   {l:'Problem',h:'문제',p:['책에 직접 메모하기를 꺼리는 독자가 많고, 기존 전자책의 공유 기능은 스포일러를 고려하지 않습니다.']},
   {l:'Solution',h:'해결 방식',list:['각자 가장 멀리 읽은 위치 이전의 메모만 표시해 스포일러 방지','참여자마다 고정 색상을 배정해 작성자 구분','6자리 초대 코드와 닉네임으로 참여']},
-  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/haenggan-start.jpg','시작 화면 · 새 행간 만들기와 초대 코드로 참여, 하이라이트 색 선택']]}},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/haenggan-start.webp','시작 화면 · 새 행간 만들기와 초대 코드로 참여, 하이라이트 색 선택']]}},
   {l:'Next',h:'향후 계획',list:['데이터 접근 정책과 인증 강화','메모 표시 인터랙션 개선']}
  ]},
 vine:{cat:'personal',color:'c-mint',kind:'Learning Agent',year:'2026',scope:'Personal',title:'VINE',sub:'학습 흐름 복귀 에이전트',
@@ -2573,20 +2426,20 @@ vine:{cat:'personal',color:'c-mint',kind:'Learning Agent',year:'2026',scope:'Per
 prism:{cat:'personal',color:'c-lav',kind:'Research Tool',year:'2026',scope:'Personal',title:'PRISM',sub:'논문 재현 지원 도구',
  desc:'논문 PDF와 코드 저장소를 함께 분석해 재현 계획과 대응표를 만드는 도구',
  tags:['React','FastAPI','PDF 파싱'],impl:'구성요소 추출 · 논문 · 코드 비교 · 누락 정보 탐지',
- cover:{type:'browser',url:'prism · analyze a research paper',img:'img/prism-upload.jpg',alt:'PRISM 논문 업로드 화면'},
+ cover:{type:'browser',url:'prism · analyze a research paper',img:'img/prism-upload.webp',alt:'PRISM 논문 업로드 화면'},
  lede:'논문 PDF와 GitHub 저장소를 함께 분석해, 논문 재현에 필요한 정보를 여섯 항목으로 정리합니다.',
  meta:[['역할','1인 기획 · 개발'],['구분','개인 프로젝트'],['기술','React 18, TypeScript, Vite, Tailwind CSS, FastAPI']],
  links:[['GitHub','https://github.com/zohijin-k/PRISM']],
  secs:[
   {l:'Problem',h:'문제',p:['재현에 필요한 데이터셋, 손실 함수, 하이퍼파라미터가 논문과 코드에 흩어져 있고, 논문에 없는 설정도 많습니다.']},
   {l:'Output',h:'분석 항목',list:['논문 요약','단계별 구현 계획','연구 구성요소 (데이터셋, 모델, 손실, 옵티마이저, 지표)','논문 · 코드 비교표','코드 블록과 논문 섹션 매핑','누락 정보']},
-  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/prism-upload.jpg','논문 업로드 · PDF와 선택적 코드 저장소 입력'],['img/prism-structure.jpg','요약 · 논문 섹션 구조 탐지'],['img/prism-summary.jpg','요약 · 핵심 문제, 한계, 제안 방법, 실험 결과'],['img/prism-plan.jpg','구현 계획 · 단계별 재현 로드맵']]}},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/prism-upload.webp','논문 업로드 · PDF와 선택적 코드 저장소 입력'],['img/prism-structure.webp','요약 · 논문 섹션 구조 탐지'],['img/prism-summary.webp','요약 · 핵심 문제, 한계, 제안 방법, 실험 결과'],['img/prism-plan.webp','구현 계획 · 단계별 재현 로드맵']]}},
   {l:'Engineering',h:'구현',p:['PDF 파싱, 구성요소 추출, 비교 · 매핑 엔진을 모듈로 분리한 규칙 기반 구조로 구현했습니다.']}
  ]},
 spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Personal',title:'SPARK',sub:'새우류 종 동정 보조 도구',
  desc:'표본 형질을 입력하면 후보 종을 근거와 함께 순위로 제시하는 종 동정 도구',
  tags:['React 19','TypeScript','Zustand'],impl:'형질 매칭 엔진 · 국내 기록종 우선 · 신뢰도 상한',
- cover:{type:'browser',url:'spark · 표본 정보 입력',img:'img/spark-input.jpg',alt:'SPARK 표본 정보 입력 화면'},
+ cover:{type:'browser',url:'spark · 표본 정보 입력',img:'img/spark-input.webp',alt:'SPARK 표본 정보 입력 화면'},
  lede:'새우 표본의 형질을 입력하면 국내 기록종을 우선 대조하고, 후보 종을 점수와 근거와 함께 제시합니다.',
  meta:[['역할','1인 기획 · 개발'],['구분','개인 프로젝트'],['기술','React 19, TypeScript, Vite, Zustand']],
  links:[['GitHub','https://github.com/zohijin-k/SPARK']],
@@ -2594,7 +2447,7 @@ spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Pe
   {l:'Problem',h:'문제',p:['종 동정은 확인할 형질이 많고 기준이 자료마다 달라 시간이 오래 걸리며, 관찰자에 따라 결과가 달라집니다.']},
   {l:'Solution',h:'해결 방식',formula:'Score = 형질 유사도 (가중 75%)\n      + 분포 근접도\n      + 국내 기록 여부',
    list:['국내 기록종을 우선 대조하고, 일치하는 종이 없으면 해외 후보로 확장','상위 5개 후보별 일치 · 차이 형질과 출처 표시','형질 없이 분포만으로 산정한 점수는 60%로 제한, 상위 후보 간 격차가 작으면 근거 부족 표시']},
-  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/spark-input.jpg','표본 정보 입력 · 치식, 갑각 융기선, thelycum 등 형질 입력'],['img/spark-compare.jpg','후보 비교 · 상위 5개 후보 종의 형질별 대조표']]}},
+  {l:'Screens',h:'주요 화면',gallery:{type:'wide',items:[['img/spark-input.webp','표본 정보 입력 · 치식, 갑각 융기선, thelycum 등 형질 입력'],['img/spark-compare.webp','후보 비교 · 상위 5개 후보 종의 형질별 대조표']]}},
   {l:'Engineering',h:'구현',p:['매칭 엔진이 형질 유형으로만 분기하도록 설계해, 다른 분류군도 데이터 추가만으로 지원할 수 있습니다.']}
  ]}
 };
@@ -2615,13 +2468,11 @@ const titleHTML=p=>esc(p.title).replace('신청·심사','<span class="nw">신�
 
 // 썸네일이 없는 카드와 프로젝트 상세에서는 원본을 사용합니다.
 const THUMB_WIDTHS={
-  'img/docai-01-overview-crop.webp':[360,720],
-  'img/eaai-landing.jpg':[360,720],
-  'img/mapi-monitor.png':[360,720],
-  'img/simbly-cpu-crop.jpg':[720],
+  'img/eaai-landing.webp':[360,720],
+  'img/mapi-monitor.webp':[360,720],
   'img/speakup-home.webp':[360,720],
   'img/stepnav-national.webp':[360,720],
-  'img/syne-home.jpg':[720]
+  'img/syne-home.webp':[720]
 };
 function coverImage(src,alt,hero,list){
   if(hero&&src==='img/stepnav-guide.webp')return `<img src="${src}" width="1920" height="1200" style="height:auto" alt="${esc(alt)}" loading="eager" decoding="async">`;
@@ -2648,17 +2499,11 @@ function coverHTML(p,hero,list){
   }
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
-function wcHTML(k,extra='',pad=false,home=false){const p0=P[k];const p=home&&p0.home?{...p0,...p0.home}:p0;const gh=(p.links||[]).find(l=>l[0]==='GitHub');
+function wcHTML(k,extra=''){const p=P[k];const gh=(p.links||[]).find(l=>l[0]==='GitHub');
   const lab=(c,b,t)=>`<p class="${c}"><b>${b}</b>${esc(t)}</p>`;
-  const res=p.perf?lab('wc-aw wc-lab','성과',p.perf):p.ops?lab('wc-aw wc-lab','운영',p.ops):p.award?lab('wc-aw wc-lab','수상',p.award):(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'');
-  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p,false,!home)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span></div><p>${esc(p.desc)}</p>${p.crole?lab('wc-impl wc-role','역할',p.crole):''}${p.impl?lab('wc-impl','핵심 구현',p.impl):''}${res}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
-function cardHTML(k,i){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
-const HOME_WORK=ALL.slice(0,3);
-document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k,'',false,true)).join('');
-document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
-
-const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','SW캡스톤디자인 경진대회','장려상','docai'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','채움'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
-document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${P[k]&&!HIDDEN.includes(k)?` href="#${k}"`:''}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k]?.title??k)}</span></a></li>`).join('');
+  const res=p.perf?lab('wc-aw wc-lab','성과',p.perf):p.ops?lab('wc-aw wc-lab','운영',p.ops):p.award?lab('wc-aw wc-lab','수상',p.award):'';
+  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p,false,true)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span></div><p>${esc(p.desc)}</p>${p.crole?lab('wc-impl wc-role','역할',p.crole):''}${p.impl?lab('wc-impl','핵심 구현',p.impl):''}${res}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
+function cardHTML(k){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 const fbtns=[...document.querySelectorAll('#filters button')];
 let curFilter='all';
 function applyFilter(f){
@@ -2830,60 +2675,56 @@ const GALLERY_SIZES={
   'img/stepnav-saved-phone.webp':[780,1688],
   'img/stepnav-youth-phone.webp':[780,1688],
   'img/stepnav-region-phone.webp':[780,1688],
-  'img/aquadex-v3-brackish.jpg':[974,712],
-  'img/aquadex-v4-cutout.jpg':[1160,826],
-  'img/aquadex-v4-registration.jpg':[1160,982],
+  'img/aquadex-v4-cutout.webp':[1160,826],
+  'img/aquadex-v4-registration.webp':[1160,982],
   'img/aquadex-v4-tanks.webp':[1960,1436],
-  'img/aquadex-v3-catalog.jpg':[1160,826],
+  'img/aquadex-v3-catalog.webp':[1160,826],
   'img/aquadex-v3-close.jpg':[974,712],
-  'img/aquadex-v3-convert.jpg':[1160,826],
-  'img/aquadex-v3-freshwater.jpg':[974,712],
-  'img/aquadex-v3-illust.jpg':[1160,826],
-  'img/aquadex-v3-marine.jpg':[974,712],
-  'img/aquadex-v3-popup.jpg':[974,712],
-  'img/aquadex-v3-registration.jpg':[1160,826],
-  'img/eaai-landing.jpg':[1280,800],
-  'img/eaai.jpg':[1280,800],
-  'img/eaai-trade.jpg':[1280,800],
+  'img/aquadex-v3-convert.webp':[1160,826],
+  'img/aquadex-v3-illust.webp':[1160,826],
+  'img/aquadex-v3-popup.webp':[974,712],
+  'img/eaai-landing.webp':[1280,800],
+  'img/eaai.webp':[1280,800],
+  'img/eaai-trade.webp':[1280,800],
   'img/eaai-report.webp':[1280,800],
-  'img/gsb-0.jpg':[356,710],
-  'img/gsb-1.jpg':[345,713],
-  'img/gsb-2.jpg':[350,712],
-  'img/gsb-3.jpg':[347,709],
-  'img/gsb-4.jpg':[360,697],
-  'img/gsb-6.jpg':[344,714],
-  'img/haenggan-start.jpg':[969,731],
-  'img/jon-blockers.jpg':[1100,1425],
-  'img/jon-position.jpg':[1100,1060],
-  'img/jon-strengths.jpg':[1100,1034],
-  'img/jon.jpg':[1200,643],
-  'img/mapi-monitor-error.png':[1440,680],
-  'img/mapi-menu-count.png':[740,888],
-  'img/mapi-notifications.png':[740,502],
+  'img/gsb-0.webp':[356,710],
+  'img/gsb-1.webp':[345,713],
+  'img/gsb-2.webp':[350,712],
+  'img/gsb-3.webp':[347,709],
+  'img/gsb-4.webp':[360,697],
+  'img/gsb-6.webp':[344,714],
+  'img/haenggan-start.webp':[969,731],
+  'img/jon-blockers.webp':[1100,1425],
+  'img/jon-position.webp':[1100,1060],
+  'img/jon-strengths.webp':[1100,1034],
+  'img/jon.webp':[1200,643],
+  'img/mapi-monitor-error.webp':[1440,680],
+  'img/mapi-menu-count.webp':[740,888],
+  'img/mapi-notifications.webp':[740,502],
   'img/mapi-signal-guide.webp':[526,632],
   'img/mapi-source-check.webp':[1052,1364],
   'img/mapi-source-results.webp':[1052,1620],
-  'img/mapi-v21-comparison.png':[1440,960],
+  'img/mapi-v21-comparison.webp':[1440,960],
   'img/mapi-v21-mobile-register-dark.webp':[390,844],
   'img/mapi-v21-mobile-targets-dark.webp':[390,844],
   'img/mapi-v21-mobile-test-dark.webp':[390,844],
-  'img/mapi-v21-records.png':[1440,960],
+  'img/mapi-v21-records.webp':[1440,960],
   'img/mapi-v21-desktop-targets.webp':[1366,865],
   'img/mapi-v21-desktop-test.webp':[1366,865],
-  'img/prism-plan.jpg':[888,416],
-  'img/prism-structure.jpg':[879,786],
-  'img/prism-summary.jpg':[878,411],
-  'img/prism-upload.jpg':[905,677],
-  'img/simbly-cpu-cores.jpg':[1280,720],
-  'img/simbly-gpu-evidence.jpg':[1200,1083],
-  'img/simbly-gpu-landscape.jpg':[1280,720],
+  'img/prism-plan.webp':[888,416],
+  'img/prism-structure.webp':[879,786],
+  'img/prism-summary.webp':[878,411],
+  'img/prism-upload.webp':[905,677],
+  'img/simbly-cpu-cores.webp':[1280,720],
+  'img/simbly-gpu-evidence.webp':[1200,1083],
+  'img/simbly-gpu-landscape.webp':[1280,720],
   'img/simbly-gpu-steps.webp':[1120,659],
-  'img/simbly-gpu.jpg':[1280,720],
-  'img/simbly-memory.jpg':[1280,720],
-  'img/simbly-records.jpg':[1280,1312],
-  'img/simbly-storage.jpg':[1280,720],
-  'img/spark-compare.jpg':[1064,830],
-  'img/spark-input.jpg':[1066,889],
+  'img/simbly-gpu.webp':[1280,720],
+  'img/simbly-memory.webp':[1280,720],
+  'img/simbly-records.webp':[1280,1312],
+  'img/simbly-storage.webp':[1280,720],
+  'img/spark-compare.webp':[1064,830],
+  'img/spark-input.webp':[1066,889],
   'img/speakup-home.webp':[1440,900],
   'img/speakup-interview-setup.webp':[1440,900],
   'img/speakup-interview-backend.webp':[1440,900],
@@ -2897,17 +2738,10 @@ const GALLERY_SIZES={
   'img/speakup-mobile-interview-questions.webp':[390,844],
   'img/speakup-mobile-toeic-photo.webp':[390,844],
   'img/speakup-mobile-opic-question.webp':[390,844],
-  'img/stepnav-console-normalization.webp':[1600,1000],
-  'img/stepnav-console-releases.webp':[1600,1000],
-  'img/stepnav-console-sources.webp':[1600,1000],
-  'img/stepnav-info.jpg':[1600,1000],
-  'img/stepnav-mobile-info.jpg':[780,1688],
-  'img/stepnav-mobile-profile.jpg':[780,1688],
-  'img/stepnav-mobile-route.jpg':[780,1688],
-  'img/syne-driving.jpg':[1276,918],
-  'img/syne-home.jpg':[1276,918],
-  'img/syne-library.jpg':[1276,918],
-  'img/syne-track.jpg':[1276,918],
+  'img/syne-driving.webp':[1276,918],
+  'img/syne-home.webp':[1276,918],
+  'img/syne-library.webp':[1276,918],
+  'img/syne-track.webp':[1276,918],
   'img/tripick-app-preview-home.webp':[390,844],
   'img/tripick-app-preview-detail.webp':[390,844],
   'img/tripick-app-preview-save.webp':[390,844]
@@ -2924,7 +2758,7 @@ function previewSrc(src){
 }
 // 강조 표시의 좌표는 원본 화면의 픽셀 기준입니다.
 const shotCallouts={
- 'img/mapi-monitor-error.png':[
+ 'img/mapi-monitor-error.webp':[
    [[189,317,108,202],[243,587],'① HTTP 오류'],
    [[380,317,108,202],[434,587],'② 본문 오류']],
  'img/mapi-v21-desktop-targets.webp':[
@@ -2933,10 +2767,10 @@ const shotCallouts={
  'img/mapi-v21-desktop-test.webp':[
    [[872,241,278,55],[645,267],'① 등록한 API 선택','H872'],
    [[126,401,1114,81],[693,573],'② 조회 조건과 응답 형식','H683 V482']],
- 'img/mapi-v21-records.png':[
+ 'img/mapi-v21-records.webp':[
    [[150,385,428,139],[729,316],'① 비교할 두 요청 선택','H364 V385'],
    [[1159,235,115,53],[1120,156],'② 응답 비교','H1217 V235']],
- 'img/mapi-v21-comparison.png':[
+ 'img/mapi-v21-comparison.webp':[
    [[378,353,448,39],[602,245],'① 모두 HTTP 200','V353'],
    [[816,661,341,50],[986,803],'② 온도 타입 변경','V711']],
  'img/mapi-v21-mobile-register-dark.webp':[
@@ -2951,7 +2785,7 @@ function shotNotes(src){
  if(!marks)return '';
  const [w,h]=GALLERY_SIZES[src],portrait=w<h;
  const line=portrait?2.5:3.5;
- const ink=src.endsWith('error.png')?'#9f2539':'#12604d';
+ const ink=src.endsWith('error.webp')?'#9f2539':'#12604d';
  const paths=marks.map(([[x,y,width,height],[cx,cy],,connector])=>{
    const leader=connector?`<path d="M${cx} ${cy} ${connector}"/>`:'';
    return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${portrait?8:11}"/>${leader}`;
@@ -3424,7 +3258,7 @@ route();
 const io='IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches ? new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}) : null;
 const reveal=()=>{
   if(!io)return;
-  const items=document.querySelectorAll('.view:not([hidden]) :is(.htab>div,.htab li,.d-sec):not(.rv)');
+  const items=document.querySelectorAll('.view:not([hidden]) .d-sec:not(.rv)');
   const edge=innerHeight*0.92;
   const below=[...items].filter(el=>el.getBoundingClientRect().top>=edge);
   below.forEach(el=>{el.classList.add('rv');io.observe(el)});
@@ -3500,10 +3334,8 @@ window.rdFit=c=>{if(c?.classList.contains("demo-player"))return;const px=v=>pars
     c.classList.add('fit')};
 /* 표지에는 잘린 그림 대신 전체 화면을 씁니다. */
 (()=>{const W={
-  docai:{img:'img/docai-01-overview.webp'},
   stepnav:{url:'StepNav · 전국 복지',img:'img/stepnav-national.webp',keepHero:true},
-  mapi:{img:'img/mapi-monitor.png'},
-  simbly:{url:'simbly · GPU 체험',img:'img/simbly-gpu-landscape.jpg',alt:'숲길을 움직이며 화면의 부드러움을 비교하는 Simbly GPU 체험',keepHero:true},
+  simbly:{url:'simbly · GPU 체험',img:'img/simbly-gpu-landscape.webp',alt:'숲길을 움직이며 화면의 부드러움을 비교하는 Simbly GPU 체험',keepHero:true},
   aquadex:{url:'aquadex · 실제 운영 담수 수조',img:'img/aquadex-live-freshwater.webp',mobile:'img/aquadex-live-freshwater-mobile.webp',alt:'실제 운영 중인 Aquadex 담수 수조에서 수초와 바위 사이를 움직이는 게, 가재와 새우',keepHero:true}};
   Object.keys(W).forEach(k=>{if(P[k])P[k].cover.whole=W[k]});
   const base=window.coverHTML;
@@ -3543,7 +3375,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   });
 
   const slides=[...stage.querySelectorAll('.rd-slide')];
-  let drag=null,i=0,timer=0,playing=false;
+  let drag=null,i=0,timer=0,playing=false,autoStart=!reduceMotion.matches;
   // 화살표가 없는 좁은 화면에서는 슬라이드를 옆으로 밀어 전환합니다.
   const narrow=matchMedia('(max-width:900px)');
   const at=n=>slides[(n+keys.length)%keys.length],shift=x=>`translateX(${x}px)`;
@@ -3594,7 +3426,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-action],[data-i]');
     if(!b)return;
-    if(b===auto){setPlaying(!playing);return}
+    if(b===auto){autoStart=!playing;setPlaying(autoStart);return}
     setPlaying(false);
     show(b.dataset.action==='prev'?i-1:b.dataset.action==='next'?i+1:Number(b.dataset.i));
   });
@@ -3608,8 +3440,9 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
     else if(dots.contains(e.target))dots.children[i].focus({preventScroll:true});
   });
   root.addEventListener('focusin',e=>{if(e.target!==auto&&playing)setPlaying(false)});
-  reduceMotion.addEventListener('change',()=>setPlaying(false));
-  window.addEventListener('portfolio-view',()=>{if(root.closest('main').hidden)setPlaying(false)});
+  reduceMotion.addEventListener('change',()=>{autoStart=false;setPlaying(false)});
+  // 직접 넘기면 멈추고, 홈에 다시 들어오면 재생합니다. 버튼으로 멈춘 경우에는 그대로 둡니다.
+  window.addEventListener('portfolio-view',()=>setPlaying(autoStart&&!root.closest('main').hidden));
   let start=null,swiped=false;
   stage.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return;
@@ -3663,7 +3496,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   stage.addEventListener('dragstart',e=>e.preventDefault());
   if('ResizeObserver' in window)new ResizeObserver(fitStage).observe(stage);
   window.addEventListener('portfolio-view',()=>requestAnimationFrame(fitStage));
-  setPlaying(false);show(0);fitStage();
+  setPlaying(autoStart&&!root.closest('main').hidden);show(0);fitStage();
 })();
 /* 프로젝트 목록 표지 */
 (()=>{const list=document.getElementById('list-projects');if(!list)return;
