@@ -115,7 +115,6 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 .browser:has(img[src="img/mapi-monitor.webp"]){--laptop:calc(800 / 486)}
 /* 어두운 화면 가장자리에 흰 선이 비치지 않게 합니다. */
 .browser:has(img:is([src="img/mapi-monitor.webp"],[src^="img/dark/"])){--screen:#101010}
-@media(max-width:700px){.browser:has(img[src="img/mapi-monitor.webp"]){--laptop:calc(1100 / 729)}}
 :is(#list-projects .wc .cover,#v-detail .d-cover):has(>.browser){container-type:size;grid-template:minmax(0,1fr) / minmax(0,1fr)}
 :is(#v-home .rd-slide .rd-cover,#list-projects .wc .cover,#v-detail .d-cover)>.browser{
   --lid:min(91cqw,calc(100cqh / (.968 / var(--laptop) + .066)));
