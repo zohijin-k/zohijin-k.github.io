@@ -48,7 +48,6 @@
 /* 카드의 역할·성과 줄 */
 .wc-lab b{font-weight:600;color:var(--brand);margin-right:8px}
 #list-projects .wc-role{-webkit-line-clamp:2!important}
-@media (max-width:680px){#v-home #featured .wc>p.wc-role,#v-home #featured .wc>p.wc-aw{display:none}}
 /* AquaDex: 표지를 소개와 정보 표 사이에 배치 */
 .d-head.cover-top>.d-cover{order:0;margin:0}
 .d-head.cover-top{padding-bottom:24px}
@@ -142,39 +141,6 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px
 .logo .lt small{color:var(--muted)}
 
 .arrow{width:12px;height:12px;flex:none}
-
-/* 홈 구역 제목 */
-.hsec{position:relative;margin-top:72px}
-.hsec-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px;min-height:24px}
-.hsec-h .label{margin:0;font-size:12px}
-.hsec .more{margin:0;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s ease}
-.hsec .more .arrow{width:11px;height:11px;transition:transform .25s cubic-bezier(.3,.7,.4,1)}
-.hsec .more:hover{color:var(--brand)}.hsec .more:hover .arrow{transform:translate(2px,-2px)}
-.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.hrec .trail{z-index:0}
-.hpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-.hpair .hsec{margin-top:72px}
-.htab{position:relative;z-index:1;margin:0;padding:6px 24px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(30,36,34,.04),0 6px 18px rgba(30,36,34,.06)}
-.htab>div,.htab li{border-top:1px solid var(--line)}
-.htab>div:first-child,.htab li:first-child{border-top:0}
-.htab>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0;font-size:13.5px;line-height:1.55}
-.htab dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.htab dd{margin:0}
-.htab dd span{white-space:nowrap}
-.htab dd i{font-style:normal;color:var(--muted);opacity:.5;margin-inline:5px}
-.htab a{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:10px 0;text-decoration:none;font-size:13.5px;line-height:1.55;transition:color .2s ease}
-.htab a .y{font-family:var(--mono);font-size:11.5px;color:var(--brand)}
-.htab a .p{font-size:12.5px;color:var(--muted)}
-.htab a[href]:hover .n{color:var(--brand)}
-.htab a:not([href]){color:var(--muted)}
-.htab a:not([href]) .y{color:var(--muted)}
-.hrec .hsec-h{position:relative;z-index:1}
-@media (max-width:1000px){.hpair{grid-template-columns:minmax(0,1fr);gap:0}}
-@media (max-width:640px){.hpair .hsec{margin-top:48px}.htab{padding:4px 16px;border-radius:16px}.htab>div{padding:8px 0}.htab a{padding:12px 0}}
-@media (max-width:900px){.hw{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media (max-width:640px){.hsec{margin-top:48px}.hsec-h{margin-bottom:14px}
- .hw{gap:10px}
- .htab a{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.htab>div{grid-template-columns:6.8em minmax(0,1fr);gap:8px;font-size:13px}.htab .p{justify-self:start}}
 
 /* 프로젝트 목록과 표지 틀 */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -312,14 +278,6 @@ body{overflow-x:clip}
   nav .wrap{padding-block:12px 8px}
 }
 
-.trail{position:absolute;right:max(0px,calc(50% - 600px));top:-6px;width:150px;height:265px;fill:var(--muted);opacity:.22;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
-  .trail .st{opacity:0;animation:stepin .5s ease forwards;animation-delay:calc(.6s + var(--d))}
-}
-@keyframes stepin{to{opacity:1}}
-@media (max-width:960px){.trail{display:none}}
-@media (max-width:640px){.trail{display:block;width:96px;height:170px;right:-4px;top:0;opacity:.2}}
-
 /* 표지 배경색 */
 .cover,.d-cover{background:var(--cl)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover,:root:not([data-theme="light"]) .d-cover{background:var(--cd)}}
@@ -338,8 +296,6 @@ body:not(.at-home) nav .wrap{border-bottom:1px solid var(--line)}
 }
 /* 프로젝트 필터 */
 [hidden]{display:none!important}
-/* 페이지 제목 */
-
 /* 화면이 없는 프로젝트의 글자 표지 */
 .mark{width:82%;height:100%;background:var(--surface);border-radius:12px 12px 0 0;box-shadow:0 12px 32px rgba(30,36,34,.08);padding:28px 30px;display:flex;flex-direction:column;gap:18px}
 .mark .mono{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
@@ -371,21 +327,7 @@ body:not(.at-home) nav .wrap{border-bottom:1px solid var(--line)}
 
 nav{margin-inline:calc(50% - 50vw);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 
-/* 홈 구역 간격 */
-#v-home .hsec{margin-top:96px}
-#v-home .hsec-h{padding-top:28px;border-top:1px solid var(--fg);margin-bottom:8px}
-#v-home .htab{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
-#v-home .htab>div,#v-home .htab li{border-top:1px solid var(--line)}
-#v-home .htab>div:first-child,#v-home .htab li:first-child{border-top:0}
-#v-home .hpair{gap:64px}
-#v-home .hrec .trail{display:none}
-@media (max-width:1000px){#v-home .hpair{gap:0}}
-@media (max-width:640px){
- #v-home .hsec{margin-top:64px}#v-home .hsec-h{padding-top:20px}
-}
-
 /* 프로젝트 카드 */
-#v-home .hw{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:8px}
 .wc{display:block;padding:20px 24px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(30,36,34,.06);color:inherit;text-decoration:none;transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
 .wc:hover{transform:translateY(-2px)}
 .wc .cover{aspect-ratio:10/3;border:1px solid var(--line);overflow:hidden;padding:4% 12% 0;transition:transform .4s ease}
@@ -414,10 +356,6 @@ main.view{max-width:960px;margin-inline:auto}
 #list-projects .wc[hidden]{display:none}
 .wc:hover h3{color:var(--brand)}.wc h3{transition:color .2s}
 .wc:hover .wc-chip{filter:brightness(.95)}
-/* 수상 목록 */
-.htab a.p{color:var(--muted);text-decoration:none;transition:color .2s}
-.htab a.p:hover{color:var(--brand)}
-
 .d-head{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 24px}
 .d-meta{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--card-sh);padding:4px 24px}
 .d-meta a{color:var(--brand);font-weight:600}.d-meta a:hover{text-underline-offset:.2em}
@@ -447,47 +385,12 @@ main.view{max-width:960px;margin-inline:auto}
 
 /* 카드 태그와 누름 효과 */
 .wc-tags{text-align:left}
-.wc,.htab a.p,.d-meta a,.back{-webkit-tap-highlight-color:transparent}
+.wc,.d-meta a,.back{-webkit-tap-highlight-color:transparent}
 .wc:active,.wc:focus-visible{border-color:var(--brand);background:var(--surface)}
 .wc:active h3,.wc:focus-visible h3{color:var(--brand)}
 .wc:active{transform:translateY(0)}
-.htab a.p:active,.d-meta a:active,.back:active{color:var(--brand)}
+.d-meta a:active,.back:active{color:var(--brand)}
 @media (max-width:680px){.wc-tags{display:block}}
-
-/* 모바일 카드 */
-@media (max-width:680px){
- #v-home .hw{gap:12px}
- #v-home .wc{display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;padding:12px}
- #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:1/1;padding:10px 8px 0;border-radius:8px}
- #v-home .wc .cover:has(.browser){padding:10px 8px 0;align-items:stretch}
- #v-home .wc .cover .browser{border-radius:6px 6px 0 0;display:flex;flex-direction:column}
- #v-home .wc .cover .browser img{flex:1 1 0;min-height:0;object-fit:cover;object-position:top left}
- #v-home .wc .cover .phones{gap:5px}#v-home .wc .cover .phones .phone-shot{width:44%;border-radius:7px}
- #v-home .wc h3{grid-column:2;grid-row:2;margin:0;font-size:17px}
- #v-home .wc h3 small{font-size:12.5px;margin:1px 0 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #v-home .wc-meta{grid-column:2;grid-row:3;margin-top:6px;font-size:12.5px;line-height:1.6}
- #v-home .wc-meta .wc-chip{font-size:12px;padding:0 7px}
- #v-home .wc-meta .wc-chip ~ span:not(.wc-chip) ~ span{display:none}
- #v-home .wc p{grid-column:2;grid-row:4;margin-top:6px;font-size:13px;line-height:1.5;-webkit-line-clamp:2}
- #v-home .wc-foot{display:none}
- #v-home .wc .cover:has(.screen){padding:8px 7px 16%;align-items:center}
- #v-home .wc .cover .screen{width:100%;height:auto;padding:4px;border-radius:8px}
- #v-home .wc .cover .screen img{width:100%;height:auto;border-radius:4px}
- #v-home .wc .cover .screen::after{inset:4px;border-radius:4px}
-}
-
-/* 웹의 가로형 카드 */
-@media (min-width:681px){
- #v-home .wc{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:28px;padding:18px}
- #v-home .wc .cover{grid-column:1;grid-row:1/-1;aspect-ratio:16/10;padding:7% 7% 0}
- #v-home .wc .cover:has(.screen){padding:5% 7% 11%}
- #v-home .wc .cover .phones{gap:4%}#v-home .wc .cover .phones .phone-shot{width:38%}
- #v-home .wc>h3{grid-column:2;grid-row:2;margin:0 0 6px}
- #v-home .wc>.wc-meta{grid-column:2;grid-row:3}
- #v-home .wc>p{grid-column:2}
- #v-home .wc>.wc-foot{grid-column:2;margin-top:10px}
- #v-home .wc h3 small{display:block;margin:2px 0 0}
-}
 
 /* 카드 전체 링크와 GitHub 버튼 */
 .wc{position:relative}
@@ -500,23 +403,6 @@ main.view{max-width:960px;margin-inline:auto}
 .wc-gh{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13.5px;font-weight:600;color:var(--fg);text-decoration:none;padding:4px 12px;border:1px solid var(--line);transition:color .2s,border-color .2s}
 .wc-gh .arrow{width:9px;height:9px}
 .wc-gh:hover,.wc-gh:active{color:var(--brand);border-color:var(--brand)}
-@media (max-width:680px){#v-home .wc-impl{display:none}}
-/* 가로형 카드의 줄 배치 */
-@media (min-width:681px){
- /* 글은 위부터, GitHub 버튼은 아래에 붙여 카드끼리 줄을 맞춥니다. */
- #v-home .wc{grid-template-rows:16px repeat(6,auto) 1fr 16px}
- #v-home .wc-foot{align-self:end}
- #v-home #featured .wc>p.wc-role{grid-row:5}
- #v-home #featured .wc>p.wc-impl:not(.wc-role){grid-row:6}
- #v-home #featured .wc>p.wc-aw{grid-row:7;display:-webkit-box}
- #v-home #featured .wc>.wc-foot{grid-row:8}
- #v-home .wc>p{grid-row:4}
- #v-home .wc>p.wc-impl{grid-row:5}
- #v-home .wc>p.wc-aw{grid-row:6}
- #v-home .wc>.wc-foot{grid-row:7}
-}
-@media (max-width:680px){#v-home .wc-aw{display:none}}
-
 /* 문제 해결 */
 .ts{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .ts:first-of-type{margin-top:4px;padding-top:0;border-top:0}
@@ -711,16 +597,6 @@ main.view{max-width:960px;margin-inline:auto}
 .d-sec .stat span{font-size:14.5px;display:block;margin-top:4px;line-height:1.5}
 @media (max-width:640px){.d-sec .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.d-sec .stat b{font-size:24px}}
 .d-sec .cs-ps{margin-top:20px}
-/* 카드 크기 맞춤 */
-#v-home #featured{grid-auto-rows:1fr}
-#v-home #featured .wc{height:100%;box-sizing:border-box}
-@media (min-width:681px){
- #v-home .wc>.wc-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
- #v-home .wc>p{-webkit-line-clamp:2}
- #v-home .wc>p.wc-impl{-webkit-line-clamp:1!important}
- #v-home .wc>p.wc-aw{display:none}
-}
-
 /* 상세 안의 상자 */
 .cs-box{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .cs-box+.cs-box{margin-top:14px}
@@ -941,8 +817,8 @@ img,.zoom,.lb-photo{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-us
 }
 /* 버튼 공통 표면 */
 :root{
-  --lg-bg:var(--surface);--lg-bg-h:var(--tint);--lg-row:var(--surface);--lg-ring:var(--line);
-  --lg-sh:var(--control-shadow);--lg-sh-s:0 0 0 1px var(--line);
+  --lg-bg:var(--surface);
+  --lg-sh-s:0 0 0 1px var(--line);
 }
 /* 테마 전환 버튼 */
 .nav-theme{display:grid;place-items:center;flex:none;width:44px;margin:0;padding:0}
@@ -986,7 +862,6 @@ body:has(#pop:not([hidden])) .detail-list{visibility:hidden}
 .wc:active{box-shadow:var(--lg-card)}
 .wc .cover{border-color:transparent;border-radius:14px}
 @media (max-width:640px){.wc,.d-meta,.d-sec.is-card>div,.d-cover{border-radius:16px}.wc .cover{border-radius:11px}}
-#v-home .hsec-h{border-top-color:var(--line)}
 .d-meta .chips span{border:0;border-radius:999px;padding:1px 11px;background:var(--tint);color:var(--secondary);box-shadow:none}
 .wc-gh{border-color:transparent;border-radius:50%;background:var(--lg-bg);box-shadow:var(--lg-sh-s)}
 @media (prefers-reduced-motion:no-preference){
@@ -1811,24 +1686,6 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
       </div>
     </figcaption>
   </figure>
-  <div class="rd-legacy" hidden>
-  <section class="hsec hsec-work" aria-labelledby="h-work">
-    <div class="hsec-h"><h2 class="label" id="h-work">Selected Work</h2><a class="more" href="#projects">전체 프로젝트 <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a></div>
-    <div class="hw" id="featured"></div>
-  </section>
-  <div class="hpair">
-  <section class="hsec" aria-labelledby="h-stack">
-    <div class="hsec-h"><h2 class="label" id="h-stack">Skills</h2></div>
-    <dl class="htab" id="home-stack"></dl>
-  </section>
-  <section class="hsec hrec" aria-labelledby="h-rec">
-    <svg class="trail" viewBox="0 0 170 300" aria-hidden="true"><g class="st" style="--d:0.00s" transform="translate(150 14) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.18s" transform="translate(124 48) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.36s" transform="translate(132 90) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.54s" transform="translate(104 124) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.72s" transform="translate(110 168) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:0.90s" transform="translate(80 200) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:1.08s" transform="translate(86 246) rotate(200) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g><g class="st" style="--d:1.26s" transform="translate(56 280) rotate(196) scale(.9)"><path d="M0 3.2c-3.6 0-7 3.2-7 6.4 0 2.6 2.4 3.6 4 3.6 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 4-1 4-3.6 0-3.2-3.4-6.4-7-6.4z"/><ellipse cx="-6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(-20 -6.2 -1.2)"/><ellipse cx="-2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="2.3" cy="-5" rx="2.2" ry="3"/><ellipse cx="6.2" cy="-1.2" rx="2.1" ry="2.8" transform="rotate(20 6.2 -1.2)"/></g></svg>
-    <div class="hsec-h"><h2 class="label" id="h-rec">Awards</h2><a class="more" href="#awards">수상작 보기 <svg class="arrow" aria-hidden="true"><use href="#ar"/></svg></a></div>
-    <ul class="htab" id="home-rec"></ul>
-  </section>
-  </div>
-
-  </div>
 </main>
 
 <!-- ============ ABOUT ============ -->
@@ -1966,8 +1823,6 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
   <div class="grid" id="list-projects"></div>
 </main>
 
-<!-- ============ CONTACT ============ -->
-
 <!-- ============ DETAIL ============ -->
 <main id="v-detail" class="wrap view" hidden></main>
 
@@ -2032,13 +1887,12 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
 
 <script>
 const AR='<svg class="arrow" aria-hidden="true"><use href="#ar"/></svg>';
-const STEPNAV_CODE='https://github.com/zohijin-k/StepNav';
 const P={
 docai:{cat:'team',color:'c-lav',kind:'OCR · Document AI · 업무 시스템',year:'2026',scope:'Team',title:'전북 청년정책 신청·심사 지원 시스템',sub:'OCR · Document AI 기반 공공행정 업무 지원 플랫폼',
  award:'전북특별자치도지사 표창',
  desc:'청년정책 신청 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청부터 심사 · 보완까지 지원하는 기관 협력 업무 시스템.',
- tags:['Python','FastAPI','ONNX Runtime','SQLite','React'],impl:'Document AI 엔진 · 판독 신뢰도 관리 · 신청 · 심사 시스템 · DB 정합성',crole:'메인 개발자 / 시스템 설계 및 통합 주도',home:{sub:'OCR · Document AI 기반 업무 지원 플랫폼',desc:'행정 서류의 판독 결과를 사업별 심사 기준과 연결하고, 신청자와 담당자의 업무를 지원하는 기관 협력 프로젝트입니다.',perf:'전북특별자치도지사 표창'},
- cover:{type:'browser',url:'두배적금 담당자 검토 화면 · 실서류 가림',img:'img/docai-01-overview-crop.webp',full:'img/docai-01-overview.webp',alt:'AI 종합의견과 담당자 판단을 함께 보여 주는 담당자 검토 화면'},
+ tags:['Python','FastAPI','ONNX Runtime','SQLite','React'],impl:'Document AI 엔진 · 판독 신뢰도 관리 · 신청 · 심사 시스템 · DB 정합성',crole:'메인 개발자 / 시스템 설계 및 통합 주도',
+ cover:{type:'browser',url:'두배적금 담당자 검토 화면 · 실서류 가림',img:'img/docai-01-overview.webp',full:'img/docai-01-overview.webp',alt:'AI 종합의견과 담당자 판단을 함께 보여 주는 담당자 검토 화면'},
  lede:'전북특별자치도와 협력해 두 청년지원사업의 신청·심사 시스템 구축을 주도했습니다. 서류를 읽고 심사 기준과 대조하는 OCR 엔진을 단독으로 개발했습니다. 담당자는 판독이 불확실한 값을 원본과 나란히 놓고 확인할 수 있습니다.',
  meta:[['역할','OCR 엔진 설계·개발, 두 사업의 신청·심사 시스템 통합 주도'],['유형','팀 프로젝트 · 전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)'],['기간','2026년 8월 ~ 12월'],['규모','두배적금 · 취업지원패키지 · 허브센터 사업 관리 프로토타입 / 백엔드 2개 · 프런트엔드 3개'],['수상','전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발) · 2026학년도 2학기 SW캡스톤디자인 경진대회 장려상'],['검증 방식','실서류 수기 채점 결과와 시스템 판정 대조 · 합성 서류 자동 검사'],['시연 화면','시연 서버에서 촬영한 화면입니다. 개인정보는 가리고 실서류 검증 결과는 집계치로만 공개합니다.'],['기술','React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite, GitHub Actions']],
  links:[['GitHub','https://github.com/zohijin-k/26-2-capstone']],
@@ -2203,7 +2057,7 @@ eaai:{cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2
  ]},
 mapi:{cat:'personal',color:'c-lav',kind:'Java Backend · Monitoring',year:'2026',scope:'Personal',title:'MAPI',sub:'Map Your API',
  desc:'웹과 API를 따로 점검하고, 장애가 생기면 원인과 다음 조치를 안내하는 로컬 모니터링 도구.',
- tags:['Spring Boot','PostgreSQL','Swift'],impl:'중복 호출 방지 · 장애 재점검',crole:'1인 개발 · AI 도구 활용',ops:'23개 경로 · 17개 자동 점검',home:{sub:'개인 프로젝트 통합 모니터링 도구',desc:'맥에서 장애 알림을 받으면 웹과 API 중 어디에서 문제가 생겼는지 확인하고, 실패한 경로를 다시 점검합니다.',impl:'자동 관측 · 원인별 조치 안내 · macOS 알림'},
+ tags:['Spring Boot','PostgreSQL','Swift'],impl:'중복 호출 방지 · 장애 재점검',crole:'1인 개발 · AI 도구 활용',ops:'23개 경로 · 17개 자동 점검',
  cover:{type:'browser',url:'MAPI · 모니터',img:'img/mapi-monitor.png',full:'img/mapi-monitor.png',alt:'MAPI 웹 접근 탭의 첫 페이지. 여섯 경로 모두 HTTP 200으로 응답하고 본문 검사까지 통과했습니다.',
    caption:'2026년 12월 22일 제 맥에서 관측한 웹 경로 7개 중 첫 화면에 보이는 6개입니다. 신호등은 위부터 HTTP 상태, 응답 시간, 본문 검사 결과를 보여 줍니다. 여섯 경로 모두 웹 목표인 500 ms 안에 응답했습니다.',
    signals:[
@@ -2358,7 +2212,7 @@ syne:{cat:'personal',color:'c-sage',kind:'Automotive · Audio',year:'2026',scope
 aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Personal',title:'Aquadex',sub:'3D Aquarium Catalog',
  desc:'수생생물 표본 사진을 3D 수조 속 움직이는 개체로 바꾸고, 수조와 도감에서 관찰 기록을 관리하는 웹서비스.',
  tags:['JavaScript','three.js','ONNX Runtime Web','Supabase'],impl:'브라우저 배경 제거 · 사진 기반 3D 렌더링 · 표본 저장과 장애 복구 · 읽기 전용 공유',crole:'1인 기획 · 디자인 · 개발',
- cover:{type:'browser',top:true,url:'aquadex · 실제 운영 수조',img:'img/aquadex-3d-card3.jpg',list:'img/aquadex-3d-list3.jpg',hero:'img/aquadex-live3.webp',full:'img/aquadex-live3.webp',alt:'실제 운영 중인 담수 3D 수조를 둘러보고 동남참게를 확대해 표본 사진을 연 뒤 먹이를 주는 화면 (읽기 전용 공유, 2026-12-16 촬영)'},
+ cover:{type:'browser',top:true,url:'aquadex · 실제 운영 수조',img:'img/aquadex-live-freshwater.webp',hero:'img/aquadex-live3.webp',full:'img/aquadex-live3.webp',alt:'실제 운영 중인 담수 3D 수조를 둘러보고 동남참게를 확대해 표본 사진을 연 뒤 먹이를 주는 화면 (읽기 전용 공유, 2026-12-16 촬영)'},
  lede:'수생생물 연구자가 직접 채집한 표본과 종을 구분한 근거를 함께 공유할 수 있도록 3D 수조와 도감을 만들었습니다. 수조에서 개체를 고르면 실제 표본 사진과 연구자의 관찰 기록이 열립니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['운영','연구자가 직접 채집한 표본으로 운영 중'],['이용 방식','편집은 허용된 계정 · 관람은 읽기 전용 공유 링크'],['기술','HTML, CSS, JavaScript, three.js (WebGL 2), Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel']],
  links:[['Aquadex','https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06'],['Aquadex (sample)','https://aquadex-three.vercel.app/?preview=aquarium'],['GitHub','https://github.com/zohijin-k/Aquadex']],
@@ -2408,7 +2262,7 @@ aquadex:{cat:'personal',color:'c-mint',kind:'Web App',year:'2026',scope:'Persona
 simbly:{cat:'personal',color:'c-sage',kind:'Web App',year:'2026',scope:'Personal',title:'Simbly',sub:'노트북 사양 체험',
  desc:'노트북 사양에 따른 성능 차이를 직접 체험하고 자신에게 필요한 사양 기준을 기록하는 서비스.',
  tags:['JavaScript','Canvas 2D','Playwright'],impl:'CPU 이산 사건 시뮬레이션 · GPU 프레임 · 입력 지연 체험 · 화면 주사율 측정 · 숫자별 근거 표시 · 사전 등록 실측 연구 · 기록 보호',crole:'1인 기획 · 디자인 · 개발',
- cover:{type:'browser',url:'simbly · CPU 단계로 찾기',img:'img/simbly-cpu-crop.jpg',hero:'img/simbly-cpu-hero.webp',full:'img/simbly-cpu-motion.webp',alt:'같은 사진 32장을 1단계 조건으로 내보낸 뒤 그만큼 기다려도 괜찮은지 답하는 CPU 단계 체험'},
+ cover:{type:'browser',url:'simbly · CPU 단계로 찾기',img:'img/simbly-gpu-landscape.jpg',hero:'img/simbly-cpu-hero.webp',full:'img/simbly-cpu-motion.webp',alt:'같은 사진 32장을 1단계 조건으로 내보낸 뒤 그만큼 기다려도 괜찮은지 답하는 CPU 단계 체험'},
  lede:'노트북을 고를 때 30fps와 60fps의 차이가 궁금하다면 같은 장면을 두 가지 프레임 속도로 움직여 볼 수 있습니다. 작업별로 조건을 하나씩 바꿔 가며 내게 충분한 사양을 가늠하고 그 기준을 기록하는 웹앱을 만들었습니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['유형','개인 프로젝트 · 체험형 웹앱'],['운영·배포 상태','웹 공개 배포 (Vercel)'],['핵심 성과 및 검증','계산 엔진 테스트, Chromium · Firefox · WebKit 화면 테스트, 타입 검사(엔진 strict), 성능 측정'],['기술','HTML, CSS, JavaScript(ES Modules), Canvas 2D, Node.js, Playwright, TypeScript(checkJs), Vercel']],
  links:[['Simbly','https://simbly-six.vercel.app'],['GitHub','https://github.com/zohijin-k/Simbly']],
@@ -2519,7 +2373,6 @@ tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2
 stepnav:{cat:'personal',color:'c-mint',kind:'Public Data · Web App',year:'2026',scope:'Personal',title:'StepNav',sub:'전국 복지·청년정책 내비게이션',
  desc:'공공 API 네 곳의 지원제도를 모아 거주지와 필요한 지원으로 찾고, 신청 준비를 이어갈 수 있는 서비스입니다.',
  tags:['Python','Node.js','JavaScript','Playwright'],impl:'공공데이터 정규화 · 중복 판별 · 신청 경로 안내',crole:'1인 기획 · UX 설계 · 개발',ops:'4개 출처 · 16,983건 공개',
- home:{sub:'복지·청년정책 내비게이션',desc:'정부24, 복지로, 온통청년의 정책을 한곳에 모았습니다. 지역과 필요한 지원을 고르면 신청에 필요한 확인 순서를 안내합니다.',impl:'공공 API 통합 · 검색 · 신청 경로'},
  cover:{type:'browser',top:true,url:'StepNav',img:'img/stepnav-national.webp',hero:'img/stepnav-guide.webp',heroAlt:'전주시 면접 정장 대여의 대상과 제출 서류를 경유지로 표시한 화면',full:'img/stepnav-guide.webp',alt:'전국 복지정책 16,983건을 여섯 분야로 나눈 StepNav 지도',caption:'전주시 면접 정장 대여 정책을 선택한 화면입니다. 지원 대상과 제출 서류를 두 경유지로 표시하고, 신청 기간과 방법은 전주시에 확인하도록 안내합니다.'},
  lede:'전북도청에서 청년정책 가이드북을 내비게이션처럼 만들 수 있느냐는 질문을 받았습니다. 전주에서 면접을 앞둔 청년이 사업명을 몰라도 정장을 빌릴 곳을 찾고, 필요한 서류와 신청 방법까지 확인할 수 있도록 StepNav를 만들었습니다.',
  meta:[['역할','1인 기획 · 데이터 수집과 정제 · 검색 및 지도 개발 · 배포'],['공개 범위','전국 복지 16,983건 중 전국 청년 2,961건, 그중 전북 140건 (2026. 12. 21. 수집 기준)'],['기술','Python, Node.js, JavaScript, SVG, Playwright, GitHub Actions, Vercel Functions·Blob']],
@@ -2615,10 +2468,8 @@ const titleHTML=p=>esc(p.title).replace('신청·심사','<span class="nw">신�
 
 // 썸네일이 없는 카드와 프로젝트 상세에서는 원본을 사용합니다.
 const THUMB_WIDTHS={
-  'img/docai-01-overview-crop.webp':[360,720],
   'img/eaai-landing.jpg':[360,720],
   'img/mapi-monitor.png':[360,720],
-  'img/simbly-cpu-crop.jpg':[720],
   'img/speakup-home.webp':[360,720],
   'img/stepnav-national.webp':[360,720],
   'img/syne-home.jpg':[720]
@@ -2648,17 +2499,11 @@ function coverHTML(p,hero,list){
   }
   return `<div class="mark"><span class="mono"><span>${esc(c.label)}</span><span>${esc(p.year.split(' · ')[0])}</span></span><b>${esc(p.title)}</b><p>${esc(p.sub)}</p>${c.logo?`<img src="${c.logo}" alt="">`:''}</div>`;
 }
-function wcHTML(k,extra='',pad=false,home=false){const p0=P[k];const p=home&&p0.home?{...p0,...p0.home}:p0;const gh=(p.links||[]).find(l=>l[0]==='GitHub');
+function wcHTML(k,extra=''){const p=P[k];const gh=(p.links||[]).find(l=>l[0]==='GitHub');
   const lab=(c,b,t)=>`<p class="${c}"><b>${b}</b>${esc(t)}</p>`;
-  const res=p.perf?lab('wc-aw wc-lab','성과',p.perf):p.ops?lab('wc-aw wc-lab','운영',p.ops):p.award?lab('wc-aw wc-lab','수상',p.award):(pad?'<p class="wc-aw wc-aw-pad" aria-hidden="true">&nbsp;</p>':'');
-  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p,false,!home)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span></div><p>${esc(p.desc)}</p>${p.crole?lab('wc-impl wc-role','역할',p.crole):''}${p.impl?lab('wc-impl','핵심 구현',p.impl):''}${res}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
-function cardHTML(k,i){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
-const HOME_WORK=ALL.slice(0,3);
-document.getElementById('featured').innerHTML=HOME_WORK.map(k=>wcHTML(k,'',false,true)).join('');
-document.getElementById('home-stack').innerHTML=[...document.querySelectorAll('#skills-about>div')].map(d=>`<div><dt>${esc(d.querySelector('span').textContent)}</dt><dd>${[...d.querySelectorAll('li')].map(l=>`<span>${esc(l.textContent)}</span>`).join('<i>·</i> ')}</dd></div>`).join('');
-
-const REC=[['2026','전북특별자치도지사','표창','docai'],['2026','SW캡스톤디자인 경진대회','장려상','docai'],['2026','산업통상부 공공데이터 활용 아이디어 공모전','우수상','eaai'],['2026','JBNU AI·SW 경진대회','동상','speakup'],['2026','오픈소스 SW 아이디어 해커톤 캠프','최우수상','채움'],['2026','호남권 SW창업 아이디어 경진대회','장려상','jon'],['2025','오픈소스 SW 아이디어 해커톤 캠프','우수상','tosstalk']];
-document.getElementById('home-rec').innerHTML=REC.map(([y,n,a,k])=>`<li><a${P[k]&&!HIDDEN.includes(k)?` href="#${k}"`:''}><span class="y">${y}</span><span class="n">${esc(n)} ${a}</span><span class="p">${esc(P[k]?.title??k)}</span></a></li>`).join('');
+  const res=p.perf?lab('wc-aw wc-lab','성과',p.perf):p.ops?lab('wc-aw wc-lab','운영',p.ops):p.award?lab('wc-aw wc-lab','수상',p.award):'';
+  return `<article class="wc"${extra}><div class="cover" style="${pcs(k)}">${coverHTML(p,false,true)}</div><h3><a class="wc-link" href="#${k}">${esc(p.title)}</a><small>${esc(p.sub)}</small></h3><div class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span>${p.award?'<span class="wc-chip aw">Award</span>':''}<span>${esc(p.year)}</span></div><p>${esc(p.desc)}</p>${p.crole?lab('wc-impl wc-role','역할',p.crole):''}${p.impl?lab('wc-impl','핵심 구현',p.impl):''}${res}<div class="wc-foot"><span class="wc-tags">${p.tags.map(t=>'#'+esc(t)).join(' ')}</span>${gh?`<a class="wc-gh" href="${gh[1]}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:''}</div></article>`}
+function cardHTML(k){const cats=Object.keys(LISTS).filter(L=>LISTS[L].includes(k)).join(' ');return wcHTML(k,` data-cats="${cats}"`)}
 const fbtns=[...document.querySelectorAll('#filters button')];
 let curFilter='all';
 function applyFilter(f){
@@ -3413,7 +3258,7 @@ route();
 const io='IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches ? new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}) : null;
 const reveal=()=>{
   if(!io)return;
-  const items=document.querySelectorAll('.view:not([hidden]) :is(.htab>div,.htab li,.d-sec):not(.rv)');
+  const items=document.querySelectorAll('.view:not([hidden]) .d-sec:not(.rv)');
   const edge=innerHeight*0.92;
   const below=[...items].filter(el=>el.getBoundingClientRect().top>=edge);
   below.forEach(el=>{el.classList.add('rv');io.observe(el)});
@@ -3489,9 +3334,7 @@ window.rdFit=c=>{if(c?.classList.contains("demo-player"))return;const px=v=>pars
     c.classList.add('fit')};
 /* 표지에는 잘린 그림 대신 전체 화면을 씁니다. */
 (()=>{const W={
-  docai:{img:'img/docai-01-overview.webp'},
   stepnav:{url:'StepNav · 전국 복지',img:'img/stepnav-national.webp',keepHero:true},
-  mapi:{img:'img/mapi-monitor.png'},
   simbly:{url:'simbly · GPU 체험',img:'img/simbly-gpu-landscape.jpg',alt:'숲길을 움직이며 화면의 부드러움을 비교하는 Simbly GPU 체험',keepHero:true},
   aquadex:{url:'aquadex · 실제 운영 담수 수조',img:'img/aquadex-live-freshwater.webp',mobile:'img/aquadex-live-freshwater-mobile.webp',alt:'실제 운영 중인 Aquadex 담수 수조에서 수초와 바위 사이를 움직이는 게, 가재와 새우',keepHero:true}};
   Object.keys(W).forEach(k=>{if(P[k])P[k].cover.whole=W[k]});

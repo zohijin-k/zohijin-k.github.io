@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 const html=readFileSync('index.html','utf8');
 for(const [,source] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(source);
-const data=html.slice(html.indexOf('const STEPNAV_CODE='),html.indexOf('\nconst VIEWS='));
+const data=html.slice(html.indexOf('const P='),html.indexOf('\nconst VIEWS='));
 const {P:projects,ALL:ids}=vm.runInNewContext(data+'\n;({P,ALL})',{}, {timeout:2000});
 for(const lang of ['ko','en']){
   const file='cv-'+lang+'.pdf';
