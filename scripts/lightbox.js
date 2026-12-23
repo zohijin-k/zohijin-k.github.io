@@ -60,7 +60,7 @@ for(const action of ['contextmenu','dragstart']){
      copy.querySelectorAll('img').forEach(el=>el.loading='eager');
      photo.replaceChildren(copy);
    }else{
-     img.alt=z.dataset.cap;img.src=z.dataset.src;
+     img.alt=z.dataset.cap;img.src=z.dataset.phone&&matchMedia('(max-width:700px)').matches?z.dataset.phone:z.dataset.src;
    }
    document.documentElement.style.overflow='hidden';lb.hidden=false;
    caption.scrollTop=0;reset();exit.focus({preventScroll:true});

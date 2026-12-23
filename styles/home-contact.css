@@ -113,7 +113,7 @@ body:has(#pop:not([hidden])) nav{z-index:10}
 #v-home .rd-slide .rd-cover .browser{display:grid;grid-template-rows:var(--bar-height) minmax(0,1fr);background:#fff}
 #v-home .rd-slide .rd-cover :is(.browser,.screen) img{height:100%;min-height:0;object-fit:contain}
 #v-home .rd-slide .rd-cover .screen img{background:#0c0d0f}
-#v-home [href="#mapi"] .browser img{background:#f6f8fa}
+#v-home .rd-slide[href="#mapi"] .rd-cover .browser,#v-home [href="#mapi"] .browser img{background:#101010}
 #v-home [href="#eaai"] .browser img{background:#fff;object-position:center}
 #v-home [href="#stepnav"] .browser img{background:#edf2ea}
 #v-home [href="#speakup"] .browser img{background:#f6f7fc}
@@ -351,8 +351,14 @@ body:has(#pop[data-glass="webgl"]:not([hidden])) main:not([hidden]){
  #v-detail :is(.cs-tour,.cs-figs,.gallery:not(.phone)) .zoom>img{
    display:block;width:100%;height:100%;object-fit:cover;object-position:center top
  }
+ /* 신호등 창에서 안내 문장이 있는 가운데 부분을 보여 줍니다. */
+ #v-detail .gallery.focus-mid .zoom>img{object-position:center 54%}
+ #v-detail .d-cover:has(img[src="img/mapi-monitor.webp"]){aspect-ratio:5/4}
  #v-detail .cs-tour .tour-set{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2%}
  #v-detail .tour-set .zoom{width:100%;height:100%;aspect-ratio:auto}
+ /* 세 장을 한 줄에 줄여 넣지 않고 옆으로 넘겨 봅니다. */
+ #v-detail .swipe-tour .tour-set{justify-content:start;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:66%;gap:12px;aspect-ratio:auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+ #v-detail .swipe-tour .tour-set .zoom{height:auto;aspect-ratio:390/844;scroll-snap-align:start;touch-action:auto}
  #v-detail .gallery.phone{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  #v-detail .gallery.phone img{aspect-ratio:9/19;object-fit:cover;object-position:top}
  #v-detail .cs-figs:is(.pair,.pair2){grid-auto-rows:auto}

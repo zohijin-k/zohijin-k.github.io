@@ -123,15 +123,16 @@ const GALLERY_SIZES={
   'img/jon-strengths.webp':[1100,1034],
   'img/jon.webp':[1200,643],
   'img/mapi-agency-fault.webp':[934,1300],
+  'img/mapi-briefing.webp':[1800,680],
   'img/mapi-compare.webp':[1440,929],
   'img/mapi-config-fault.webp':[934,1360],
-  'img/mapi-menu-dot.webp':[540,464],
+  'img/mapi-menu-fail.webp':[540,464],
+  'img/mapi-menu-ok.webp':[540,464],
   'img/mapi-mobile-detail.webp':[390,844],
   'img/mapi-mobile-overview.webp':[390,844],
   'img/mapi-mobile-service.webp':[390,844],
-  'img/mapi-monitor-error.webp':[1440,827],
-  'img/mapi-notifications.webp':[740,502],
   'img/mapi-signal-guide.webp':[1024,1136],
+  'img/mapi-signals.webp':[1800,724],
   'img/mapi-source-check.webp':[934,1564],
   'img/mapi-source-results.webp':[934,2070],
   'img/mapi-targets.webp':[1440,929],
@@ -184,9 +185,6 @@ function previewSrc(src){
 }
 // 강조 표시의 좌표는 원본 화면의 픽셀 기준입니다.
 const shotCallouts={
- 'img/mapi-monitor-error.webp':[
-   [[51,439,328,258],[215,790],'① HTTP 오류'],
-   [[388,439,327,258],[552,790],'② 본문 오류']],
  'img/mapi-targets.webp':[
    [[236,474,138,56],[560,409],'① 웹 30분마다','H345 V474'],
    [[236,693,138,56],[590,628],'② 상태 API 15분마다','H366 V693']],
@@ -202,13 +200,12 @@ function shotNotes(src){
  if(!marks)return '';
  const [w,h]=GALLERY_SIZES[src],portrait=w<h;
  const line=portrait?2.5:3.5;
- const ink=src.endsWith('error.webp')?'#9f2539':'#12604d';
  const paths=marks.map(([[x,y,width,height],[cx,cy],,connector])=>{
    const leader=connector?`<path d="M${cx} ${cy} ${connector}"/>`:'';
    return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${portrait?8:11}"/>${leader}`;
  }).join('');
  const labels=marks.map(([, [x,y],text])=>`<b style="left:${100*x/w}%;top:${100*y/h}%">${esc(text)}</b>`).join('');
- return `<span class="shot-notes${portrait?' portrait':''}" aria-hidden="true" style="--ink:${ink}">
+ return `<span class="shot-notes${portrait?' portrait':''}" aria-hidden="true" style="--ink:#12604d">
    <svg viewBox="0 0 ${w} ${h}"><g stroke="white" stroke-width="${line+2}" opacity=".8">${paths}</g><g stroke-width="${line}">${paths}</g></svg>${labels}</span>`;
 }
 function shotButton(src,caption,hint=true){
@@ -330,11 +327,35 @@ function bindTour(tour){
   });
 }
 function signalLamp(type){
-  const tones={normal:['ok','ok','ok'],http:['bad','ok','off'],body:['ok','ok','bad'],slow:['ok','warn','ok']};
+  const tones={
+    normal:['ok','ok','ok'],slow:['ok','warn','ok'],partial:['ok','ok','warn'],
+    http:['bad','ok','off'],body:['ok','ok','bad'],connection:['bad','off','off'],
+    interrupted:['ok','off','bad'],timeout:['off','bad','off'],unknown:['off','off','off']
+  };
   return `<svg class="signal-lamp" viewBox="0 0 18 42" aria-hidden="true">
     <rect width="18" height="42" rx="9" fill="#242429" stroke="#777780"/>
     ${tones[type].map((tone,i)=>`<circle cx="9" cy="${9+i*12}" r="5" class="${tone}"/>`).join('')}
   </svg>`;
+}
+// 휴대폰에서는 좁은 화면으로 찍은 이미지를 보여 줍니다.
+function screenShot({src,phone,cap,alt}){
+  return `<figure class="screen-shot"><button type="button" class="zoom" data-src="${src}" data-phone="${phone}" data-cap="${esc(cap)}" aria-label="${esc(cap)} 크게 보기">
+    <picture><source media="(max-width:700px)" srcset="${phone}"><img src="${src}" ${gallerySize(src)} alt="${esc(alt)}" loading="lazy" decoding="async"></picture></button>
+    <figcaption>${esc(cap)}</figcaption></figure>`;
+}
+function alertFlow({title,note,steps}){
+  const icon='<svg viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="4.2" fill="#34363b"/><path d="M3 11.1h1.8l1.92-5.4L9 12.3l2.28-6.6 1.92 5.4H15" fill="none" stroke="#fff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const result=({lamp,state,text,notice})=>notice
+    ?`<div class="mac-notice">${icon}<div><b>${esc(notice[0])}</b><span>${esc(notice[1])}</span></div></div>`
+    :`<div class="flow-state">${signalLamp(lamp)}<div><b>${esc(state)}</b><span>${esc(text)}</span></div></div>`;
+  return `<div class="blk blk-sub"><h3 class="blk-h">${esc(title)}</h3><ol class="alert-flow">${steps.map(step=>`
+    <li><div class="flow-text"><b>${esc(step.h)}</b><p>${esc(step.p)}</p></div>${result(step)}</li>`).join('')}</ol>
+    <p class="cs-note">${esc(note)}</p></div>`;
+}
+function menuShots({title,p,items,dots}){
+  return `<div class="blk blk-sub"><h3 class="blk-h">${esc(title)}</h3><p>${esc(p)}</p>
+    <div class="menu-shots">${items.map(([src,name,desc])=>`<figure>${shotButton(src,name+' · '+desc,false)}<figcaption><b>${esc(name)}</b>${esc(desc)}</figcaption></figure>`).join('')}</div>
+    <ul class="menu-dots">${dots.map(([color,label])=>`<li style="--dot:${color}">${esc(label)}</li>`).join('')}</ul></div>`;
 }
 function detailHTML(k){
   const p=P[k];
@@ -366,31 +387,13 @@ function detailHTML(k){
     const more=s.more?`<details class="cs-more"><summary>${esc(s.more.sum)}</summary>${s.more.p?`<p>${esc(s.more.p)}</p>`:''}${s.more.trouble?TS(s.more.trouble):''}</details>`:'';
     if(s.subs) h+=s.subs.map(x=>blk(x.h,inner(x),'blk-sub')).join('');
     if(s.trouble) h+=s.troubleH?blk(s.troubleH,TS(s.trouble)+more):TS(s.trouble)+more; else h+=more;
+    if(s.shot) h+=screenShot(s.shot);
+    if(s.signals) h+=`<ul class="signal-list" aria-label="신호등 모양별 뜻">${s.signals.map(([type,name,sample,why])=>`
+      <li>${signalLamp(type)}<div><b>${esc(name)}</b><small>${esc(sample)}</small><p>${esc(why)}</p></div></li>`).join('')}</ul>`;
+    if(s.alertFlow) h+=alertFlow(s.alertFlow);
+    if(s.menus) h+=menuShots(s.menus);
     if(s.folds) h+=s.folds.map(x=>`<details class="cs-more cs-fold"><summary>${esc(x.sum)}</summary><div>${inner(x)}</div></details>`).join('');
     const GAL=g=>`<div class="gallery ${g.type}">${g.items.map(([src,cap,alt])=>`<figure><button type="button" class="zoom" data-src="${src}" data-cap="${esc(cap)}" aria-label="${esc(cap)} 크게 보기"><img src="${src}" ${gallerySize(src)} alt="${esc(alt||cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>`;
-    if(s.errorShot){
-      const desc=s.errors.map(([name,why])=>name+' '+why).join(' / ');
-      h+=`<div class="gallery wide"><figure>${shotButton(s.errorShot,'모의 서비스 오류 예시 · '+desc)}
-        <figcaption class="error-list"><small>모의 서비스 오류 예시</small>
-          ${s.errors.map(([name,why,type])=>`<span class="error-case">${signalLamp(type)}<span><strong>${esc(name)}</strong><small>${esc(why)}</small></span></span>`).join('')}
-        </figcaption></figure></div>`;
-    }
-    if(s.menu&&s.notice){
-      h+=`<div class="menu-proof">
-        <figure class="menu-sample">${shotButton(s.menu,'맥 메뉴 예시에서 빨간 점과 함께 Atlas, Harbor 두 서비스의 확인이 필요하다고 표시합니다.',false)}</figure>
-        <div class="menu-status">
-          <h3>메뉴 막대<small>모의 점검 예시</small></h3>
-          <p>아이콘의 점 색으로 전체 상태를 알립니다. 메뉴를 열면 HTTP 503으로 실패한 Atlas와 응답이 620 ms로 느린 Harbor를 확인할 수 있습니다.</p>
-          <div class="menu-dots"><span style="--dot:#30bf60">정상</span><span style="--dot:#f3b923">확인 필요</span><span style="--dot:#ed4943">실패</span><span style="--dot:#8e8e93">미연결 · 일시중지</span></div>
-        </div>
-        <figure class="menu-recovery">
-          <h3>장애와 복구 알림<small>알림 문구 예시</small></h3>
-          <p>HTTP 503으로 실패한 뒤 다음 자동 점검에서 87 ms 만에 정상 응답한 상황을 재현했습니다.</p>
-          ${shotButton(s.notice,'Atlas의 HTTP 503 장애 알림과 15분 뒤 87 ms로 응답한 복구 알림 예시',false)}
-          <figcaption>앱이 생성한 문구로 재구성했습니다. 15분은 모의 관측 간격입니다.</figcaption>
-        </figure>
-      </div>`;
-    }
     if(s.gallery) h+=GAL(s.gallery);
     if(s.gallery2) h+=blk('',GAL(s.gallery2));
     if(s.quote) h+=`<blockquote class="cs-quote">${esc(s.quote)}</blockquote>`;
@@ -400,9 +403,6 @@ function detailHTML(k){
     return h};
   const sid=(i)=>`sec-${k}-${i}`;
   const secs=order.map((s,i)=>`<section class="d-sec is-card" id="${sid(i)}" aria-labelledby="${sid(i)}-h"><div><h2 id="${sid(i)}-h" tabindex="-1">${esc(s.h)}</h2>${inner(s)}</div></section>`).join('');
-  const signals=p.cover.signals||[];
-  const key=signals.length?`<ul class="signal-key" aria-label="신호등 표시 기준">${signals.map(([state,label,type])=>`
-    <li>${signalLamp(type)}<span><b>${esc(state)}</b><small>${esc(label)}</small></span></li>`).join('')}</ul>`:'';
   const caption=p.cover.caption||p.cover.alt;
   const coverZoom=p.cover.zoomable
     ?`<button type="button" class="zoom d-cover-zoom" data-phones data-cap="${esc(caption)}" aria-label="${esc(p.title)} 앱 화면 세 장 함께 크게 보기">${zoomHint}</button>`
@@ -413,7 +413,7 @@ function detailHTML(k){
       <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg>데모 영상 재생</span>
     </button>
   </div>`:`<div class="d-cover" style="${pcs(k)}">${coverHTML(p,true)}${coverZoom}</div>
-    ${p.cover.caption?`<p class="cs-note">${esc(p.cover.caption)}</p>`:''}${key}`;
+    ${p.cover.caption?`<p class="cs-note">${esc(p.cover.caption)}</p>`:''}`;
   const sum=p.summary?`<section class="cs-sum" aria-label="핵심 요약"><h2 class="cs-sum-h">핵심 요약</h2><ul>${p.summary.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>`:'';
   const toc=p.toc?`<div class="toc" role="navigation" aria-label="프로젝트 목차"><span class="toc-l">목차</span>${order.map((s,i)=>`<button type="button" class="toc-b" data-jump="${sid(i)}">${esc(s.nav||s.h)}</button>`).join('')}</div>`:'';
   return `
