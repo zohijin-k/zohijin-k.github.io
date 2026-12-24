@@ -69,11 +69,11 @@ KO = dict(
                 '원자료 20,162건의 날짜와 기관명을 표준화하고 원문을 추적할 수 있도록 출처와 정책 번호를 함께 저장했습니다.',
             ]),
         "tripick": (
-            'TRIPICK · 전주 여행 코스 추천', '팀 프로젝트 · 서비스 기획 전담, 서버·앱·웹 개발', '2026',
+            'TRIPICK · 전주 여행 코스 추천', '팀 프로젝트 · 서비스 기획, 서버·앱·웹 개발', '2026',
             '합성 조회 10만 건에서 목록 캐시 재생성 311ms에서 31ms로 단축',
             '서버 메모리에서 하던 조회자 집계를 PostgreSQL로 옮기고 20회 측정한 중앙값을 비교했습니다.', [
                 '코스를 수정해도 다른 여행자의 체크인이 남도록 고치고, 장소 변경과 완주율 재계산을 한 트랜잭션으로 묶었습니다.',
-                '동시에 들어온 같은 TourAPI 조회를 한 번의 호출로 합쳤습니다. 가입과 코스·체크인 저장 API는 팀원이 구현했습니다.',
+                '동시에 들어온 같은 TourAPI 조회를 한 번의 호출로 합치고, 받은 목록을 6시간 동안 캐시했습니다.',
             ]),
     },
     awards=[
@@ -140,7 +140,7 @@ EN = dict(
             'Cut route-list cache rebuilds from 311 to 31 ms',
             'Moved viewer counts into PostgreSQL. Median of 20 runs with 100,000 synthetic views.', [
                 'Preserved other travelers’ check-ins when a route is edited. Place changes and completion updates share one transaction.',
-                'Merged identical concurrent TourAPI requests into one call. A teammate built the sign-up, route and check-in APIs.',
+                'Merged identical concurrent TourAPI requests into one call and cached the results for six hours.',
             ]),
     },
     awards=[
