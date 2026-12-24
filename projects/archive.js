@@ -22,7 +22,7 @@ gsb:{cat:'personal',color:'c-peach',kind:'Fintech · Rule + LLM',year:'2026',sco
  cover:{type:'phones',imgs:[['img/gsb-3.webp','GSBP 메시지 판별 화면'],['img/gsb-1.webp','GSBP 진단 화면']]},
  lede:'체류자격별 이용 가능한 금융 서비스를 안내하고, 명의대여를 유인하는 메시지를 규칙 엔진과 생성형 AI로 판별합니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','2026 금융 AI Challenge (금융보안원)'],['기술','Next.js 16, React 19, TypeScript, Claude API, Vercel']],
- links:[['웹 데모','https://gsb-virid.vercel.app/'],['GitHub','https://github.com/zohijin-k/GSBP']],
+ links:[['웹 데모','https://gsb-virid.vercel.app/']],
  secs:[
   {l:'Problem',h:'문제',p:['입국 초기 외국인은 한도제한계좌로 금융 이용이 제한되며, 이를 노린 외국인등록증 명의대여 유인이 범죄로 이어집니다. 외국인 대상 계좌 해제 요건을 공식 문서로 공개한 은행은 없습니다.']},
   {l:'Solution',h:'해결 방식',p:['위험 판정은 규칙 엔진이, 판정 근거 설명은 생성형 AI가 담당하도록 역할을 분리했습니다.'],
@@ -36,7 +36,7 @@ tosstalk:{cat:'team',color:'c-butter',kind:'Emotion Care · Interaction',year:'2
  cover:{type:'mark',label:'TOSS-TALK'},
  lede:'AI와의 대화로 감정을 표현하고, 인터랙션과 미니게임으로 해소하며, 이용 전후의 감정 변화를 확인하는 서비스입니다.',
  meta:[['역할','기획 · 개발 총괄 (서비스 기획, UI/UX, 프론트엔드, AI 연동, 발표)'],['구분','2025 오픈소스 SW 아이디어 해커톤 캠프'],['수상','우수상'],['기술','React, Vite, OpenAI API']],
- links:[['GitHub','https://github.com/zohijin-k/Toss-Talk']],
+ links:[],
  secs:[
   {l:'Features',h:'주요 기능',list:['AI 챗봇 대화','이용 전후 감정 상태 비교 시각화','감정을 적은 종이를 구겨 버리는 드래그 인터랙션','정원 가꾸기, 계란 깨기 미니게임']},
   {l:'Role',h:'담당',p:['서비스 기획부터 UI/UX 설계, 프론트엔드 개발, AI 챗봇 연동, 인터랙션 구현, 최종 발표까지 총괄했습니다.']}
@@ -60,7 +60,7 @@ vine:{cat:'personal',color:'c-mint',kind:'Learning Agent',year:'2026',scope:'Per
  cover:{type:'mark',label:'VINE'},
  lede:'공지, PDF, 캡처 이미지에 흩어진 학습 정보를 정리하고, 흐름이 끊긴 사용자의 작업 복귀를 지원하는 학습 에이전트입니다.',
  meta:[['역할','1인 기획 · 디자인 · 개발'],['구분','모두의 창업 1기 (전북대학교 창업지원단)'],['성과','1라운드 진출'],['기술','Next.js 14, TypeScript, Tailwind, Claude API']],
- links:[['GitHub','https://github.com/zohijin-k/VINE']],
+ links:[],
  secs:[
   {l:'Problem',h:'문제',p:['학습 정보가 여러 채널에 분산되어 정리에 시간이 들고, 작업이 한 번 중단되면 다시 시작하기 어렵습니다.']},
   {l:'Solution',h:'해결 방식',list:['PDF · 이미지 · 텍스트에서 과목, 과제, 시험, 마감을 추출해 과목별 할 일 생성','현재 진행할 작업 하나를 우선 제시','선택한 할 일의 자료 요약과 초안 구조 자동 생성','이탈 감지 후 이전 작업 상태 복원']}
@@ -71,7 +71,7 @@ prism:{cat:'personal',color:'c-lav',kind:'Research Tool',year:'2026',scope:'Pers
  cover:{type:'browser',url:'prism · analyze a research paper',img:'img/prism-upload.webp',alt:'PRISM 논문 업로드 화면'},
  lede:'논문 PDF와 GitHub 저장소를 함께 분석해, 논문 재현에 필요한 정보를 여섯 항목으로 정리합니다.',
  meta:[['역할','1인 기획 · 개발'],['구분','개인 프로젝트'],['기술','React 18, TypeScript, Vite, Tailwind CSS, FastAPI']],
- links:[['GitHub','https://github.com/zohijin-k/PRISM']],
+ links:[],
  secs:[
   {l:'Problem',h:'문제',p:['재현에 필요한 데이터셋, 손실 함수, 하이퍼파라미터가 논문과 코드에 흩어져 있고, 논문에 없는 설정도 많습니다.']},
   {l:'Output',h:'분석 항목',list:['논문 요약','단계별 구현 계획','연구 구성요소 (데이터셋, 모델, 손실, 옵티마이저, 지표)','논문 · 코드 비교표','코드 블록과 논문 섹션 매핑','누락 정보']},
@@ -84,7 +84,7 @@ spark:{cat:'personal',color:'c-peach',kind:'Taxonomy Tool',year:'2026',scope:'Pe
  cover:{type:'browser',url:'spark · 표본 정보 입력',img:'img/spark-input.webp',alt:'SPARK 표본 정보 입력 화면'},
  lede:'새우 표본의 형질을 입력하면 국내 기록종을 우선 대조하고, 후보 종을 점수와 근거와 함께 제시합니다.',
  meta:[['역할','1인 기획 · 개발'],['구분','개인 프로젝트'],['기술','React 19, TypeScript, Vite, Zustand']],
- links:[['GitHub','https://github.com/zohijin-k/SPARK']],
+ links:[],
  secs:[
   {l:'Problem',h:'문제',p:['종 동정은 확인할 형질이 많고 기준이 자료마다 달라 시간이 오래 걸리며, 관찰자에 따라 결과가 달라집니다.']},
   {l:'Solution',h:'해결 방식',formula:'Score = 형질 유사도 (가중 75%)\n      + 분포 근접도\n      + 국내 기록 여부',
