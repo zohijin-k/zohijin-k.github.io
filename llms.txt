@@ -32,7 +32,7 @@
   - 운영: 원스토어 출시 · 웹 공개
   - 기술: NestJS, PostgreSQL, React Native
 - [SpeakUp](https://zohijin-k.github.io/text/speakup.txt): 이력서와 직무에 맞춰 모의면접을 보고, 녹음을 들으며 답변을 고쳐 다시 말해 보는 서비스.
-  - 역할: 수상 후 AI 면접과 백엔드 단독 개발 · 대회 웹 화면
+  - 역할: 대회 웹 화면 개발 참여 · 수상 후 AI 면접과 백엔드 개발
   - 핵심 구현: LLM 출력 검증 · 음성 재인식 · 대용량 업로드
   - 수상: JBNU AI·SW 경진대회 동상
   - 기술: FastAPI, Ollama, faster-whisper, PostgreSQL
