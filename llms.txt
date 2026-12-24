@@ -33,7 +33,7 @@
   - 기술: FastAPI, Ollama, faster-whisper, PostgreSQL
 - [Simbly](https://zohijin-k.github.io/text/simbly.txt): 노트북 사양에 따른 성능 차이를 직접 체험하고 자신에게 필요한 사양 기준을 기록하는 서비스.
   - 역할: 1인 기획 · 디자인 · 개발
-  - 핵심 구현: CPU 이산 사건 시뮬레이션 · GPU 프레임 · 입력 지연 체험 · 화면 주사율 측정 · 숫자별 근거 표시 · 사전 등록 실측 연구 · 기록 보호
+  - 핵심 구현: CPU 시뮬레이션 · 화면 주사율 측정 · 숫자별 근거 표시
   - 기술: JavaScript, Canvas 2D, Playwright
 - [Aquadex](https://zohijin-k.github.io/text/aquadex.txt): 수생생물 표본 사진을 3D 수조 속 움직이는 개체로 바꾸고, 수조와 도감에서 관찰 기록을 관리하는 웹서비스.
   - 역할: 1인 기획 · 디자인 · 개발
