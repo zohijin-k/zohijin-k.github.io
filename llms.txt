@@ -16,11 +16,6 @@
   - 핵심 구현: 중복 호출 방지 · 장애 원인 추정
   - 운영: 21개 경로 · 15개 자동 점검
   - 기술: Spring Boot, PostgreSQL, Swift
-- [EAAI](https://zohijin-k.github.io/text/eaai.txt): 품목별 무역 통계와 업종별 위험지수로 중소기업의 수출 후보국을 비교하는 서비스.
-  - 역할: 1인 기획 · 디자인 · 개발
-  - 핵심 구현: 품목별 무역 통계 · 국가별 점수 산출 · PDF 보고서
-  - 수상: 산업통상부 공공데이터 활용 아이디어 공모전 우수상
-  - 기술: FastAPI, React, TypeScript
 - [StepNav](https://zohijin-k.github.io/text/stepnav.txt): 공공 API 네 곳의 지원제도를 모아 거주지와 필요한 지원으로 찾고, 신청 준비를 이어갈 수 있는 서비스입니다.
   - 역할: 1인 기획 · UX 설계 · 개발
   - 핵심 구현: 공공데이터 정규화 · 중복 판별 · 신청 경로 안내
@@ -48,6 +43,11 @@
   - 역할: 1인 기획 · 디자인 · 개발
   - 핵심 구현: 실시간 오디오 합성 · 차량 신호 연동 · 코스 앨범
   - 기술: Kotlin, Jetpack Compose, AAOS
+- [EAAI](https://zohijin-k.github.io/text/eaai.txt): 품목별 무역 통계와 업종별 위험지수로 중소기업의 수출 후보국을 비교하는 서비스.
+  - 역할: 1인 기획 · 디자인 · 개발
+  - 핵심 구현: 품목별 무역 통계 · 국가별 점수 산출 · PDF 보고서
+  - 수상: 산업통상부 공공데이터 활용 아이디어 공모전 우수상
+  - 기술: FastAPI, React, TypeScript
 
 ## 프로필
 

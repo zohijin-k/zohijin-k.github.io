@@ -14,7 +14,7 @@ for(const [,file] of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)){
 }
 const {P:projects,ALL:ids}=vm.runInContext('({P,ALL})',context);
 assert.deepEqual([...ids].sort(),Object.keys(projects).sort());
-assert.deepEqual(Array.from(ids).slice(0,3),['docai','mapi','eaai']);
+assert.deepEqual(Array.from(ids).slice(0,3),['docai','mapi','stepnav']);
 for(const lang of ['ko','en']){
   const file='cv-'+lang+'.pdf';
   const pdf=readFileSync(file);
