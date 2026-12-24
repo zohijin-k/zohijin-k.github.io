@@ -50,10 +50,10 @@ KO = dict(
             ]),
         "eaai": (
             'EAAI · 수출 후보국 분석', '개인 프로젝트 · 설계 및 개발', '2026',
-            '모의 장애에서 분석당 외부 호출 119회에서 3회로 감소',
-            'HTTP 500 오류가 발생한 페이지에서 조회를 멈추고 재시도를 제한했습니다.', [
+            '모의 장애에서 분석당 K-SURE 호출 119회에서 3회로 감소',
+            'HTTP 500 오류가 발생한 페이지에서 조회를 멈추고, 실패 직후의 재조회를 막았습니다.', [
                 '분석마다 K-SURE 자료를 고정해 캐시가 갱신돼도 모든 국가에 같은 시점의 위험 등급을 적용했습니다.',
-                '화면과 PDF에 국가별 출처를 표시하고, LLM이 근거 없는 숫자나 후보 밖 국가를 제시하면 해당 문구를 교체했습니다.',
+                '화면과 PDF에 국가별 출처를 표시하고, LLM이 근거 없는 비율이나 후보 밖 주요 국가를 제시하면 해당 문구를 교체했습니다.',
             ]),
         "speakup": (
             'SpeakUp · 로컬 AI 면접·말하기 코치', '팀 프로젝트로 동상 수상 · 이후 백엔드와 AI 개인 개발', '2026',
@@ -117,10 +117,10 @@ EN = dict(
             ]),
         "eaai": (
             'EAAI · Export Market Analysis', 'Solo project · Design and development', '2026',
-            'Cut calls per analysis from 119 to 3 in a simulated outage',
-            'Stopped pagination after an HTTP 500 error and capped retries.', [
+            'Cut K-SURE calls per analysis from 119 to 3 in a simulated outage',
+            'Stopped pagination after an HTTP 500 error and added a cooldown after failures.', [
                 'Used one K-SURE snapshot per analysis to keep risk grades consistent across countries during cache updates.',
-                'Cited sources by country in the dashboard and PDF. Rewrote AI output that included unsupported figures or countries outside the shortlist.',
+                'Cited sources by country in the dashboard and PDF. Rewrote AI output that included unsupported percentages or major countries outside the shortlist.',
             ]),
         "speakup": (
             'SpeakUp · Local AI Speaking Coach', 'Team project (Bronze Prize) · Solo backend and AI work since', '2026',
