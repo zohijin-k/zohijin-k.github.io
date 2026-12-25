@@ -30,7 +30,8 @@ KO = dict(
     summary='전북특별자치도와 협력해 두 청년지원사업의 신청·심사 시스템 통합을 주도하고 OCR 엔진을 개발했습니다. 판독이 불확실하면 자동으로 판정하지 않고 담당자가 원본과 대조하도록 설계했습니다. 개인 개발로는 로컬 LLM의 출력을 코드로 검증하고 서버의 조회 성능과 메모리 사용을 개선했습니다.',
     education=['전북대학교', '컴퓨터인공지능학부', '2024년 입학', '2028년 8월 졸업 예정'],
     sections=['연락처', '학력', '핵심 기술', '주요 프로젝트', '주요 수상', '프로젝트 링크', '기타 프로젝트'],
-    skills=['백엔드', '데이터베이스', '문서 처리', 'AI 서비스', '테스트 · 배포', '웹 · 모바일'],
+    planning='요구사항 정의 · UI/UX 설계\n사용자 흐름 설계',
+    skills=['서비스 기획', '백엔드', '데이터베이스', '문서 처리', 'AI 서비스', '테스트 · 배포', '웹 · 모바일'],
     projects={
         "docai": (
             '전북 청년정책 신청·심사 시스템', '팀 프로젝트 · 서비스 기획, OCR 엔진 개발, 시스템 통합 주도', '2026.08 – 2026.12',
@@ -97,7 +98,8 @@ EN = dict(
     summary='I built the OCR engine and led system integration for two youth programs run by the Jeonbuk provincial government. Uncertain readings go to staff instead of automatic scoring. On my own, I have built checks for local LLM output and reduced server query time and memory use.',
     education=['Jeonbuk National University', 'B.S. in Computer Science and Artificial Intelligence', 'Enrolled in 2024', 'Expected Aug 2028'],
     sections=['Contact', 'Education', 'Core skills', 'Selected projects', 'Selected awards', 'Project links', 'Other projects'],
-    skills=['Backend', 'Databases', 'Document processing', 'AI applications', 'Testing & deployment', 'Web & mobile'],
+    planning='Requirements · User flows\nUI/UX design',
+    skills=['Product planning', 'Backend', 'Databases', 'Document processing', 'AI applications', 'Testing & deployment', 'Web & mobile'],
     projects={
         "docai": (
             'Jeonbuk Youth Benefits · Application Review', 'Team project · Led planning, OCR development and integration', 'Aug – Dec 2026',
@@ -194,7 +196,7 @@ aside h2{font-size:11.7pt;margin-bottom:4.5mm}
 aside p+p{margin-top:5.3mm}
 aside b{display:block;font-weight:650;margin-bottom:.7mm}
 aside .dates{color:var(--soft);margin-top:2mm}
-.skills p+p{margin-top:6.5mm}
+.skills p+p{margin-top:5.5mm}
 aside .more{display:block;margin-top:4mm;font-weight:550}
 .links a{display:block;width:fit-content;margin-top:5.2mm;font-weight:550}
 .links .more{margin-top:5mm}
@@ -235,7 +237,7 @@ html[lang=en] .second main{font-size:9.8pt;line-height:1.5}
 .sheet{position:relative}
 .sheet footer{position:absolute;right:11mm;bottom:11mm;font-size:9pt;color:var(--soft);letter-spacing:.045em}
 .second .result{text-wrap:pretty}
-html[lang=ko] .skills p+p{margin-top:7.5mm}
+html[lang=ko] .skills p+p{margin-top:5.8mm}
 .second aside section+section{padding-top:5mm;margin-top:5mm}
 .second aside h2{margin-bottom:3mm}
 .second aside p+p{margin-top:3.4mm}
@@ -260,7 +262,7 @@ def render(lang, data, font_css):
     school, degree, enrolled, expected = map(escape, data["education"])
     skill_list = "".join(
         f'<p><b>{escape(label)}</b>{escape(value).replace(chr(10), "<br>")}</p>'
-        for label, value in zip(data["skills"], SKILLS, strict=True)
+        for label, value in zip(data["skills"], [data["planning"], *SKILLS], strict=True)
     )
     award_list = "".join(
         f'<p><b>{escape(prize)}</b>{"".join(f"<span>{escape(line)}</span>" for line in details)}</p>'
