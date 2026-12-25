@@ -14,7 +14,7 @@ EAAI 웹페이지는 369 ms 만에 열렸지만 상태 API는 3,117 ms가 걸렸
 - **AI 활용** 코드 구현과 테스트, 기술 문서 작성에 AI 코딩 도구를 활용했습니다.
 - **실행 환경** Docker Compose · macOS 메뉴 앱
 - **관측 범위** 웹·API 21개 경로 중 자동 15개, 수동 6개 (2026. 12. 23. 기준)
-- **기술** Java 21 Spring Boot PostgreSQL 17 JDBC JPA Flyway React TypeScript Swift AppKit JUnit Testcontainers Docker Compose
+- **기술** Java 21, Spring Boot, PostgreSQL 17, JDBC, JPA, Flyway, React, TypeScript, Swift, AppKit, JUnit, Testcontainers, Docker Compose
 - **링크** [GitHub](https://github.com/zohijin-k/MAPI) [설치 · 실습](https://github.com/zohijin-k/MAPI/blob/main/QUICKSTART.md) [v2.2.0 릴리스](https://github.com/zohijin-k/MAPI/releases/tag/v2.2.0) [MIT 라이선스](https://github.com/zohijin-k/MAPI/blob/v2.2.0/LICENSE)
 
 ## 소개

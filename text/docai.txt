@@ -11,7 +11,7 @@ OCR · Document AI 기반 공공행정 업무 지원 플랫폼
 - **역할** 서비스 기획·설계, OCR 엔진 개발, 두 사업의 시스템 통합 주도
 - **기간** 2026년 8월 ~ 12월
 - **수상** 전북특별자치도지사 표창 (「전북청년 함께 두배적금 사업」 신청 프로그램 개발) · 2026학년도 2학기 SW캡스톤디자인 경진대회 장려상
-- **기술** React TypeScript Vite FastAPI Python PP-OCRv5 ONNX ONNX Runtime PyMuPDF PDF.js SQLite GitHub Actions
+- **기술** React, TypeScript, Vite, FastAPI, Python, PP-OCRv5 ONNX, ONNX Runtime, PyMuPDF, PDF.js, SQLite, GitHub Actions
 - **유형** 팀 프로젝트 · 전북 청년정책 산학 · 기관 협력 캡스톤 · 팀 온잇(ON:IT)
 - **진행 상태** 시연 서버에서 확인을 마쳤으며 2027년 설치 예정입니다.
 - **규모** 두배적금 · 취업지원패키지 · 허브센터 사업 관리 프로토타입 / 백엔드 2개 · 프런트엔드 3개

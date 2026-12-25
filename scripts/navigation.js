@@ -96,7 +96,7 @@ function route(){
   }else if(VIEWS.includes(h)&&h!=='home'){
     show('v-'+h); current=h; view=h; document.title=({about:'Profile'})[h]+' · 조이진'; window.scrollTo({top:0,behavior:'instant'});
   }else{
-    show('v-home'); document.title='조이진 포트폴리오 · 백엔드 · AI 서비스 개발자'; view='home';
+    show('v-home'); document.title='조이진 포트폴리오 · AI 서비스 기획 · 개발자'; view='home';
     const el=h&&h!=='home'&&document.getElementById(h);
     if(el) requestAnimationFrame(()=>el.scrollIntoView({block:'start'})); else window.scrollTo({top:0,behavior:'instant'});
   }

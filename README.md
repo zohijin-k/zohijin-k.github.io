@@ -32,7 +32,7 @@
 
 ### 텍스트 버전 갱신
 
-사이트 화면은 자바스크립트로 그리므로, 자바스크립트를 실행하지 않는 AI 에이전트와 크롤러가 읽을 텍스트를 따로 제공합니다. `projects/`나 프로필을 고친 뒤 `node build-text.mjs`를 실행하면 [`llms.txt`](llms.txt), `text/<ID>.txt`, `index.html`의 `noscript` 목록이 함께 바뀝니다. CI는 텍스트가 화면과 다르거나 빠진 문장이 있으면 실패합니다.
+사이트 화면은 자바스크립트로 그리므로, 자바스크립트를 실행하지 않는 AI 에이전트와 크롤러가 읽을 텍스트를 따로 제공합니다. `projects/`나 프로필을 고친 뒤 `node build-text.mjs`를 실행하면 [`llms.txt`](llms.txt), `text/<ID>.txt`, `index.html`의 `noscript` 목록과 구조화 데이터(JSON-LD)가 함께 바뀝니다. CI는 텍스트가 화면과 다르거나 빠진 문장이 있으면 실패합니다.
 
 ### 국문·영문 CV 갱신
 

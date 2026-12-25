@@ -11,7 +11,7 @@ Export Agent AI
 - **역할** 개인 프로젝트 · 기획, 디자인, 프론트엔드, 백엔드
 - **수상** 제14회 산업통상부 공공데이터 활용 아이디어 공모전 우수상 · 한국무역보험공사 사장상
 - **배포** Vercel · Railway
-- **기술** Python FastAPI React TypeScript Vite pytest
+- **기술** Python, FastAPI, React, TypeScript, Vite, pytest
 - **링크** [웹 데모](https://eaai-one.vercel.app/) [GitHub](https://github.com/zohijin-k/EAAI) [PDF 보고서](https://zohijin-k.github.io/files/eaai-kimchi-report.pdf) [점수 검증 기록](https://github.com/zohijin-k/EAAI/blob/main/docs/report_checks.md)
 
 ## 소개

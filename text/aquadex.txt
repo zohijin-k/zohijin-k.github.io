@@ -11,7 +11,7 @@ Web App · Personal
 - **역할** 1인 기획 · 디자인 · 개발
 - **운영** 연구자가 직접 채집한 표본으로 운영 중
 - **이용 방식** 편집은 허용된 계정 · 관람은 읽기 전용 공유 링크
-- **기술** HTML CSS JavaScript three.js (WebGL 2) Web Worker ONNX Runtime Web Canvas API Node.js 24 Supabase Auth PostgreSQL Supabase Storage Vercel
+- **기술** HTML, CSS, JavaScript, three.js (WebGL 2), Web Worker, ONNX Runtime Web, Canvas API, Node.js 24, Supabase Auth, PostgreSQL, Supabase Storage, Vercel
 - **링크** [Aquadex](https://aquadex-three.vercel.app/?tank=freshwater#view=5b5a5a5935b192835495d29a45f1cb06) [Aquadex (sample)](https://aquadex-three.vercel.app/?preview=aquarium) [GitHub](https://github.com/zohijin-k/Aquadex)
 
 ## 소개

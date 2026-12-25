@@ -12,7 +12,7 @@ Web App · Personal
 - **유형** 개인 프로젝트 · 체험형 웹앱
 - **운영·배포 상태** 웹 공개 배포 (Vercel)
 - **핵심 성과 및 검증** 계산 엔진 테스트, Chromium · Firefox · WebKit 화면 테스트, 타입 검사, 성능 측정
-- **기술** HTML CSS JavaScript(ES Modules) Canvas 2D Node.js Playwright TypeScript(checkJs) Vercel
+- **기술** HTML, CSS, JavaScript(ES Modules), Canvas 2D, Node.js, Playwright, TypeScript(checkJs), Vercel
 - **링크** [Simbly](https://simbly-six.vercel.app) [GitHub](https://github.com/zohijin-k/Simbly)
 
 ## 소개
