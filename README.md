@@ -30,9 +30,9 @@
 - 상세 갤러리 이미지의 가로·세로 픽셀 수를 `scripts/detail.js`의 `GALLERY_SIZES`에 적으면 로딩 중에도 이미지 자리가 유지됩니다.
 - 글꼴은 현재 페이지의 문자와 기본 영문·숫자·기호만 포함합니다. 새 문자는 기기의 기본 글꼴로 표시될 수 있습니다. 글꼴을 갱신할 때는 [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr)과 [JetBrains Mono](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)의 가변 글꼴 원본에서 FontTools로 문자를 추출하고 WOFF2로 저장합니다.
 
-### 텍스트 버전 갱신
+### 에이전트용 텍스트 갱신
 
-사이트 화면은 자바스크립트로 그리므로, 자바스크립트를 실행하지 않는 AI 에이전트와 크롤러가 읽을 텍스트를 따로 제공합니다. `projects/`나 프로필을 고친 뒤 `node build-text.mjs`를 실행하면 [`llms.txt`](llms.txt), `text/<ID>.txt`, `index.html`의 `noscript` 목록과 구조화 데이터(JSON-LD)가 함께 바뀝니다. CI는 텍스트가 화면과 다르거나 빠진 문장이 있으면 실패합니다.
+사이트 화면은 자바스크립트로 그리므로, 자바스크립트를 실행하지 않는 AI 에이전트와 크롤러가 읽을 텍스트를 따로 제공합니다. `projects/`나 프로필을 고친 뒤 `node build-text.mjs`를 실행하면 [`llms.txt`](llms.txt), `text/<ID>.txt`, `index.html`의 프로젝트 목록과 구조화 데이터(JSON-LD)가 함께 바뀝니다. CI는 텍스트가 화면과 다르거나 빠진 문장이 있으면 실패합니다.
 
 ### 국문·영문 CV 갱신
 

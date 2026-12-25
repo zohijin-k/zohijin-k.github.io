@@ -54,7 +54,8 @@ const fbtns=[...document.querySelectorAll('#filters button')];
 let curFilter='all';
 function applyFilter(f){
   const list=document.getElementById('list-projects');
-  if(!list.childElementCount)list.innerHTML=ALL.map(cardHTML).join('');
+  // HTML에 미리 넣어 둔 글 목록을 카드로 바꿉니다.
+  if(!list.querySelector('.wc'))list.innerHTML=ALL.map(cardHTML).join('');
   curFilter=f;
   fbtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===f)));
   list.querySelectorAll('.wc').forEach(c=>{c.hidden=f!=='all'&&!c.dataset.cats.split(' ').includes(f)});

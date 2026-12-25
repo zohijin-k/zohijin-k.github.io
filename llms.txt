@@ -143,7 +143,7 @@ GPS로 확인한 완주율과 별점으로 전주 여행 코스를 비교합니�
 
 ## 기술
 
-- Product Planning: 문제 정의, 사용자 흐름 설계, 요구사항 정의, 기능명세서, UI/UX 설계
+- Product Planning: 요구사항 정의, 사용자 흐름 설계, UI/UX 설계
 - Backend: Java, Spring Boot, Python, FastAPI
 - Frontend: JavaScript, TypeScript, React, Next.js
 - Mobile: React Native, Kotlin, Jetpack Compose
