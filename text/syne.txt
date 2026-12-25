@@ -13,7 +13,7 @@ See Your Sound
 - **운영·배포 상태** Pleos Connect 에뮬레이터에서 실행 확인 · 실차 검증 전
 - **핵심 성과 및 검증** 에뮬레이터 데모 주행 · 단위 테스트 · 오프라인 렌더 테스트 · 20회 연속 주행 안정성 측정
 - **데이터** Pleos Connect SDK 차량 신호
-- **기술** Kotlin Jetpack Compose Coroutines/Flow Pleos Connect SDK CarPropertyManager AudioTrack MediaCodec Room
+- **기술** Kotlin, Jetpack Compose, Coroutines/Flow, Pleos Connect SDK, CarPropertyManager, AudioTrack, MediaCodec, Room
 - **링크** [YouTube 데모](https://youtu.be/pSx3Z_whBS0) [GitHub](https://github.com/zohijin-k/SYNE)
 
 ## 소개

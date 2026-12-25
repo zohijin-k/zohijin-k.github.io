@@ -25,7 +25,7 @@ PROJECTS = {
 
 KO = dict(
     name='조이진',
-    role='백엔드 · AI 서비스 개발자',
+    role='AI 서비스 기획 · 개발자',
     location='전주, 대한민국',
     summary='전북특별자치도와 협력해 두 청년지원사업의 신청·심사 시스템 통합을 주도하고 OCR 엔진을 개발했습니다. 판독이 불확실하면 자동으로 판정하지 않고 담당자가 원본과 대조하도록 설계했습니다. 개인 개발로는 로컬 LLM의 출력을 코드로 검증하고 서버의 조회 성능과 메모리 사용을 개선했습니다.',
     education=['전북대학교', '컴퓨터인공지능학부', '2024년 입학', '2028년 8월 졸업 예정'],
@@ -92,7 +92,7 @@ KO = dict(
 
 EN = dict(
     name='Ijin Jo',
-    role='Backend Developer · AI Applications',
+    role='AI Service Planner & Developer',
     location='Jeonju, South Korea',
     summary='I built the OCR engine and led system integration for two youth programs run by the Jeonbuk provincial government. Uncertain readings go to staff instead of automatic scoring. On my own, I have built checks for local LLM output and reduced server query time and memory use.',
     education=['Jeonbuk National University', 'B.S. in Computer Science and Artificial Intelligence', 'Enrolled in 2024', 'Expected Aug 2028'],

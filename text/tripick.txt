@@ -14,7 +14,7 @@ Location · Travel · Team
 - **AI 활용** 코드 구현과 테스트 작성에 AI 코딩 도구를 활용했습니다.
 - **팀** Team Retour · 2026 관광데이터 활용 공모전 웹·앱 개발 부문
 - **운영** 원스토어 · 웹(Vercel) · 공개 베타 API(Render) · PostgreSQL(Neon)
-- **기술** React Native Expo 54 React TypeScript NestJS Prisma PostgreSQL TourAPI 4.0 카카오맵
+- **기술** React Native, Expo 54, React, TypeScript, NestJS, Prisma, PostgreSQL, TourAPI 4.0, 카카오맵
 - **링크** [원스토어](https://onesto.re/0001008195) [API 문서](https://tripick-api.onrender.com/api-docs) [GitHub](https://github.com/zohijin-k/tripick)
 
 ## 소개

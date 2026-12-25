@@ -15,7 +15,7 @@ Speech AI · Coaching · Team
 - **수상 후** 개인 개발 · AI 면접, 로그인과 업로드 처리, 영어 음성 재인식, Mac 앱
 - **실행 환경** 기본 설정에서는 녹음 분석과 AI 코칭을 로컬에서 실행하며 유료 API 키가 필요하지 않습니다. 카메라 모드의 실시간 받아쓰기는 브라우저 음성 인식을 씁니다.
 - **검증 방식** 가상 이력서 · 합성 음성 · 가상 카메라와 마이크 · 브라우저 회귀 검사
-- **기술** Python FastAPI faster-whisper FFmpeg Ollama Qwen3 4B MediaPipe Three.js TypeScript PostgreSQL Swift
+- **기술** Python, FastAPI, faster-whisper, FFmpeg, Ollama, Qwen3 4B, MediaPipe, Three.js, TypeScript, PostgreSQL, Swift
 - **링크** [GitHub](https://github.com/zohijin-k/SpeakUp) [경진대회 버전](https://github.com/zohijin-k/SpeakUp/tree/contest) [수상 후 변경 내용](https://github.com/zohijin-k/SpeakUp/compare/contest...main) [면접 검증 기록](https://github.com/zohijin-k/SpeakUp/blob/main/artifacts/interview/README.md) [소스 코드 · MIT](https://github.com/zohijin-k/SpeakUp/blob/main/LICENSE)
 
 ## 소개

@@ -1,5 +1,5 @@
 // 자바스크립트를 실행하지 않는 도구도 읽을 수 있도록 화면과 같은 내용을 텍스트로 만듭니다.
-// node build-text.mjs          llms.txt, text/*.txt, index.html의 noscript 목록을 갱신
+// node build-text.mjs          llms.txt, text/*.txt, index.html의 noscript 목록과 구조화 데이터를 갱신
 // node build-text.mjs --check  화면과 텍스트가 다르면 실패
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,rmSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
@@ -17,7 +17,7 @@ for(const [,file] of page.matchAll(/<script defer src="([^"]+)"/g)){
   const source=readFileSync(file,'utf8');
   vm.runInContext(file==='scripts/list.js'?source.split('const fbtns=')[0]:source,context,{filename:file,timeout:2000});
 }
-const {P,ALL}=vm.runInContext('({P,ALL})',context);
+const {P,ALL,FEATURED}=vm.runInContext('({P,ALL,FEATURED})',context);
 
 const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&nbsp;/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(n)).replace(/&amp;/g,'&');
 const link=href=>/^(https?:|mailto:)/.test(href)?href:href.startsWith('#')&&P[href.slice(1)]?SITE+'text/'+href.slice(1)+'.txt':SITE+href;
@@ -41,6 +41,8 @@ function toText(html){
       return '\n<li>[화면] '+[title,strip(rest),...alts].filter(Boolean).map(strip).join(' — ')+(file?' <a href="'+file+'">PDF</a>':'')+'</li>\n';
     })
     .replace(/<img[^>]*>/g,'')
+    // 기술 이름은 쉼표로 구분합니다.
+    .replace(/<dd class="chips">([\s\S]*?)<\/dd>/g,(_,chips)=>'<dd>'+chips.replace(/<\/span>\s*<span>/g,', ')+'</dd>')
     .replace(/<thead>[\s\S]*?<\/thead>|<tbody>[\s\S]*?<\/tbody>/g,part=>{
       const rows=[...part.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(([,row])=>'| '+[...row.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(([,cell])=>strip(cell)).join(' | ')+' |');
       if(part.startsWith('<thead'))rows.push('|'+' --- |'.repeat(rows[0].split(' | ').length));
@@ -82,23 +84,57 @@ for(const id of ALL){
   files['text/'+id+'.txt']='조이진 포트폴리오 · '+SITE+'#'+id+'\n\n'+toText(html).replace(/\n## /,'\n## 소개\n\n'+intro+'\n\n## ');
 }
 
-const section=(id,end)=>toText(page.slice(page.indexOf('<main id="'+id+'"'),page.indexOf(end,page.indexOf('<main id="'+id+'"'))));
-const about=section('v-about','</main>').replace(/^# Profile/,'## 프로필').replace(/^## (?!프로필)/gm,'### ');
+// 프로필은 화면 배치 대신 항목별 한 줄로 정리합니다.
+const pick=(html,re)=>strip(decode(html.match(re)?.[1]||''));
+const block=re=>{const found=page.match(re)?.[0];if(!found)throw new Error('프로필에서 찾지 못했습니다: '+re);return found};
+const bio=toText(block(/<div class="bio-copy">[\s\S]*?<\/div>/)).trim();
+const education=block(/<section class="profile-education">[\s\S]*?<\/section>/);
+const school=pick(education,/<h3>([\s\S]*?)<\/h3>/),major=pick(education,/<p>([\s\S]*?)<\/p>/),period=pick(education,/profile-date">([\s\S]*?)<\/span>/);
+const interests=pick(page,/<h2>Interests<\/h2>\s*<p>([\s\S]*?)<\/p>/);
+const skills=[...block(/<div id="skills-about">[\s\S]*?<\/section>/).matchAll(/<div><span>([\s\S]*?)<\/span><ul>([\s\S]*?)<\/ul>/g)]
+  .map(([,name,list])=>[strip(decode(name)),[...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([,item])=>strip(decode(item)))]);
+const awards=[...block(/<ol class="profile-awards">[\s\S]*?<\/ol>/).matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([,item])=>{
+  const id=item.match(/class="work" href="#([^"]+)"/)?.[1];
+  return {year:pick(item,/<time[^>]*>([\s\S]*?)<\/time>/),prize:pick(item,/<h3>([\s\S]*?)<\/h3>/),contest:pick(item,/<p>([\s\S]*?)<\/p>/),id,work:id?P[id].title:pick(item,/class="work">([\s\S]*?)<\/span>/)};
+});
+if(!school||!major||!interests||!skills.length||!awards.length||awards.some(a=>!a.prize||!a.contest||!a.work))throw new Error('프로필 항목이 비어 있습니다.');
+const title=pick(page,/<title>조이진 포트폴리오 · ([\s\S]*?)<\/title>/);
+const EMAIL='se1106@jbnu.ac.kr',GITHUB='https://github.com/zohijin-k';
+const scope=p=>p.scope==='Team'?'팀 프로젝트':'개인 프로젝트';
+const repo=p=>p.links.find(([label])=>label==='GitHub')[1];
 files['llms.txt']=`# 조이진 포트폴리오
 
 > ${page.match(/<meta name="description" content="([^"]+)"/)[1]}
 
-사이트 화면은 자바스크립트로 그립니다. 아래 텍스트 파일에는 각 프로젝트 화면의 설명, 표, 트러블슈팅이 접힌 부분까지 모두 들어 있습니다.
+이 파일만 읽어도 전체를 파악할 수 있습니다. 프로젝트 링크를 열면 설명, 표, 트러블슈팅이 접힌 부분까지 모두 들어 있는 텍스트가 나옵니다. 사이트 화면은 자바스크립트로 그리므로 텍스트 파일을 읽는 편이 정확합니다.
+
+## 한눈에 보기
+
+- 이름: 조이진 (Ijin Jo)
+- 직함: ${title}
+- 학력: ${school} ${major} (${period})
+- 관심 분야: ${interests}
+- 대표 프로젝트: ${FEATURED.map(id=>`[${P[id].title}](${SITE}text/${id}.txt)`).join(', ')}
+- 이력서: [국문 PDF](${SITE}files/cv-ko.pdf), [English PDF](${SITE}files/cv-en.pdf)
+- 연락처: ${EMAIL}, ${GITHUB}
+
+## 소개
+
+${bio}
 
 ## 프로젝트
 
-${ALL.map(id=>{const {p,facts}=card(id);return `- [${p.title}](${SITE}text/${id}.txt): ${p.desc}\n${facts.map(f=>'  - '+f).join('\n')}`}).join('\n')}
+대표 프로젝트부터 적었습니다.
 
-${about}
-## 이력서
+${ALL.map(id=>{const {p,facts}=card(id);return `### [${p.title}](${SITE}text/${id}.txt)\n\n${p.desc}\n\n${['구분: '+scope(p)+' · '+p.year,...facts,'저장소: '+repo(p),'화면: '+SITE+'#'+id].map(f=>'- '+f).join('\n')}`}).join('\n\n')}
 
-- [국문 CV](${SITE}files/cv-ko.pdf)
-- [English CV](${SITE}files/cv-en.pdf)
+## 수상
+
+${awards.map(a=>`- ${a.year} · ${a.prize} · ${a.contest} · 프로젝트: ${a.id?`[${a.work}](${SITE}text/${a.id}.txt)`:a.work}`).join('\n')}
+
+## 기술
+
+${skills.map(([name,items])=>`- ${name}: ${items.join(', ')}`).join('\n')}
 `;
 
 const esc=vm.runInContext('esc',context);
@@ -113,7 +149,18 @@ ${ALL.map(id=>{const {p,facts}=card(id);return `      <li><a href="text/${id}.tx
   <!-- text:end -->`;
 const marks=/<!-- text:start[\s\S]*?<!-- text:end -->/;
 if(!marks.test(page))throw new Error('index.html에 text:start와 text:end 표시가 없습니다.');
-files['index.html']=page.replace(marks,()=>list);
+// 검색 엔진과 에이전트가 사람, 프로젝트, 수상을 구분해 읽는 구조화 데이터입니다.
+const data={'@context':'https://schema.org','@type':'ProfilePage',url:SITE,inLanguage:'ko',
+  mainEntity:{'@type':'Person',name:'조이진',alternateName:'Ijin Jo',jobTitle:title,email:EMAIL,url:SITE,sameAs:[GITHUB],
+    affiliation:{'@type':'CollegeOrUniversity',name:school},
+    knowsAbout:skills.flatMap(([,items])=>items),
+    award:awards.map(a=>`${a.prize}, ${a.contest} (${a.year}, ${a.work})`)},
+  hasPart:ALL.map(id=>{const p=P[id];return {'@type':'CreativeWork',name:p.title,description:p.desc,creditText:scope(p)+' · '+p.crole,keywords:p.tags.join(', '),url:SITE+'text/'+id+'.txt',sameAs:repo(p)}})};
+const dataMarks=/<!-- data:start[\s\S]*?<!-- data:end -->/;
+if(!dataMarks.test(page))throw new Error('index.html에 data:start와 data:end 표시가 없습니다.');
+files['index.html']=page.replace(marks,()=>list).replace(dataMarks,()=>`<!-- data:start · build-text.mjs가 만듭니다. -->
+<script type="application/ld+json">${JSON.stringify(data).replace(/</g,'\\u003c')}</script>
+<!-- data:end -->`);
 
 const stale=existsSync('text')?readdirSync('text').map(f=>'text/'+f).filter(f=>!files[f]):[];
 if(process.argv.includes('--check')){
