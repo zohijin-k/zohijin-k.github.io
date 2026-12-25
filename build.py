@@ -77,11 +77,11 @@ KO = dict(
             ]),
     },
     awards=[
-        ('전북특별자치도지사 표창', '전북청년 함께 두배적금 사업 신청 프로그램 개발'),
+        ('전북특별자치도지사 표창', '「전북청년 함께 두배적금 사업」 신청 프로그램 개발'),
         ('최우수상 · 채움', '오픈소스 SW 아이디어 해커톤 캠프', '전북대학교 AI대학장상'),
-        ('우수상 · EAAI', '산업통상부 공공데이터 활용 아이디어 공모전', '한국무역보험공사 사장상'),
-        ('동상 · SpeakUp', 'JBNU AI·SW 경진대회'),
-        ('장려상 · 전북 청년정책', 'SW캡스톤디자인 경진대회'),
+        ('우수상 · EAAI', '제14회 산업통상부 공공데이터 활용 아이디어 공모전 (제품 및 서비스 개발 부문)', '한국무역보험공사 사장상'),
+        ('동상 · SpeakUp', 'JBNU AI·SW 경진대회 (SW부문)'),
+        ('장려상 · 전북 청년정책', '2026학년도 2학기 SW캡스톤디자인 경진대회'),
     ],
     other=[
         ('Aquadex', '수생생물 표본을 기록하는 3D 도감'),
@@ -146,8 +146,8 @@ EN = dict(
     awards=[
         ('Governor’s Commendation', 'Jeonbuk State', 'Youth Double Savings application system'),
         ('Grand Prize · CHAEUM', 'Open Source SW Idea Hackathon Camp', 'Dean’s Award, College of AI'),
-        ('Excellence Award · EAAI', 'MOTIE Public Data Idea Contest', 'K-SURE CEO Award'),
-        ('Bronze Prize · SpeakUp', 'JBNU AI·SW Competition'),
+        ('Excellence Award · EAAI', '14th MOTIE Public Data Idea Contest (Product & Service)', 'K-SURE CEO Award'),
+        ('Bronze Prize · SpeakUp', 'JBNU AI·SW Competition (SW)'),
         ('Encouragement Award', 'JBNU SW Capstone Design Competition', 'Youth benefits system'),
     ],
     other=[

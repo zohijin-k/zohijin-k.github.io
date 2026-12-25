@@ -14,14 +14,9 @@
 .d-sec .blk .cs-more{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
 @media (max-width:640px){.d-sec .blk{margin-top:24px;padding-top:20px}}
 
-/* 상세 상단 순서. 모바일은 제목·요약·정보·표지, 넓은 화면은 제목·정보·요약과 표지 */
-.d-head>.cs-sum{margin:0}
-@media (min-width:641px){
- .d-head>.d-meta{order:1}
- .d-head>.cs-sum{order:2;margin-top:24px;border-bottom-left-radius:0;border-bottom-right-radius:0}
- .d-head:has(>.cs-sum){padding-bottom:0}
- .d-head:has(>.cs-sum)+.d-cover{border-top-left-radius:0;border-top-right-radius:0;border-top:0;margin-top:0}
-}
+/* 상세 상단은 제목·표지·정보·요약 순서입니다. */
+.d-head>:is(.d-cover,.d-meta,.cs-sum){margin:0}
+.d-head>.d-cover+.cs-note{margin-top:-16px!important}
 
 /* GitHub 아이콘 링크 */
 .gh-ico{display:block;width:18px;height:18px}
@@ -33,10 +28,6 @@
 #list-projects .wc-foot{margin-top:auto;padding-top:8px}
 /* 카드의 역할·성과 줄 */
 .wc-lab b{font-weight:600;color:var(--brand);margin-right:8px}
-/* AquaDex: 표지를 소개와 정보 표 사이에 배치 */
-.d-head.cover-top>.d-cover{order:0;margin:0}
-.d-head.cover-top{padding-bottom:24px}
-.d-head.cover-top>.cs-sum{border-radius:12px}
 
 @font-face{font-family:"Noto Sans KR";src:url("../fonts/noto-sans-kr.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
