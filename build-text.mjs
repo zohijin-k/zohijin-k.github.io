@@ -1,5 +1,5 @@
 // 자바스크립트를 실행하지 않는 도구도 읽을 수 있도록 화면과 같은 내용을 텍스트로 만듭니다.
-// node build-text.mjs          llms.txt, text/*.txt, index.html의 noscript 목록과 구조화 데이터를 갱신
+// node build-text.mjs          llms.txt, text/*.txt, index.html의 프로젝트 목록과 구조화 데이터를 갱신
 // node build-text.mjs --check  화면과 텍스트가 다르면 실패
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,rmSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
@@ -139,17 +139,6 @@ ${skills.map(([name,items])=>`- ${name}: ${items.join(', ')}`).join('\n')}
 
 const esc=vm.runInContext('esc',context);
 const items=ALL.map(id=>{const {p,facts}=card(id);return `      <li><a href="text/${id}.txt">${esc(p.title)}</a> · ${esc(p.desc)} ${esc(facts.join(' / '))}</li>`}).join('\n');
-const list=`<!-- text:start · build-text.mjs가 만듭니다. -->
-  <noscript>
-    <h2>프로젝트</h2>
-    <p>프로젝트, 수상, 기술의 전체 내용은 <a href="llms.txt">llms.txt</a>에 있습니다.</p>
-    <ul>
-${items}
-    </ul>
-  </noscript>
-  <!-- text:end -->`;
-const marks=/<!-- text:start[\s\S]*?<!-- text:end -->/;
-if(!marks.test(page))throw new Error('index.html에 text:start와 text:end 표시가 없습니다.');
 // 검색 엔진과 에이전트가 사람, 프로젝트, 수상을 구분해 읽는 구조화 데이터입니다.
 const data={'@context':'https://schema.org','@type':'ProfilePage',url:SITE,inLanguage:'ko',
   mainEntity:{'@type':'Person',name:'조이진',alternateName:'Ijin Jo',jobTitle:title,email:EMAIL,url:SITE,sameAs:[GITHUB],
@@ -159,11 +148,11 @@ const data={'@context':'https://schema.org','@type':'ProfilePage',url:SITE,inLan
   hasPart:ALL.map(id=>{const p=P[id];return {'@type':'CreativeWork',name:p.title,description:p.desc,creditText:scope(p)+' · '+p.crole,keywords:p.tags.join(', '),url:SITE+'text/'+id+'.txt',sameAs:repo(p)}})};
 const dataMarks=/<!-- data:start[\s\S]*?<!-- data:end -->/;
 if(!dataMarks.test(page))throw new Error('index.html에 data:start와 data:end 표시가 없습니다.');
-// noscript를 건너뛰는 도구를 위해 프로젝트 화면에도 같은 목록을 넣습니다. 화면에서는 list.js가 카드로 바꿉니다.
+// 자바스크립트를 실행하지 않는 도구가 읽을 프로젝트 목록입니다. 화면에서는 list.js가 카드로 바꿉니다.
 const listMarks=/<!-- list:start[\s\S]*?<!-- list:end -->/;
 if(!listMarks.test(page))throw new Error('index.html에 list:start와 list:end 표시가 없습니다.');
-files['index.html']=page.replace(marks,()=>list).replace(listMarks,()=>`<!-- list:start · build-text.mjs가 만듭니다. -->
-    <p>프로젝트, 수상, 기술의 전체 내용은 <a href="llms.txt">llms.txt</a>에 있습니다.</p>
+files['index.html']=page.replace(listMarks,()=>`<!-- list:start · build-text.mjs가 만듭니다. -->
+    <p>조이진(Ijin Jo)은 ${esc(title)}이며 ${esc(school)} ${esc(major)}입니다. 아래는 대표작부터 적은 프로젝트 목록입니다. 학력, 수상, 기술까지 정리한 전체 내용은 <a href="llms.txt">llms.txt</a>에 있습니다.</p>
     <ul>
 ${items}
     </ul>
