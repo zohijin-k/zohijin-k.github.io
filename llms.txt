@@ -9,7 +9,7 @@
 - 이름: 조이진 (Ijin Jo)
 - 직함: AI 서비스 기획 · 개발자
 - 학력: 전북대학교 컴퓨터인공지능학부 재학 중 (2024년 입학 · 2028년 8월 졸업 예정)
-- 관심 분야: 백엔드 개발 · AI 서비스 개발 · IT 서비스 기획
+- 관심 분야: IT 서비스 기획 · 백엔드 개발 · AI 서비스 개발
 - 대표 프로젝트: [전북 청년정책 신청·심사 지원 시스템](https://zohijin-k.github.io/text/docai.txt), [MAPI](https://zohijin-k.github.io/text/mapi.txt), [TRIPICK](https://zohijin-k.github.io/text/tripick.txt)
 - 이력서: [국문 PDF](https://zohijin-k.github.io/files/cv-ko.pdf), [English PDF](https://zohijin-k.github.io/files/cv-en.pdf)
 - 연락처: se1106@jbnu.ac.kr, https://github.com/zohijin-k
@@ -143,10 +143,10 @@ GPS로 확인한 완주율과 별점으로 전주 여행 코스를 비교합니�
 
 ## 기술
 
+- Product Planning: 문제 정의, 사용자 흐름 설계, 요구사항 정의, 기능명세서, UI/UX 설계
 - Backend: Java, Spring Boot, Python, FastAPI
 - Frontend: JavaScript, TypeScript, React, Next.js
 - Mobile: React Native, Kotlin, Jetpack Compose
 - Database: PostgreSQL, SQLite, Supabase
 - AI & Document Processing: ONNX Runtime, PP-OCRv5, PyMuPDF, LangGraph, MediaPipe, LLM API
 - Deployment & Testing: Docker Compose, GitHub Actions, Vercel, JUnit, Playwright
-- Product Planning: 문제 정의, 사용자 흐름 설계, 요구사항 정의, 기능명세서, UI/UX 설계
