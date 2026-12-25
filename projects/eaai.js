@@ -1,7 +1,7 @@
 P.eaai = {cat:'personal',color:'c-lav',kind:'Public Data · Export Analysis',year:'2026',scope:'Personal',title:'EAAI',sub:'Export Agent AI',
  award:'산업통상부 공공데이터 활용 아이디어 공모전 우수상',
  desc:'품목별 무역 통계와 업종별 위험지수로 중소기업의 수출 후보국을 비교하는 서비스.',
- tags:['FastAPI','React','TypeScript'],impl:'품목별 무역 통계 · 국가별 점수 산출 · PDF 보고서',crole:'1인 기획 · 디자인 · 개발',
+ tags:['FastAPI','React','TypeScript'],impl:'품목별 무역 통계 · 국가별 점수 산출 · PDF 보고서',crole:'1인 기획 · 디자인 · 개발 · AI 도구 활용',
  cover:{type:'browser',url:'eaai-one.vercel.app',img:'img/eaai-landing.webp',full:'img/eaai-landing.webp',top:true,alt:'EAAI 수출 시장 분석 메인 화면. 김치의 품목 코드와 기업 조건을 입력하는 화면'},
  lede:'중소기업이 품목별 무역 통계와 거래 위험을 한곳에서 비교할 수 있도록 EAAI를 만들었습니다. 같은 기업이 수출 품목만 김치에서 라면으로 바꾸면 베트남의 점수는 13점 오르고 독일은 4점 내려갑니다. 각 나라의 점수가 달라진 이유를 보고서에서 확인할 수 있습니다.',
  meta:[['역할','개인 프로젝트 · 기획, 디자인, 프론트엔드, 백엔드'],['수상','제14회 산업통상부 공공데이터 활용 아이디어 공모전 우수상 · 한국무역보험공사 사장상'],['배포','Vercel · Railway'],['기술','Python, FastAPI, React, TypeScript, Vite, pytest']],

@@ -17,7 +17,7 @@ document.querySelectorAll('#awards-list [data-k]').forEach(el=>{const p=P[el.dat
   el.insertAdjacentHTML('beforeend',`<a class="aw-card" href="#${el.dataset.k}"><img src="${(p.cover.whole||p.cover).img}" alt="" loading="lazy" decoding="async"><span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small><span class="wc-meta"><span class="wc-chip">${esc(p.scope)}</span></span></span></a>`)});
 /* 홈 슬라이드 */
 (()=>{const root=document.getElementById('rd-show');if(!root)return;
-  const keys=ALL,stage=root.querySelector('.rd-stage'),dots=root.querySelector('.rd-dots'),cap=root.querySelector('.rd-cap'),auto=root.querySelector('[data-action=autoplay]');
+  const keys=FEATURED,stage=root.querySelector('.rd-stage'),dots=root.querySelector('.rd-dots'),cap=root.querySelector('.rd-cap'),auto=root.querySelector('[data-action=autoplay]');
   stage.insertAdjacentHTML('afterbegin',keys.map((k,i)=>`<a class="rd-slide" href="#${k}"${i?' hidden':''} aria-label="${esc(P[k].title)} 상세 보기"><div class="d-cover rd-cover" style="${pcs(k)}">${coverHTML(P[k],false,true)}</div></a>`).join(''));
   // 표지 왼쪽과 오른쪽에 은은하게 번지는 두 색
   const palette={

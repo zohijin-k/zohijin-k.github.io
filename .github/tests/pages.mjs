@@ -29,7 +29,7 @@ try{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),view+' overflow at '+width);
       if(view==='home' && width<=700){
         const slides=root.locator('.rd-slide');
-        assert.equal(await slides.count(),Object.keys(pages).length);
+        assert.deepEqual(await slides.evaluateAll(links=>links.map(a=>a.hash.slice(1))),['docai','mapi','tripick']);
         for(let i=0;i<await slides.count();i++){
           await root.locator('.rd-dots button').nth(i).click();
           const slide=slides.nth(i);
@@ -69,6 +69,7 @@ try{
       await detail.getByRole('heading',{level:1}).waitFor({timeout:4000});
       await detail.getByText(copy,{exact:false}).first().waitFor({state:'attached',timeout:4000});
       assert.equal(await detail.locator('iframe').count(),0);
+      assert.ok(await detail.locator('.lede').evaluate(el=>el.closest('.d-head').children[1].matches('.d-cover')),id+' cover should follow the intro');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' overflow at '+width);
       if(id==='eaai'){
         const tour=detail.locator('.report-tour');

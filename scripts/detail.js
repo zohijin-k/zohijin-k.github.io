@@ -427,21 +427,20 @@ function detailHTML(k){
   const toc=p.toc?`<div class="toc" role="navigation" aria-label="프로젝트 목차"><span class="toc-l">목차</span>${order.map((s,i)=>`<button type="button" class="toc-b" data-jump="${sid(i)}">${esc(s.nav||s.h)}</button>`).join('')}</div>`:'';
   return `
   <a class="back" href="${lastView==='home'?'#home':fHash(curFilter)}">${AR} ${lastView==='home'?'Home':'Projects'}</a>
-  <header class="d-head${p.cover.top?' cover-top':''}">
+  <header class="d-head">
     <div>
       <span class="label">${esc(p.kind)} · ${esc(p.scope)}</span>
       <h1><span class="detail-title">${titleHTML(p)}</span></h1>
       <p class="sub">${esc(p.sub)}</p>
       <p class="lede">${esc(p.lede)}</p>
     </div>
-    ${p.cover.top?cov:''}
+    ${cov}
     <dl class="d-meta">
       ${p.meta.map(([a,b])=>a==='기술'?`<div><dt>${esc(a)}</dt><dd class="chips">${b.split(/,\s*/).map(t=>`<span>${esc(t)}</span>`).join('')}</dd></div>`:`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}
       <div><dt>링크</dt><dd>${p.links.map(([a,u])=>a==='GitHub'?`<a class="lk-gh" href="${u}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="gh-ico" aria-hidden="true"><use href="#gh"/></svg></a>`:`<a href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</dd></div>
     </dl>
     ${sum}${toc}
   </header>
-  ${p.cover.top?'':cov}
   <div class="d-body">${secs}</div>
   <a class="detail-list" href="${fHash(curFilter)}" aria-label="프로젝트 목록으로 돌아가기" title="프로젝트 목록" hidden>
     ${backIcon}
