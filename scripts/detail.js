@@ -131,7 +131,7 @@ const GALLERY_SIZES={
   'img/mapi-mobile-detail.webp':[390,844],
   'img/mapi-mobile-overview.webp':[390,844],
   'img/mapi-mobile-service.webp':[390,844],
-  'img/mapi-signal-guide.webp':[1024,1136],
+  'img/mapi-signal-guide.webp':[1024,1376],
   'img/mapi-signals.webp':[1800,724],
   'img/mapi-source-check.webp':[934,1564],
   'img/mapi-source-results.webp':[934,2070],
@@ -337,7 +337,7 @@ function signalLamp(type){
   const tones={
     normal:['ok','ok','ok'],slow:['ok','warn','ok'],partial:['ok','ok','warn'],
     http:['bad','ok','off'],body:['ok','ok','bad'],connection:['bad','off','off'],
-    interrupted:['ok','off','bad'],timeout:['off','bad','off'],unknown:['off','off','off']
+    interrupted:['ok','off','bad'],timeout:['off','bad','off'],recheck:['off','warn','off'],unknown:['off','off','off']
   };
   return `<svg class="signal-lamp" viewBox="0 0 18 42" aria-hidden="true">
     <rect width="18" height="42" rx="9" fill="#242429" stroke="#777780"/>
